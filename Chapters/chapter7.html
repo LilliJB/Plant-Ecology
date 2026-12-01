@@ -1,23 +1,814 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chapter 7 - Quantitative and Dynamic Plant Ecology</title>
     <link rel="stylesheet" href="../css/styles.css">
+
+    <style>
+        a.table-link {
+            color: #2f5d3a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a.table-link:hover {
+            color: #3d7349;
+            text-decoration: none;
+        }
+
+        details.section > summary {
+            font-size: 1.17em;
+            font-weight: bold;
+            color: #2f5d3a;
+            cursor: pointer;
+            margin: 1em 0 0.5em 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.section > summary::-webkit-details-marker {
+            display: none;
+        }
+        details.section > summary::after {
+            content: '▼';
+            font-size: 0.75em;
+            color: #2f5d3a;
+            transition: transform 0.2s;
+        }
+        details.section[open] > summary::after {
+            transform: rotate(180deg);
+        }
+        details.section > summary:hover {
+            color: #3d7349;
+        }
+
+        .abc-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .abc-list li {
+            margin-bottom: 0.6em;
+        }
+
+        /* Data table for aligned values */
+        .data-table {
+            margin: 15px 0;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .data-table td {
+            padding: 4px 10px;
+            text-align: center;
+        }
+
+.data-table td.label {
+    text-align: left;
+    font-weight: bold;
+    padding-right: 15px;
+}
+
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #acd8af;
+}
+
+svg {
+width:100%;
+max-width:1000px;
+display:block;
+margin:auto;
+}
+
+.box {
+fill:#fff;
+stroke:#333;
+stroke-width:0.8;
+}
+
+.label {
+font-size:13px;
+text-anchor:middle;
+}
+
+.arr {
+stroke:#333;
+stroke-width:1;
+fill:none;
+marker-end:url(#arrow);
+}
+</style>
+
+
+    </style>
+
 </head>
+
 <body>
 
 <nav>
     <a href="../index.html">Home</a>
     <a href="../Chapters.html">Chapters</a>
     <a href="../Data.html">Data</a>
+<a href="../Index-page.html">Index</a>
 </nav>
 
 <main>
     <div class="chapter" id="chapter7">
-        <h2>Chapter 7: THE POISSON SERIES AND THE DETECTION OF NON-RANDOMNESS</h2>
-        <p>Historical. x<sup>2</sup> goodness of fit. Variance: mean ratio. Contagious distributions. The effect of quadrat size on the detection of non-randomness. The analysis of a contiguous grid of quadrats and the detection of pattern.</p>
+        <h2>Chapter 7: THE POISSON SERIES AND THE DETECTION OF NON-RANDOMNESS
+</h2>
+
+
+
+  <p>
+            In addition to the detection of non-randomness in species distributions by correlation methods discussed in the last chapter, a number of approaches have been made to the non-random distribution of individuals of the same species. This, in part, can be accounted for in similar terms as correlation between species, but several other methods of detecting departure from randomness are available.
+        </p>
+    </div>
+
+    <div class="chapter-section">
+        <details class="section">
+            <summary>Historical</summary>
+
+            <p>
+                The earliest accounts of the non-random nature of the distribution of plants in a community are those of Gleason (1920) and Svedberg (1922) who independently showed that several species were markedly non-random. Svedberg's approach to the problem has since become one of the standard methods of detecting non-randomness in vegetation and consisted of relating the observed number of individuals per quadrat to the expected number derived from the Poisson series \(e^{-m}\), \(m e^{-m}\), \(m^2/2!\, e^{-m}\), \(m^3/3!\, e^{-m}\), \(m^4/4!\, e^{-m}\), &hellip;, where \(m\) is the mean density of individuals. Successive figures of the series give the probability of quadrats containing 0, 1, 2, 3, 4, &hellip; individuals respectively, and the expected number of quadrats thus falling into each of these classes can be readily calculated. The nature of the non-randomness was termed as 'overdispersed' when individuals tended to be clumped together, and 'underdispersed' when individuals were scattered very evenly over the area. Overdispersion is thus characterized by large numbers of both empty quadrats and quadrats containing a large number of individuals, and similarly underdispersion by the majority of quadrats containing an intermediate number of individuals. Svedberg showed that dispersal of a number of species agreed satisfactorily with the Poisson series which indicated random dispersion, but also that several species showed either 'overdispersion' or 'underdispersion'. The terms 'overdispersed' and 'underdispersed' refer to the distribution curve of the data and <em>not</em> to the pattern of individuals on the ground. This has led to some confusion and it has been suggested by Greig-Smith (1957) that the terms 'contagious' and 'regular' should replace 'overdispersion' and 'underdispersion'. In a Poisson series the variance is equal to the mean and thus the ratio of these two values is equal to 1. Svedberg used this ratio as a measure of randomness; when the values were greater than 1 the distribution was assumed to be contagious, when less than 1 it was assumed to be regular.
+            </p>
+        </details>
+    </div>
+
+    <div class="chapter-section">
+        <details class="section">
+            <summary>Tests of significance</summary>
+
+            <p>
+                The use of variance: mean as an index of contagion in vegetation has since been used by a number of workers (Clapham, 1936, Archibald, 1948, Dice, 1952, etc.) usually employing a significance test for the difference between the observed and expected variance: mean ratio (Blackman 1942) or a \(\chi^2\)-test to compare the terms of the Poisson series with the observed data (Blackman 1935). In addition to the test of goodness of fit, and variance: mean ratio (sometimes termed the Coefficient of Dispersion (Blackman 1942) or relative variance (Clapham, 1936)) several
+            </p>
+           <p>
+                The use of variance:mean as an index of contagion in vegetation has since been used by a number of workers (Clapham, 1936, Archibald, 1948, Dice, 1952, etc.) usually employing a significance test for the difference between the observed and expected variance:mean ratio (Blackman 1942) or a \(\chi^2\)-test to compare the terms of the Poisson series with the observed data (Blackman 1935). In addition to the test of goodness of fit, and variance:mean ratio (sometimes termed the Coefficient of Dispersion (Blackman 1942) or relative variance (Clapham, 1936)) several additional tests for non-randomness have been devised which are adequately described by Greig-Smith (1957) (see also Moore, 1953; Ashby, 1935; David and Moore 1954; Whitford, 1949) and are not discussed here. However, as Evans (1952) has pointed out the variance:mean ratio may give a widely different estimate of non-randomness from a \(\chi^2\)-test of goodness of fit and it may be necessary to use more than one test for non-randomness. Evans gives the following hypothetical case with a mean and variance of 1.00 and hence a variance:mean ratio of 1 which indicates a random distribution within the population:
+            </p>
+
+            <figure class="figure-break" id="table-7-1">
+                <figcaption><strong>Table 7.1</strong> The observed and expected number of quadrats containing 0, 1, 2, &hellip; individuals in a hypothetical case, where the variance and mean of the population equal 1.</figcaption>
+                <table style="width:100%; border-collapse: collapse; margin-top: 10px; text-align: left;">
+                    <thead>
+                        <tr style="border-top: 2px solid #333; border-bottom: 1px solid #333;">
+                            <th style="padding: 6px 10px; text-align:center;">Number per<br>quadrat</th>
+                            <th style="padding: 6px 10px; text-align:center;">Observed number of<br>quadrats</th>
+                            <th style="padding: 6px 10px; text-align:center;">Expected number of<br>quadrats</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">0</td>
+                            <td style="text-align:center;">20</td>
+                            <td style="text-align:center;">36.79</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">1</td>
+                            <td style="text-align:center;">76</td>
+                            <td style="text-align:center;">36.79</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">2</td>
+                            <td style="text-align:center;">—</td>
+                            <td style="text-align:center;">18.40</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">3</td>
+                            <td style="text-align:center;">—</td>
+                            <td style="text-align:center;">6.13</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">4</td>
+                            <td style="text-align:center;">—</td>
+                            <td style="text-align:center;">1.53</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">5</td>
+                            <td style="text-align:center;">5</td>
+                            <td style="text-align:center;">0.31</td>
+                        </tr>
+                        <tr style="border-bottom: 2px solid #333;">
+                            <td style="padding: 5px 10px; text-align:center;">&gt;5</td>
+                            <td style="text-align:center;">—</td>
+                            <td style="text-align:center;">0.05</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </figure>
+
+            <p>
+                Obviously there is a considerable discrepancy between the observed and expected data (\(\chi^2 = 63.24\), \(p \ll 0.1\) per cent) and in general the \(\chi^2\)-test of goodness of fit is a more reliable indication of non-randomness than the variance:mean ratio.
+            </p>
+
+            <p>
+                The method of testing departure from randomness is illustrated below. The data are taken from two communities, one consisting entirely of random individuals (<a class="table-link" href="#fig-7-1">Fig. 7.1</a>) and one with hypothetical offspring grouped around the 'parents' (<a class="table-link" href="#fig-7-2">Fig. 7.2</a>). The data have been obtained from randomly placed quadrats located by pairs of co-ordinates, taken from tables of random numbers. Thus the first quadrat is located by co-ordinates 240,200 (the bottom-left hand corner of the quadrat), the second by co-ordinates 163,187 and third 179,241 and so on (a procedure identical with that used to position the 'individuals' (<a class="table-link" href="#fig-7-1">Fig. 7.1</a>) in the 'community').
+            </p>
+
+            <figure class="figure-break" id="fig-7-1">
+                <img src="../images/Fig.7.1.jpg" alt="A random 'community' with sample quadrats positioned by pairs of random co-ordinates">
+                <figcaption>
+                    <strong>Fig. 7.1</strong> A random 'community' with sample quadrats positioned by pairs of random co-ordinates.
+                </figcaption>
+            </figure>
+
+            <figure class="figure-break" id="fig-7-2">
+                <img src="../images/Fig.7.2.jpg" alt="A contagious distribution of individuals">
+                <figcaption>
+                    <strong>Fig. 7.2</strong> A contagious distribution of individuals.
+                </figcaption>
+            </figure>
+
+            <h4>Random population (<a class="table-link" href="#fig-7-1">Fig. 7.1</a>)</h4>
+            <p>
+                The data for 100 random samples are given below:
+            </p>
+
+            <figure class="figure-break" id="table-7-2">
+                <figcaption><strong>Table 7.2</strong> The observed number of quadrats containing 0, 1, 2, &hellip; individuals taken from a random population.</figcaption>
+                <table style="width:100%; border-collapse: collapse; margin-top: 10px; text-align: left;">
+                    <thead>
+                        <tr style="border-top: 2px solid #333; border-bottom: 1px solid #333;">
+                            <th style="padding: 6px 10px;">Number of individuals in each quadrat (<em>a</em>)</th>
+                            <th style="padding: 6px 10px; text-align:center;">0</th>
+                            <th style="padding: 6px 10px; text-align:center;">1</th>
+                            <th style="padding: 6px 10px; text-align:center;">2</th>
+                            <th style="padding: 6px 10px; text-align:center;">3</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 2px solid #333;">
+                            <td style="padding: 5px 10px;">Frequency of occurrence in 100 quadrats (<em>f</em>)</td>
+                            <td style="text-align:center;">46</td>
+                            <td style="text-align:center;">34</td>
+                            <td style="text-align:center;">14</td>
+                            <td style="text-align:center;">6</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </figure>
+
+            <p>
+                <strong>(<em>a</em>) \(\chi^2\) <em>goodness of fit</em></strong>
+            </p>
+
+            <p>
+                \[\text{Mean density of the population, } m = \frac{\Sigma af}{100} = 0.8\]
+            </p>
+
+            <p>
+                Thus from the series \(e^{-m}\), \(m e^{-m}\), \(m^2/2!\, e^{-m}\), \(m^3/3!\, e^{-m}\), &hellip;, the expected number of quadrats containing 0, 1, 2, &hellip; individuals can be calculated:
+            </p>
+
+           <p>
+                \[\begin{aligned}
+                e^{-m} &= e^{-0.8} = 0.4493 \\
+                &\text{(see Greig-Smith, 1983; Table 3)} \\[6pt]
+                m\,e^{-m} &= 0.4493 \times 0.8 = 0.3594 \\[6pt]
+                \frac{m^2}{2!}\,e^{-m} &= 0.4493 \times \frac{0.64}{2} = 0.1438 \\[6pt]
+                \frac{m^3}{3!}\,e^{-m} &= 0.4493 \times \frac{0.512}{6} = 0.0383
+                \end{aligned}\]
+            </p>
+
+            <p>
+                Thus the expected distribution should be:
+            </p>
+
+            <p>
+                \[0.4493 \times 100,\quad 0.3594 \times 100, \ldots \text{ and thus:}\]
+            </p>
+
+            <table class="data-table">
+                <tbody>
+                    <tr>
+                        <td class="label">Number of individuals per quadrat</td>
+                        <td>0</td>
+                        <td>1</td>
+                        <td>2</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Expected frequency</td>
+                        <td>44.9</td>
+                        <td>35.9</td>
+                        <td>14.4</td>
+                        <td>3.8</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Observed frequency</td>
+                        <td>46</td>
+                        <td>34</td>
+                        <td>14</td>
+                        <td>6</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Difference</td>
+                        <td>1.1</td>
+                        <td>1.9</td>
+                        <td>0.4</td>
+                        <td>2.2</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                The goodness of fit is calculated as the sum of the differences squared divided by the expected frequency:
+            </p>
+
+            <p>
+                \[\begin{aligned}
+                &= \frac{(1.1)^2}{44.9} + \frac{(1.9)^2}{35.9} + \frac{(0.4)^2}{14.4} + \frac{(2.2)^2}{3.8} \\[6pt]
+                &= 0.0269 + 0.1006 + 0.0111 + 1.2737 \\[6pt]
+                &= 1.4123
+                \end{aligned}\]
+            </p>
+
+            <p>
+                The \(\chi^2\)-table is entered with 2 degrees of freedom (2 less than the number of terms used to calculate the \(\chi^2\) total) which shows a value of 1.386 when \(p = 0.5\). Thus the chance of this difference between the two sets of data arising fortuitously is 50:50 and we can regard the observed data as showing a very good fit with the expected series and the population sampled was randomly distributed. (When the chance of a difference between two sets of figures arising completely fortuitously, falls as low as 0.05 (1 in 20 or a 5 per cent level of significance) it is usually considered that such a level of odds necessitates some other hypothesis, and the difference can be safely regarded as 'real' rather than 'accidental').
+            </p>
+
+            <p>
+                <strong>(<em>b</em>) <em>Variance:Mean ratio</em></strong>
+            </p>
+
+            <p>
+                From the data above:
+            </p>
+
+            <p>
+                \[N = 100, \qquad \bar{x} = \frac{\Sigma(x)}{N} = \frac{80}{100} = 0.8\]
+            </p>
+
+            <p>
+                \[\Sigma(x)^2 = 144\]
+            </p>
+
+            <p>
+                \[(\Sigma x)^2 = 6400\]
+            </p>
+
+            <p>
+                \[\therefore \quad \frac{(\Sigma x)^2}{N} = 64\]
+            </p>
+
+            <p>
+                The variance of the population is given by
+            </p>
+
+            <p>
+                \[\frac{\Sigma(x)^2 - \dfrac{(\Sigma x)^2}{N}}{N - 1} = \frac{144 - 64}{99} = \frac{80}{99} = 0.8080\]
+            </p>
+
+            <p>
+                Thus the variance:mean ratio \(= \dfrac{0.8080}{0.8000} = 1.01\)
+            </p>
+
+            <p>
+                The variance:mean ratio shows the population to have apparently some degree of contagion, and this difference from the expected ratio of 1 must be tested by a <em>t</em>-test:
+            </p>
+
+            <p>
+                Standard error of the variance:mean ratio is given by
+            </p>
+
+            <p>
+                \[\sqrt{[2 / (N - 1)]} = \sqrt{\tfrac{2}{99}} = 0.1421\]
+            </p>
+
+            <p>
+                \[\begin{aligned}
+                t &= \frac{\text{Observed} - \text{Expected}}{\text{Standard Error}} \\[6pt]
+                &= \frac{0.01}{0.1421} \\[6pt]
+                t &= 0.0704,\ p < 0.9
+                \end{aligned}\]
+            </p>
+
+            <p>
+                Again this difference is not significant, for such a difference could arise by chance very frequently, and the distribution of the population can be regarded as random.
+            </p>
+
+            <h4>Contagious population (<a class="table-link" href="#fig-7-2">Fig. 7.2</a>)</h4>
+            <p>
+                The data for 100 random samples is given below, the sampling procedure being identical to that used above:
+            </p>
+
+            <figure class="figure-break" id="table-7-3">
+                <figcaption><strong>Table 7.3</strong> The observed number of quadrats containing 0, 1, 2, &hellip; individuals taken from a contagious population.</figcaption>
+                <table style="width:100%; border-collapse: collapse; margin-top: 10px; text-align: left;">
+                    <thead>
+                        <tr style="border-top: 2px solid #333; border-bottom: 1px solid #333;">
+                            <th style="padding: 6px 10px;">Number of individuals in each quadrat</th>
+                            <th style="padding: 6px 10px; text-align:center;">0</th>
+                            <th style="padding: 6px 10px; text-align:center;">1</th>
+                            <th style="padding: 6px 10px; text-align:center;">2</th>
+                            <th style="padding: 6px 10px; text-align:center;">3</th>
+                            <th style="padding: 6px 10px; text-align:center;">4</th>
+                            <th style="padding: 6px 10px; text-align:center;">5</th>
+                            <th style="padding: 6px 10px; text-align:center;">6</th>
+                            <th style="padding: 6px 10px; text-align:center;">&geqslant;7</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 2px solid #333;">
+                            <td style="padding: 5px 10px;">Frequency of occurrence in 100 quadrats</td>
+                            <td style="text-align:center;">47</td>
+                            <td style="text-align:center;">6</td>
+                            <td style="text-align:center;">5</td>
+                            <td style="text-align:center;">8</td>
+                            <td style="text-align:center;">5</td>
+                            <td style="text-align:center;">6</td>
+                            <td style="text-align:center;">7</td>
+                            <td style="text-align:center;">16</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </figure>
+
+            <p>
+                <strong>(<em>a</em>) \(\chi^2\) <em>goodness of fit</em></strong>
+            </p>
+
+            <p>
+                \[\text{Mean density of the population, } m = 2.44\]
+            </p>
+
+            <p>
+                The Poisson series with this mean value is given by the probabilities:
+            </p>
+
+            <p>
+                \[\begin{aligned}
+                e^{-m} &= e^{-2.44} = 0.0872 \\[6pt]
+                m\,e^{-m} &= 0.2128 \\[6pt]
+                \frac{m^2\,e^{-m}}{2!} &= 0.2596 \\[6pt]
+                \frac{m^3}{3!}\,e^{-m} &= \frac{2.44^3}{6} \cdot 0.0872 = 0.2111 \\[6pt]
+                \frac{m^4}{4!}\,e^{-m} &= \frac{2.44^4}{24} \cdot 0.0872 = 0.1288 \\[6pt]
+                \frac{m^5}{5!}\,e^{-m} &= \frac{2.44^5}{120} \cdot 0.0872 = 0.0628 \\[6pt]
+                \frac{m^6}{6!}\,e^{-m} &= \frac{2.44^6}{720} \cdot 0.0872 = 0.0256 \\[6pt]
+                \frac{m^7}{7!}\,e^{-m} &= \frac{2.44^7}{5040} \cdot 0.0872 = 0.0089
+                \end{aligned}\]
+            </p>
+
+            <table class="data-table">
+                <tbody>
+                    <tr>
+                        <td class="label">Number of individuals per quadrat</td>
+                        <td>0</td>
+                        <td>1</td>
+                        <td>2</td>
+                        <td>3</td>
+                        <td>4</td>
+                        <td>5</td>
+                        <td>6</td>
+                        <td>&geqslant;7</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Expected frequency</td>
+                        <td>8.7</td>
+                        <td>21.3</td>
+                        <td>26.0</td>
+                        <td>21.1</td>
+                        <td>12.9</td>
+                        <td>6.3</td>
+                        <td>2.6</td>
+                        <td>0.9</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Observed frequency</td>
+                        <td>47</td>
+                        <td>6</td>
+                        <td>5</td>
+                        <td>8</td>
+                        <td>5</td>
+                        <td>6</td>
+                        <td>7</td>
+                        <td>16</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Difference</td>
+                        <td>38.3</td>
+                        <td>15.3</td>
+                        <td>21.0</td>
+                        <td>13.1</td>
+                        <td>7.9</td>
+                        <td>0.3</td>
+                        <td>4.4</td>
+                        <td>15.1</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                \[\begin{aligned}
+                \chi^2 &= \frac{(38.3)^2}{8.7} + \frac{(15.3)^2}{21.3} + \cdots + \frac{(15.1)^2}{0.9} \\[6pt]
+                &= 470.334, \quad p < 0.001
+                \end{aligned}\]
+            </p>
+
+            <p>
+                The difference between the observed and expected numbers of occurrences is highly significant, the chances of this difference arising accidentally are very much greater than 1000:1.
+            </p>
+
+            <p>
+                <strong>(<em>b</em>) <em>Variance:mean ratio</em></strong>
+            </p>
+
+                  <p>
+                \[N = 100, \qquad m = \bar{x} = 2.44\]
+            </p>
+
+            <p>
+                \[\Sigma(x)^2 = 1364.0\]
+            </p>
+
+            <p>
+                \[(\Sigma x)^2 = 59\,536.0\]
+            </p>
+
+            <p>
+                \[\frac{(\Sigma x)^2}{N} = 595.36\]
+            </p>
+
+
+            <p>
+                \[\frac{\Sigma(x^2) - \dfrac{(\Sigma x)^2}{N}}{N - 1} = \frac{768.64}{99} = 7.7640\]
+            </p>
+
+            <p>
+                \[\therefore \quad \text{Variance:mean ratio} = \frac{7.7640}{2.44} = 3.182\]
+            </p>
+
+            <p>
+               
+Standarderror=0.1421
+            </p>
+
+            <p>
+                \[\begin{aligned}
+                \therefore \qquad t &= \frac{3.182}{0.1421} \\[6pt]
+                &= 22.3927 \text{ with } 99 \text{ degrees of freedom}, \quad p < 0.001
+                \end{aligned}\]
+            </p>
+
+            <p>
+                Again the probability of this difference arising by chance is very much less than 1000:1.
+            </p>
+
+            <p>
+                Various criticisms of the variance: mean ratio have been made, in addition to the case outlined by Evans (1952) described previously. Thus Jones (1955–6) suggests the interpretation of variance: mean ratios is very unreliable when the mean density of individuals is very high or very low, and Skellam (1952) has criticized this approach on the grounds that the success of the ratio as an indicator of non-randomness is dependent on the size of the quadrat used for sampling. This latter criticism is, in fact, applicable to all of the methods used in the detection of non-randomness of vegetation. This effect of size of quadrat can be very useful in gaining information on the scale of the non-randomness present and is discussed below. In general the \(x^2\)-test for goodness of fit gives a reliable indication of the occurrence of non-randomness relative to the choice of quadrat size, provided very abundant and very rare species are not included in the investigation. Both these tests and others which have appeared are not applicable to distributions where an individual is not an obvious entity, and work on grassland for instance has accordingly been severely handicapped (see below).
+            </p>
+
+            <p>
+                Several attempts at deriving a method for detecting non-randomness in the distribution of tree species have been made. These have involved measures of point-to-plant and plant-to-plant distances. Basically all the methods employing distance measures between individuals or between random points and individuals depend on the relationship between these measures in a random population. Thus when individuals are distributed at random, the ratio of mean distance from a random point to the nearest individual, to the mean distance between randomly selected individuals to its nearest neighbour, should be unity. This ratio will be greater than one when individuals are contagiously distributed and less than one when they are evenly distributed (corrected for the relative density of individuals). The significance of departure from expectation can be tested in a variety of ways.
+            </p>
+        </details>
+    </div>
+
+    <div class="chapter-section">
+        <details class="section">
+            <summary>Contagious distributions</summary>
+
+            <p>
+                Following the demonstration that the observed distribution of individuals in a plant community did not fit a Poisson series, a considerable effort was made to find some mathematical series to which field data of this nature could be satisfactorily fitted. The type of function used in all cases involves parameters relating the distribution of  individuals to random central points, around each of which a number of 'offspring' is scattered. Thus contagious distribution of individuals is related to the most obvious and likely causal factor – that of vegetative spread or heavy seeds from a parent individual, the parents being distributed at random. Archibald (1948; 1950) found a satisfactory fit for many (though not all) species, to Neyman's contagious distribution and also to a similar distribution, Thomas's double Poisson. Similarly, Barnes and Stanbury (1951) found a satisfactory fit to Neyman's and Thomas's distributions using data taken from uniform deposits of china clay residues in the process of being colonized. On the other hand, Thomson (1952) found only one species out of three tested that fitted these distributions at all satisfactorily. Several other distributions have been suggested, based on the premise that contagion in vegetation is largely due to the morphology of the individual or the efficiency of seed dispersal mechanisms, and operates at one (small) scale only. Unfortunately the value of this approach is minimized by two considerations: (<em>i</em>) later work has shown that contagion in vegetation is due to a multitude of factors and is present on numerous scales in any one site; (<em>ii</em>) the mathematical parameters employed to define the distribution and generate the series have no meaning ecologically, or at least it is impossible to relate known ecological factors to these parameters. Thus whilst the approach is of considerable academic interest to the mathematician it is of little use to the ecologist and it would appear that the complexity and variation in the distribution of individuals is of such an order that the formulation of a mathematical model is virtually impossible and it is necessary to fall back on rather simpler empirical approaches.
+            </p>
+        </details>
+    </div>
+
+    <div class="chapter-section">
+        <details class="section">
+            <summary>The effect of quadrat size on the detection of non-randomness</summary>
+
+            <p>
+                One of the criticisms made of the variance:mean ratio and goodness of fit as tests of non-randomness in vegetation, has been the dependence of its detection on quadrat size (Skellam, 1952). On theoretical grounds it can be readily shown that in any contagious population the use of a Poisson series and tests of departure from it will show both random, contagious and regular distribution as the size of quadrat is steadily increased. This is illustrated below (<a class="table-link" href="#fig-7-3">Fig. 7.3</a>) where sampling with quadrats <em>A</em> or <em>B</em> the population would probably show slight contagion, sampling with quadrat <em>C</em> very marked contagion (each quadrat would contain very many or very few). With quadrats <em>D</em> and <em>E</em> the distribution would appear to tend towards a regular distribution with all quadrats containing approximately the same number of individuals. Thus the most marked demonstration of contagion would be with the quadrat with an area approximately equal to the area of the clump.
+            </p>
+
+            <figure class="figure-break" id="fig-7-3">
+                <img src="../images/Fig.7.3.jpg" alt="The relationship between quadrat size and variance">
+                <figcaption>
+                    <strong>Fig. 7.3</strong> The relationship between quadrat size and variance (see text).
+                </figcaption>
+            </figure>
+
+
+           <figure class="figure-break" id="table-7-4">
+                <figcaption><strong>Table 7.4</strong> Density data from Experiment 5 (Mosaic of irregularly shaped areas), showing the change of contagion detected with increase of quadrat size. (From Greig-Smith 1952<em>a</em>; courtesy of <em>Ann. Bot., Lond.</em>)</figcaption>
+                <table style="width:100%; border-collapse: collapse; margin-top: 10px; text-align: left;">
+                    <thead>
+                        <tr style="border-top: 2px solid #333; border-bottom: 1px solid #333;">
+                            <th style="padding: 6px 10px; text-align:center;">Quadrat<br>size (cm)</th>
+                            <th style="padding: 6px 10px; text-align:center;">Mean</th>
+                            <th style="padding: 6px 10px; text-align:center;">Mean per<br>100 cm<sup>2</sup></th>
+                            <th style="padding: 6px 10px; text-align:center;">Variance<br>mean ratio</th>
+                            <th style="padding: 6px 10px; text-align:center;">t</th>
+                            <th style="padding: 6px 10px; text-align:center;">p</th>
+                            <th style="padding: 6px 10px; text-align:center;">\(\chi^2\)</th>
+                            <th style="padding: 6px 10px; text-align:center;">n</th>
+                            <th style="padding: 6px 10px; text-align:center;">P</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">10</td>
+                            <td style="text-align:center;">0.07</td>
+                            <td style="text-align:center;">0.07</td>
+                            <td style="text-align:center;">0.9394</td>
+                            <td style="text-align:center;">0.43</td>
+                            <td style="text-align:center;">0.6–0.7</td>
+                            <td style="text-align:center;">—</td>
+                            <td style="text-align:center;">—</td>
+                            <td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">15</td>
+                            <td style="text-align:center;">0.18</td>
+                            <td style="text-align:center;">0.08</td>
+                            <td style="text-align:center;">1.0527</td>
+                            <td style="text-align:center;">0.37</td>
+                            <td style="text-align:center;">0.7–0.8</td>
+                            <td style="text-align:center;">—</td>
+                            <td style="text-align:center;">—</td>
+                            <td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">20</td>
+                            <td style="text-align:center;">0.29</td>
+                            <td style="text-align:center;">0.07</td>
+                            <td style="text-align:center;">0.9958</td>
+                            <td style="text-align:center;">0.03</td>
+                            <td style="text-align:center;">0.9</td>
+                            <td style="text-align:center;">—</td>
+                            <td style="text-align:center;">—</td>
+                            <td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">25</td>
+                            <td style="text-align:center;">0.39</td>
+                            <td style="text-align:center;">0.06</td>
+                            <td style="text-align:center;">1.1342</td>
+                            <td style="text-align:center;">0.94</td>
+                            <td style="text-align:center;">0.3–0.4</td>
+                            <td style="text-align:center;">1.56</td>
+                            <td style="text-align:center;">1</td>
+                            <td style="text-align:center;">0.2–0.3</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">30</td>
+                            <td style="text-align:center;">0.68</td>
+                            <td style="text-align:center;">0.08</td>
+                            <td style="text-align:center;">1.3928</td>
+                            <td style="text-align:center;">2.76</td>
+                            <td style="text-align:center;">0.001–0.01</td>
+                            <td style="text-align:center;">4.00</td>
+                            <td style="text-align:center;">1</td>
+                            <td style="text-align:center;">0.02–0.05</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">35</td>
+                            <td style="text-align:center;">0.79</td>
+                            <td style="text-align:center;">0.06</td>
+                            <td style="text-align:center;">1.5674</td>
+                            <td style="text-align:center;">3.99</td>
+                            <td style="text-align:center;">0.001</td>
+                            <td style="text-align:center;">2.29</td>
+                            <td style="text-align:center;">1</td>
+                            <td style="text-align:center;">0.1–0.2</td>
+                        </tr>
+                        <tr style="border-bottom: 2px solid #333;">
+                            <td style="padding: 5px 10px; text-align:center;">40</td>
+                            <td style="text-align:center;">0.97</td>
+                            <td style="text-align:center;">0.06</td>
+                            <td style="text-align:center;">1.6340</td>
+                            <td style="text-align:center;">4.46</td>
+                            <td style="text-align:center;">0.001</td>
+                            <td style="text-align:center;">26.14</td>
+                            <td style="text-align:center;">2</td>
+                            <td style="text-align:center;">0.001</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </figure>
+
+            <p>
+                Greig-Smith (1952<em>a</em>) gives data obtained from a series of artificial layouts of coloured discs, and some of the data are presented above (<a class="table-link" href="#table-7-4">Table 7.4</a>), which illustrate the apparent change of distribution of individuals in a population with increase in size of the sampling unit. For quadrat sizes 10, 15, 20 and 25 cm there is marked indication of randomness; at 30 cm the relative variance (variance:mean ratio) increases sharply to a significant level which is maintained in the 35 and 40 cm quadrats, indicating the contagious nature of the artificial population. (The relationship between quadrat size and variance can be readily appreciated from the hypothetical scheme above (<a class="table-link" href="#fig-7-3">Fig. 7.3</a>). With the small quadrat <em>A</em> roughly equal proportions of the quadrats will contain high, intermediate and low densities of individuals. With quadrat <em>C</em> on the average high or low values will predominate and the variance accordingly will be high. Finally, a very large quadrat (<em>E</em>) will contain roughly equal numbers of individuals and the variance of the data will be very low.) The \(\chi^2\) goodness of fit gives a closely comparable picture but it does not reach a significant level of departure from expectation until the 40 cm sampling quadrat. The approximate area of the 'mosaic' employed of high and low densities in this particular layout corresponds more or less with the 35–45 cm quadrat.
+            </p>
+
+            <p>
+                The importance of the relationship between quadrat size and detection of contagion lies in the fact that the actual scale at which clumping occurs can be detected merely by resampling the population several times with different sizes of quadrats. Since non-randomness may thus be demonstrated in vegetation where a close visual inspection does not reveal any obvious sign of clumping, this is an important step forward. The mere demonstration of non-randomness in vegetation is of very limited interest but once information is available as to the scale or scales at which this non-randomness occurs, it becomes possible to relate some environmental factor or factors to scales of the detected non-randomness.
+            </p>
+        </details>
+    </div>
+
+    <div class="chapter-section">
+        <details class="section">
+            <summary>The analysis of a contiguous grid of quadrats and the detection of pattern</summary>
+
+            <p>
+                The development of the analysis of a grid of quadrats is a logical step following the demonstration of the dependence of the detection of non-randomness on quadrat size. Instead of throwing a range of quadrat sizes over an area, a grid of contiguous quadrats is laid out and enumerated, the increasing 'quadrat' sizes then being built up by blocking adjacent quadrats in pairs, fours, eights, etc. An analysis of variance of the data is then carried out, the variance being partitioned between the different block sizes (see Appendix 6). In the graph relating the mean square (variance) to block size the different scales of pattern appear as peaks at a block size corresponding to the mean area of 'clump'. As was pointed out above, this approach is normally used where no
+            </p>
+           <p>
+                The development of the analysis of a grid of quadrats is a logical step following the demonstration of the dependence of the detection of non-randomness on quadrat size. Instead of throwing a range of quadrat sizes over an area, a grid of contiguous quadrats is laid out and enumerated, the increasing 'quadrat' sizes then being built up by blocking adjacent quadrats in pairs, fours, eights, etc. An analysis of variance of the data is then carried out, the variance being partitioned between the different block sizes (see Appendix 6). In the graph relating the mean square (variance) to block size the different scales of pattern appear as peaks at a block size corresponding to the mean area of 'clump'. As was pointed out above, this approach is normally used where no visual contagion (pattern) is detected and the term 'clump' is, more strictly speaking, an area where a species is at a slightly higher or lower density than in the surrounding area. This slight difference in density is not apparent on a visual inspection.
+            </p>
+
+            <p>
+                An example of such an analysis is given below with data taken from an artificial layout of clumps 2 units square grouped into a second scale of pattern at 64 units (<a class="table-link" href="#fig-7-4">Fig. 7.4</a>). The graph of mean square against block size (<a class="table-link" href="#fig-7-5">Fig. 7.5</a>) shows very clearly the two scales of pattern present in the layout as a double peak.
+            </p>
+
+            <figure class="figure-break" id="fig-7-4">
+                <img src="../images/Fig.7.4.jpg" alt="An artificial 'community' with two scales of pattern">
+                <figcaption>
+                    <strong>Fig. 7.4</strong> An artificial 'community' with two scales of pattern (see text).
+                </figcaption>
+            </figure>
+
+            <figure class="figure-break" id="fig-7-5">
+                <img src="../images/Fig.7.5.jpg" alt="Mean square (variance)/block size graph with a double peak representing two scales of pattern">
+                <figcaption>
+                    <strong>Fig. 7.5</strong> Mean square (variance)/block size graph with a double peak representing two scales of pattern (see text).
+                </figcaption>
+            </figure>
+
+            <p>
+                The original method entailed using density as a measure of abundance but the approach was modified and extended (Kershaw, 1957) to enable percentage frequency or cover data to be used when the technique was being applied to grassland communities, etc. Frequency can be very readily utilized in this type of analysis, the basic unit of the grid being a sub-divided quadrat instead of a simple quadrat. Presence or absence is recorded for each sub-division of the basic grid unit (25 sub-divisions are usually sufficient) and a percentage frequency figure calculated for each quadrat in turn for the whole grid. The frequency data are then blocked up as before and analysed, the graph mean square/block size peaking at the mean area of the 'clump'. The conversion of the technique to cover data necessitates a change of approach in that instead of detecting the mean <em>area</em> of a 'clump' a line of cover readings is taken and analysed giving the mean <em>dimension</em> of a scale or scales of pattern. A Perspex frame has been designed to enable contiguous cover readings to be taken at intervals as small as 1 cm along a transect (<a class="table-link" href="#fig-7-6">Fig. 7.6</a>). Thin needles are lowered, or optical measure taken (by sighting through the two sets of holes on to the ground layer) and recorded, down one edge of the frame. The frame is then pivoted and the readings continued along the next row of holes that have thus been brought into line. Each set of five adjacent readings are grouped together and expressed as a percentage cover reading. The cover readings are then blocked up and analysed, the peaks in the graph representing the mean <em>dimension</em> of a scale of pattern.
+            </p>
+
+            <figure class="figure-break" id="fig-7-6">
+                <img src="../images/Fig.7.6.jpg" alt="A point quadrat for taking contiguous cover readings along a transect">
+                <figcaption>
+                    <strong>Fig. 7.6</strong> A point quadrat for taking contiguous cover readings along a transect. (From Kershaw, 1958; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+
+   <p>
+                Originally it was thought necessary to transform the data before analysing it but it appears that this is not essential (Greig-Smith, 1961<em>a</em>) unless tests of significance are to be made. The significance of any particular peak represents a difficulty that was initially overcome by a subjective approach. Under non-random conditions the use of a variance ratio test is invalidated and it was therefore necessary to fall back on the consistent appearance of a peak in a set of replicates. Thus if in a series of replicate samples two scales of pattern are detected at the same or closely similar block sizes in all the analyses, they can be taken as certain departures from randomness at these two scales. Thompson (1958) considered the statistical implications of the method and also suggested repeated sampling of a population would distinguish chance effects from steady trends inherent in the community. The general reliability of this approach has been tested by trials on artificial layouts of different types (Kershaw, 1957). In general as long as the basic unit is smaller than the smallest scale of pattern to be detected, the abundance of the species being investigated is not too low and particularly if some degree of replication is obtained, the results are reliably consistent (see also Greig-Smith, 1961<em>a</em>).
+            </p>
+
+            <p>
+                However, subsequent to this early work there has been an unfortunate degree of misinterpretation of the purpose of pattern analysis, coupled with attempts to measure <em>exactly</em> the particular scales of pattern present (Usher, 1969; 1975). The original concept recognised that in typical field situations there would probably be a <em>naturally large degree of variation</em> in the actual size of the pattern scales present. This would be particularly true of the secondary or tertiary pattern scales, controlled as they often are by larger scaled topographic or soil parameters (see below, <a class="table-link" href="chapter8.html">Chapter 8</a>). The important information derived from pattern analysis is that there are <em>two or three</em> pattern scales whose <em>mean</em> size allows the generation of causal hypotheses that can then subsequently be tested. The <em>accuracy</em> of this mean of course is very much a function of sample size as Kershaw (1957) demonstrated, and as a result the physical location of the start-point of a pattern transect is not important when there is an adequate level of transect replication. The degree of replication possible under field conditions is to a large extent controlled by the vegetation type and accordingly the sampling measure used (density, cover, or frequency), together with the requirement for information on pattern at the small-scale primary level in contrast to examination at secondary or tertiary scales. Thus, because of the step-wise blocking of the original quadrat data, a transect will contain a large number of single quadrat comparisons but only two half-transect blocks proving a single comparison. As a result large-scale pattern requires a considerable level of transect replication within an experimental plot. An alternative approach is to replicate the experimental <em>sample plots</em> which then usefully allows the empirical assessment of the statistical <em>significance</em> of variance peaks by virtue of their consistent appearance, although Mead (1974) has established a number of valid approaches to the problem of establishing the statistical significance of peaks within non-random data sets.
+            </p>
+
+            <p>
+                It is now generally accepted that single dimensional sampling is the most convenient approach even when using density data, since it is easier to obtain rapidly a clear picture of the dimension of the scales of pattern present with four transects of quadrats than it is to add more rows of transects to build up a complete grid. Numerous examples are available of various patterns in vegetation that have developed in response to certain factors and it is clear that the technique is more than sufficiently sensitive to detect very faint pattern.
+            </p>
+
+            <p>
+                The use of this approach to non-randomness in vegetation does enable a detailed approach to be made to the causal factors underlying the pattern (see below). When a pattern is very slight it is likely that one or relatively few environmental factors will be controlling it. Conversely, if a pattern is very marked, it is probable that a number of environmental factors are involved. In the former case it is often possible to make an approach to the causal factor involved, in the second instance the factors are often so numerous as to defeat any attempt at elucidating their effects and interactions. Similarly where a pattern is clearly visible without recourse to detailed statistical analysis, the complexity of the environmental background of such patterns is too great to enable a clear insight into the detailed mechanism. Thus a study of pattern is of considerable use in studies of interactions between the environment and vegetation and also between individual and individual. Pattern can similarly be expressed as a level of association between species (see an earlier section) and in fact the trend of association between species is often of considerable use in gaining an understanding of the causal factors of the pattern. Thus once two species are positively or negatively related in a community, the population will be non-random and the pattern thus present can be expressed either as an analysis of variance or as a correlation coefficient.
+            </p>
+
+            <p>
+                The relationship between quadrat size and the trend of detected association discussed in an earlier section is very marked in the variance analysis. Correlation coefficients similarly can be calculated for different block sizes and the changes of trend of association related to the scales of pattern of the species. A single approach to this aspect of non-randomness can be made by considering the covariance between two species and analysing it in a similar way to variance (Kershaw 1960<em>a</em>). Thus if two species <em>A</em> and <em>B</em> are not related in any way then \(\text{Var}\, A + \text{Var}\, B = \text{Var}\,(A + B)\). Conversely if they are associated in some way, the observed variance will be different from the expected variance. This is conveniently illustrated by considering two species <em>A</em> and <em>B</em> having two scales of pattern as shown in <a class="table-link" href="#fig-7-7">Fig. 7.7</a> A and B. If they are associated together positively then the analysis of the joint data of <em>A</em> and <em>B</em> (i.e. the original data of <em>A</em> added to the original data of <em>B</em>) will show an increase of variance over and above that expected on theoretical considerations (<a class="table-link" href="#fig-7-7">Fig. 7.7C</a>). Similarly if <em>A</em> and <em>B</em> are negatively related, the joint analysis of <em>A</em> and <em>B</em> will show a decrease of variance compared with that expected (<a class="table-link" href="#fig-7-7">Fig. 7.7D</a>). The difference between the observed mean square/block size graph for <em>AB</em> and that expected (i.e. the mean square/block size graph of <em>A</em> plus that of <em>B</em>) is a measure of the co-variance between <em>A</em> and <em>B</em> at different block sizes (see also Appendix 6).
+            </p>
+
+            <figure class="figure-break" id="fig-7-7">
+                <img src="../images/Fig.7.7.jpg" alt="Hypothetical patterns of two species when analysed separately and jointly">
+                <figcaption>
+                    <strong>Fig. 7.7</strong> <em>A</em> and <em>B</em> represent hypothetical patterns of two species when analysed separately. If analysed jointly their pattern will be as <em>C</em> if they are positively associated and as <em>D</em> if negatively associated.
+                </figcaption>
+            </figure>
+
+           <figure class="figure-break" id="fig-7-8">
+                <img src="../images/Fig.7.8.jpg" alt="Artificial layout of three species with primary and secondary scales of pattern">
+                <figcaption>
+                    <strong>Fig. 7.8</strong> Artificial layout of three species (&times;, o, and &bull;) each with a small primary and large secondary scale of pattern. Species &times; and o are positively associated together at both the primary and secondary pattern scale, whilst species &bull; is negatively associated at the primary scale but positively associated at the larger secondary scale.
+                </figcaption>
+            </figure>
+
+            <p>
+                In <a class="table-link" href="#fig-7-8">Fig. 7.8</a> three species with two identical scales of pattern are interrelated with different trends of association at different pattern scales. Thus species 1(&bull;) is negatively associated at the primary pattern scale with both species 2(o) and species 3(&times;). However, at the secondary pattern scale, all three species are <em>positively</em> associated together. The pattern analysis of data from such an artificial layout is given in <a class="table-link" href="#fig-7-9">Fig. 7.9</a> and the complete data set together with its analysis in Appendix 6. The pattern analysis is virtually identical for each of the three species as is to be expected, with a primary peak, representing the small clumps of individuals appearing at blocksize 2, and the secondary peak representing the aggregations of clumps, at block size 16. The covariance analysis (<a class="table-link" href="#fig-7-9">Fig. 7.9</a>) similar shows the extremely clear-cut relationships present, with species 2 and 3 markedly positively correlated at both primary and secondary scales, whilst species 1 and 2, and 1 and 3, are negatively correlated at block size 2 but positively correlated at the secondary pattern scale at blocksize 16 (see also Appendix 6).
+            </p>
+
+            <figure class="figure-break" id="fig-7-9">
+                <img src="../images/Fig.7.9.jpg" alt="Pattern and covariance analysis of the artificial data set">
+                <figcaption>
+                    <strong>Fig. 7.9</strong> Pattern and covariance analysis of the artificial data set provided in Appendix 6 and illustrated in <a class="table-link" href="#fig-7-8">Fig. 7.8</a> above.
+                </figcaption>
+            </figure>
+
+            <p>
+                An example from actual field data is given below, showing the relationship between <em>Carex bigelowii</em> and <em>Festuca rubra</em> in <em>Rhacomitrium</em> heath of Iceland (Kershaw, 1962<em>c</em>) (<a class="table-link" href="#fig-7-10">Fig. 7.10</a>). The micro-topography of the area shows two scales of pattern at block size 8 and 32 (equivalent to 80 cm and 3.2 m). The density and performance data (expressed as mean leaf length per quadrat of <em>Carex</em>) show an identical pattern which immediately suggests a correlation with the micro-topography of the area. The variance analysis of the density data for <em>Festuca rubra</em> is not as clear cut, apparently
+            </p>
+            <figure class="figure-break" id="fig-7-10">
+                <img src="../images/Fig.7.10.jpg" alt="The scales of pattern in Carex bigelowii, Festuca rubra and micro-topography in an Icelandic Rhacomitrium heath">
+                <figcaption>
+                    <strong>Fig. 7.10</strong> The scales of pattern in <em>Carex bigelowii</em>, <em>Festuca rubra</em> and micro-topography in an Icelandic <em>Rhacomitrium</em> heath (From Kershaw 1962<em>c</em>; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+
+            <p>
+                lacking the primary peak at block size 8 but having a marked peak again at block size 32. The covariance analyses (<a class="table-link" href="#fig-7-11">Fig. 7.11</a>) confirm the suspected relationship between micro-topography and the distribution of <em>Carex</em>. Both <em>Carex</em> density and <em>Carex</em> performance are obviously positively correlated with micro-topography and it is interesting to note the amplitude of the peak for performance/micro-topography is greater than density/micro-topography. This is a clear indication that the performance of <em>Carex</em> is affected more markedly by micro-topography than is the density. <em>Festuca</em> and <em>Carex</em> are shown to have a markedly negative correlation (<a class="table-link" href="#fig-7-11">Fig. 7.11</a>) and again the performance of <em>Carex</em> is more noticeably affected by <em>Festuca</em> than the density, which suggests the two species are competing actively. Finally the relationship between <em>Festuca</em> and micro-topography has a markedly negative correlation, as would be expected. The data were obtained from eight replicated lines of 10 cm quadrats, and the analyses accordingly show the mean dimension of scales of pattern. It is interesting to see how the covariance analysis has picked out the level of interaction between the species concerned and the micro-topography of the area, which enables the relative vigour of the species and also the relative effect of the environment (in this instance, micro-topography) on the two species to be assessed.
+            </p>
+
+            <figure class="figure-break" id="fig-7-11">
+                <img src="../images/Fig.7.11.jpg" alt="The relationships between Carex density, Carex performance, Festuca density and micro-topography, expressed as covariance">
+                <figcaption>
+                    <strong>Fig. 7.11</strong> The relationships between <em>Carex</em> density, <em>Carex</em> performance, <em>Festuca</em> density and micro-topography, expressed as covariance (see text). (From Kershaw, 1962<em>c</em>; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+        </details>
+</div>
+
         <a class="back-to-top" href="#top">Back to top</a>
     </div>
 </main>
@@ -25,6 +816,7 @@
 <footer>
     <p>&copy; 2026 Quantitative and Dynamic Plant Ecology</p>
 </footer>
+
 
 </body>
 </html>
