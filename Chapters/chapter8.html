@@ -1,23 +1,453 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="https://jsdelivr.net" async></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chapter 8 - Quantitative and Dynamic Plant Ecology</title>
     <link rel="stylesheet" href="../css/styles.css">
+
+    <style>
+        a.table-link {
+            color: #2f5d3a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a.table-link:hover {
+            color: #3d7349;
+            text-decoration: none;
+        }
+
+        details.section > summary {
+            font-size: 1.17em;
+            font-weight: bold;
+            color: #2f5d3a;
+            cursor: pointer;
+            margin: 1em 0 0.5em 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.section > summary::-webkit-details-marker {
+            display: none;
+        }
+        details.section > summary::after {
+            content: '▼';
+            font-size: 0.75em;
+            color: #2f5d3a;
+            transition: transform 0.2s;
+        }
+        details.section[open] > summary::after {
+            transform: rotate(180deg);
+        }
+        details.section > summary:hover {
+            color: #3d7349;
+        }
+
+        .abc-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .abc-list li {
+            margin-bottom: 0.6em;
+        }
+
+        /* Data table for aligned values */
+        .data-table {
+            margin: 15px 0;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .data-table td {
+            padding: 4px 10px;
+            text-align: center;
+        }
+
+        .data-table td.label {
+            text-align: left;
+            font-weight: bold;
+            padding-right: 15px;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #acd8af;
+        }
+
+        svg {
+            width: 100%;
+            max-width: 1000px;
+            display: block;
+            margin: auto;
+        }
+
+        .box {
+            fill: #fff;
+            stroke: #333;
+            stroke-width: 0.8;
+        }
+
+        .label {
+            font-size: 13px;
+            text-anchor: middle;
+        }
+
+        .arr {
+            stroke: #333;
+            stroke-width: 1;
+            fill: none;
+            marker-end: url(#arrow);
+        }
+    </style>
 </head>
+
 <body>
 
 <nav>
     <a href="../index.html">Home</a>
     <a href="../Chapters.html">Chapters</a>
     <a href="../Data.html">Data</a>
+    <a href="../Index-page.html">Index</a>
 </nav>
 
 <main>
     <div class="chapter" id="chapter8">
-        <h2>Chapter 8: THE CASUAL FACTORS OF PATTERN</h2>
-        <p>1. Morphological pattern. 2. Environmental pattern. 3. Sociological pattern. General considerations.</p>
+        <h2>Chapter 8: THE CAUSAL FACTORS OF PATTERN</h2>
+        <p>
+            Pattern in vegetation is the spatial arrangement of individuals of a species; correlation methods are usually employed to examine the detailed relationships existing between different species, but clearly both are different aspects of a general phenomenon. It is impossible to discuss one without considerations involving the other and, accordingly, the causal factors relating to pattern overlap, to a considerable extent, those factors relating to correlation discussed in <a class="table-link" href="chapter5.html">Chapter 5</a>. This separation of 'pattern' and 'correlation' is artificial, but has been made for the sake of clarity.
+        </p>
+
+        <p>
+            Since the initial demonstration by Gleason (1920) and Svedberg (1922) of patchy distribution of individuals in an apparently uniform area, a considerable effort has been made to detect non-randomness in vegetation. Most authors concluded that vegetative spread and heavy seeds were the two most likely factors which cause such an aggregation of individuals. Ashby (1948) endorsed these views but pointed out that 'overdispersion is present in species where there is no obvious biological reason for it'. He suggested that an overdispersed species may produce a secondary overdispersion among other species of the community, and this could possibly account for the otherwise inexplicable pattern (discounting obvious soil heterogeneity). Goodall (1952<em>b</em>) and Greig-Smith (1952<em>a</em>) both suggested that cyclical regeneration in patches as postulated by Watt (1974<em>a</em>) could produce pattern in vegetation, but there still remained numerous cases where an explanation was difficult. Following the development of techniques of pattern analysis (Greig-Smith 1952<em>a</em>, 1961<em>a</em>; Kershaw, 1957, 1960<em>a</em>), it is apparent that a very wide range of pattern scales are present in vegetation. Some of these patterns probably reflect a correspondingly wide range of variation of some factors of the environment. Sometimes it has proved impossible to understand all the factors responsible for a certain pattern and often a scale of pattern is related to one of the more obvious or more easily measured of a group of closely interrelated environmental factors. In addition to the original summary of Kershaw (1963), Greig-Smith (1979) has recently provided an excellent updated summary of the range of pattern scales occurring and their causality.
+        </p>
+    </div>
+
+    <div class="chapter-section">
+        <details class="section">
+            <summary>Morphological pattern</summary>
+
+            <p>
+                Where a species has a densely tussocked form, or where the basal leaves form a rosette, then the smallest pattern present in an analysis will be a measure of the mean size of an individual. In these cases it is clear that the morphology of a species will produce small scale pattern and, further more, this scale of pattern will be imposed on other species present. An example of apparent spatial exclusion is given by Kershaw (1958) for <em>Agrostis tenuis</em>, which showed a marked scale of pattern at 3.2 m. <em>Dactylis glomerata</em> and <em>Lolium perenne</em> also showed this same scale of pattern but were negatively associated with <em>Agrostis</em>, and thus appeared to be spatially excluded. In fact the distribution of these species was controlled in this area mainly by the depth of soil, <em>Agrostis</em> growing more densely on the shallower areas of soil, and the other species on the areas of deeper soil. Thus pattern which would appear at first sight to be due to spatial exclusion of one species by another, may in fact be controlled by independent factors of the environment.
+            </p>
+
+            <p>
+                Where the species under consideration has an extensive rhizome system, several scales of pattern are usually evident as the result of the characteristic system of branching and leaf-production of that species. Phillips (1954<em>a</em>) showed for <em>Eriophorum angustifolium</em> three scales of pattern that could be attributed to morphology (<a class="table-link" href="#fig-8-1">Fig. 8.1</a>). The morphology of <em>Eriophorum</em> gives a characteristic grouping of aerial shoots (<a class="table-link" href="#fig-8-2">Fig. 8.2</a>) separated by a length of rhizome which is equivalent to a year's increment of growth. The double primary peak is due to the grouping of shoots round the parent shoot from backwardly directed short rhizomes giving a peak at block size 2 (200 cm<sup>2</sup>) and a larger scale of grouping due to longer rhizomes directed forwards and giving a peak at block size 8 (mean area 800 cm<sup>2</sup>). The large peak at block size 64 reflects the mean size of a complete individual (mean area 0.64 m<sup>2</sup>). A similar pattern series was detected in <em>Trifolium repens</em> (Kershaw, 1959) with three scales of pattern (<a class="table-link" href="#fig-8-3">Fig. 8.3</a>) equivalent to first and second order branches and to the complete stolon system of the plant (<a class="table-link" href="#fig-8-4">Fig. 8.4</a>). Numerous other examples of morphological pattern have been described (Agnew, 1961; Anderson, 1961<em>a</em>, 1961<em>b</em>; Greig-Smith, 1961<em>a</em>, 1958, 1959; Kershaw and Tallis, 1958), and in general, scales of pattern at small block sizes may be attributed to the morphology of the species.
+            </p>
+
+            <figure class="figure-break" id="fig-8-1">
+                <img src="../images/Fig.8.1.jpg" alt="Three scales of pattern in Eriophorum angustifolium represented by three peaks in the graph mean square/block size">
+                <figcaption>
+                    <strong>Fig. 8.1</strong> Three scales of pattern in <em>Eriophorum angustifolium</em> represented by three peaks in the graph mean square/block size. (From Phillips, 1954<em>a</em>; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+
+            <figure class="figure-break" id="fig-8-2">
+                <img src="../images/Fig.8.2.jpg" alt="Diagrammatic representation of the three scales of morphological pattern in Eriophorum angustifolium">
+                <figcaption>
+                    <strong>Fig. 8.2</strong> Diagrammatic representation of the three scales of morphological pattern in <em>Eriophorum angustifolium</em>.
+                </figcaption>
+            </figure>
+
+            <p>
+                The pattern due to the morphology of the rhizome can give useful information as
+            </p>
+           <figure class="figure-break" id="fig-8-3">
+                <img src="../images/Fig.8.3.jpg" alt="Three scales of pattern in Trifolium repens shown by three peaks, at block size 1, 4 and 32, on the graph mean square/block size">
+                <figcaption>
+                    <strong>Fig. 8.3</strong> Three scales of pattern in <em>Trifolium repens</em> shown by three peaks, at block size 1, 4 and 32, on the graph mean square/block size.
+                </figcaption>
+            </figure>
+
+            <figure class="figure-break" id="fig-8-4">
+                <img src="../images/Fig.8.4.jpg" alt="Diagrammatic representation of the three scales of morphological pattern in Trifolium repens">
+                <figcaption>
+                    <strong>Fig. 8.4</strong> Diagrammatic representation of the three scales of morphological pattern in <em>Trifolium repens</em>.
+                </figcaption>
+            </figure>
+
+            <p>
+                The pattern due to the morphology of the rhizome can give useful information as to the level of performance of a species in different areas. It is clear that a measure of performance such as the mean annual extension of a rhizome system gives a good indication of the vigour of a plant and one which would be markedly controlled by the environment. Thus a series of pattern analyses from different plots over the range of distribution of a species should show a progressive shift of peaks which would reflect the changing morphology. Phillips (1954<em>a</em>) demonstrated such a variation of morphology in <em>Eriophorum</em> growing in different plant communities; the scales of pattern reflecting the morphology of the rhizome were very much smaller where the habitat was less favourable. (<a class="table-link" href="#fig-8-5">Fig. 8.5</a> and compare <a class="table-link" href="#fig-8-1">Fig. 8.1</a> above.) Anderson (1961<em>a</em>) and Kershaw (1959) discuss similar effects in <em>Vaccinium</em>, <em>Calluna</em>, <em>Pteridium</em> and <em>Trifolium</em> and it is apparent that valuable information can be obtained from comparisons of this sort.
+            </p>
+
+            <figure class="figure-break" id="fig-8-5">
+                <img src="../images/Fig.8.5.jpg" alt="The variation of pattern scales of Eriophorum angustifolium in two communities, Calluna vulgaris, Erica cinerea (A) and Trichophorum caespitosum (B)">
+                <figcaption>
+                    <strong>Fig. 8.5</strong> The variation of pattern scales of <em>Eriophorum angustifolium</em> in two communities, <em>Calluna vulgaris</em>, <em>Erica cinerea</em> (A) and <em>Trichophorum caespitosum</em> (B). (From Phillips, 1954<em>a</em>; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+
+            <p>
+                The analysis of morphological pattern can also be related to the age of a rhizome system, as the pattern and size of branches vary with age and correspondingly alter the trend in a series of pattern analyses. The morphological pattern of <em>Agrostis tenuis</em> colonizing a derelict sand pit shows such a progressive change (Kershaw, 1958). The patches of sampled <em>Agrostis</em> varied in diameter from young clumps a few centimetres in diameter to large circular patches. The scales of pattern detected corresponding to the diameter of the patch are given below (<a class="table-link" href="#table-8-1">Table 8.1</a>). The three scales of pattern (block sizes 2, 8 and 32, equivalent to 13, 52 and 208 cm<sup>2</sup>) in the smallest clump correspond to first order branch and second order branch and to the complete rhizome system respectively. As the clumps increase in diameter the size of the complete rhizome system progressively increases, but the primary and secondary scales are simultaneously maintained. At the largest clump size investigated the maximum scale of pattern and the smaller scales of pattern are maintained and there appears a fourth scale of pattern which is caused by the primary branch systems separating away from the parent rhizome by decay of the older parts and appearing as established individuals. These 'fragments' will presumably then follow the same cycle of events.
+            </p>
+
+            <figure class="figure-break" id="table-8-1">
+                <figcaption><strong>Table 8.1</strong> The scales of pattern present in analyses of tiller density from clumps of <em>Agrostis</em> of varying diameter. (From Kershaw, 1958; courtesy of <em>J. Ecol.</em>)</figcaption>
+                <table style="width:100%; border-collapse: collapse; margin-top: 10px; text-align: left;">
+                    <thead>
+                        <tr style="border-top: 2px solid #333; border-bottom: 1px solid #333;">
+                            <th style="padding: 6px 10px; text-align:center;">Clump width<br>(cm)</th>
+                            <th style="padding: 6px 10px; text-align:center;">Density of<br>tillers</th>
+                            <th colspan="6" style="padding: 6px 10px; text-align:center;">Peaks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">97</td>
+                            <td style="text-align:center;">1.26</td>
+                            <td style="text-align:center;"></td>
+                            <td style="text-align:center;">2</td>
+                            <td style="text-align:center;">8</td>
+                            <td style="text-align:center;">32</td>
+                            <td style="text-align:center;"></td>
+                            <td style="text-align:center;"></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">107</td>
+                            <td style="text-align:center;">1.42</td>
+                            <td style="text-align:center;"></td>
+                            <td style="text-align:center;">2</td>
+                            <td style="text-align:center;">8</td>
+                            <td style="text-align:center;"></td>
+                            <td style="text-align:center;">64</td>
+                            <td style="text-align:center;"></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">114</td>
+                            <td style="text-align:center;">1.56</td>
+                            <td style="text-align:center;"></td>
+                            <td style="text-align:center;">2</td>
+                            <td style="text-align:center;">8</td>
+                            <td style="text-align:center;"></td>
+                            <td style="text-align:center;">64</td>
+                            <td style="text-align:center;"></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">130</td>
+                            <td style="text-align:center;">1.74</td>
+                            <td style="text-align:center;"></td>
+                            <td style="text-align:center;">2</td>
+                            <td style="text-align:center;">8</td>
+                            <td style="text-align:center;"></td>
+                            <td style="text-align:center;"></td>
+                            <td style="text-align:center;">128</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 5px 10px; text-align:center;">137</td>
+                            <td style="text-align:center;">1.72</td>
+                            <td style="text-align:center;"></td>
+                            <td style="text-align:center;">2</td>
+                            <td style="text-align:center;">8–16</td>
+                            <td style="text-align:center;"></td>
+                            <td style="text-align:center;"></td>
+                            <td style="text-align:center;">128</td>
+                        </tr>
+                        <tr style="border-bottom: 2px solid #333;">
+                            <td style="padding: 5px 10px; text-align:center;">229</td>
+                            <td style="text-align:center;">1.90</td>
+                            <td style="text-align:center;">1</td>
+                            <td style="text-align:center;"></td>
+                            <td style="text-align:center;">8</td>
+                            <td style="text-align:center;">32</td>
+                            <td style="text-align:center;"></td>
+                            <td style="text-align:center;">128</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </figure>
+
+            <p>
+                Thus the morphological pattern, though usually expected at the smaller block sizes, if of considerable interest and can be often helpfully used to demonstrate the relationship between the morphology of the individuals and the environment, or conversely a progressive change in morphology with time. It should be pointed out that not all small-scale patterns are necessarily morphological patterns, and in fact pattern at block sizes 1–2 (mean dimensions 5–10 cm) has in several instances been attributed to other intrinsic properties of the plant, or of the community or environment (see below).
+            </p>
+
+            <p>
+                Conversely morphological patterns are not always restricted to the smaller block sizes; they can equally be detected at the larger block sizes.
+            </p>
+
+            <p>
+                Chadwick (1960) describes an interesting historically determined pattern in <em>Nardus stricta</em>, which is best described as a large-scale morphological pattern. Two scales of pattern are detected, one at block size 2–4 (10–20 cm) caused by the morphology of <em>Nardus</em>, and a secondary peak at block size 32 (160 cm). The consistency of the secondary peak (<a class="table-link" href="#fig-8-6">Fig. 8.6</a>) is surprising, and it would seem it is therefore not correlated with an environmental factor which would in fact fluctuate from site to site. Chadwick interprets this scale of pattern as the size of 'clone', reflecting the changes of rhizome growth since the grazing management of the Welsh mountains was changed. Thus with the advent of rationing in the first world war and the demand for smaller joints of meat the hill farmers changed over from old wethers which had effectively controlled the spread of <em>Nardus</em> by grazing, to breeding ewes which are much more selective in their grazing and do not touch <em>Nardus</em> unless more palatable species are absent. In response to this change the <em>Nardus</em> was able to spread and has actively done so ever since. Examination of the rhizome morphology shows a multidirectional growth, the old rhizome dying away behind and giving rise to a number of separate clumps each of which continues (as an individual) the centrifugal growth of the colony. The annual increment of growth is about 2 cm which over a period of 40 years would result in a scale of pattern of diameter of 160 cm equivalent in fact to the pattern at block size 32.
+            </p>
+
+            <figure class="figure-break" id="fig-8-6">
+                <img src="../images/Fig.8.6.jpg" alt="The pattern scales of Nardus stricta in a number of upland grassland sites">
+                <figcaption>
+                    <strong>Fig. 8.6</strong> The pattern scales of <em>Nardus stricta</em> in a number of upland grassland sites (see text). (From Chadwick, 1960; courtesy of Blackwell Sci. Pub.)
+                </figcaption>
+            </figure>
+
+            <p>
+                Austin (1968) examining the pattern in <em>Zerna erecta</em> growing on the North Downs in Kent, found very marked levels of contagion at the larger block sizes ranging from block size 32 to 128. The results were interpreted in an analogous way to Chadwick's <em>Nardus</em> data. Using an extensive series of turf dissections together with a vector analysis of the data in each block dissected, Austin demonstrated a pattern of rhizome orientation consistent with growth from centres of colonization (<a class="table-link" href="#fig-8-7">Fig. 8.7</a>). The spreading rings could be variable in size and since the length of 'intercept' of the randomized sample transects could also vary markedly, the observed variation of this pattern scale is understandable.
+            </p>
+
+  <figure class="figure-break" id="fig-8-7">
+                <img src="../images/Fig.8.7.jpg" alt="Proposed orientation of stolons in the turf and observed average orientation of stolons after vector analysis within each grid unit">
+                <figcaption>
+                    <strong>Fig. 8.7</strong> <strong>(a)</strong> Proposed orientation of stolons in the turf. <strong>(b)</strong> Observed average orientation of stolons after vector analysis within each grid unit. (From Austin, 1968; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+        </details>
+    </div>
+
+    <div class="chapter-section">
+        <details class="section">
+            <summary>Environmental pattern</summary>
+
+             <p>
+                The effects of major discontinuities of the environment on vegetation are usually well marked and, though such reaction of the vegetation result in patterns in the true sense of the word, these major effects, often on a large scale, are obvious as a change of floristic composition. Such a pattern is readily visible without recourse to quantitative method and calls for little comment. It has become increasingly evident that extremely small variations of an environmental factor (or factors) operating over quite large areas will produce a corresponding variation in the vegetation. Such patterns usually become apparent at the medium and larger block sizes in any particular area. Thus environmental pattern is developed in vegetation in response to a general and overall variation of one of the major environmental factors and produces a pattern of density distribution. The first demonstration of environmentally determined pattern showed the close relationship between the pattern of <em>Agrostis tenuis</em> and soil depth in an upland grassland area which was mentioned above (Kershaw, 1958). The associated species <em>Dactylis</em>, <em>Lolium</em> and <em>Trifolium</em> were more abundant on the deeper area of soil while conversely <em>Agrostis</em> was more dense on the shallower soil and their pattern, though on the same scale, was in fact an inverse pattern. The mean rooting depths of these species under normal conditions suggests a possible explanation of this pattern: <em>Agrostis</em> normally produces a shallow root system whilst the other species root at much greater depths. Thus the limitation of root development in <em>Dactylis</em>, etc., seriously affects the capabilities of these species and accordingly they are only likely to survive on the areas of deeper soil (Kershaw, 1959). The effect of a small variation in soil depth on the distribution of species in the area was initially somewhat unexpected, but it now seems highly likely that numerous other soil factors will be shown to have a measurable effect on the distribution of species within an area which at first sight appears to be uniform vegetation.
+            </p>
+
+            <p>
+                Brereton (1971) examining the population structure of <em>Salicornia</em> and <em>Puccinellia</em> in salt marshes in N. Wales concluded that it was basically related to soil texture. Variation of soil texture in a spatial pattern produces a correlated pattern of soil moisture level which, in turn, controls species survival. Soil moisture level also affects soil plasticity, aeration and salinity, all of which affect the establishment of seedlings and their subsequent performance.
+            </p>
+
+            <p>
+                Anderson (1961<em>a</em> and <em>b</em>), investigating the pattern scales in <em>Pteridium</em> and <em>Vaccinium myrtillus</em>, examined a number of edaphic fators including soil depth, pH, total exchangeable bases and oxygen diffusion rate. Of these factors, oxygen diffusion rate showed a strong correlation with the pattern of distribution of both <em>Pteridium</em> (<a class="table-link" href="#fig-8-8">Fig. 8.8</a>) and <em>Vaccinium</em>. Hall (1967; 1971) examined the pattern scales and their interactions in <em>Brachypodium pinnatum</em>, <em>Festuca rubra</em>, and <em>Bromus erecta</em> on the South Downs in Kent. He revealed an extremely complex situation with several marked pattern correlations with soil nitrogen, iron and boron. The pattern data for <em>Festuca</em> are shown below (<a class="table-link" href="#fig-8-9">Fig. 8.9</a>) together with the marked interactions with soil iron and boron. Both these plant trace-nutrients are known to be usually of low availability in calcareous soils (Russel, 1961), and it is understandable that they are involved in the control of the pattern of at least the common chalk grass species. Hall also shows an overall control of pattern by soil depth with a resultant species interaction which is very clear cut (<a class="table-link" href="#fig-8-10">Fig. 8.10</a>). Clearly soil factors are of fundamental importance in the control of pattern scales, but it is only recently that specific soil parameters have been correlated with particular pattern scales. This largely results from the difficulties of analysing soil properties in large numbers of replicates. In many situations soil properties correlating with pattern scales will represent a complex of individual parameters. Where pattern is related to obvious surface micro-topographical variation a similar complex of interacting factors will also operate. For example Greig-Smith (1961<em>b</em>) showed that the pattern of soil level
+            </p>
+
+    <figure class="figure-break" id="fig-8-8">
+                <img src="../images/Fig.8.8.jpg" alt="Analysis of Pteridium frond density data and the corresponding soil oxygen diffusion data">
+                <figcaption>
+                    <strong>Fig. 8.8</strong> <strong>(a)</strong> Analysis of <em>Pteridium</em> frond density data and <strong>(b)</strong> the corresponding soil oxygen diffusion data. (From Anderson, 1961; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+
+            <figure class="figure-break" id="fig-8-9">
+                <img src="../images/Fig.8.9.jpg" alt="The scale of pattern in Festuca with the correlated pattern of soil iron and boron">
+                <figcaption>
+                    <strong>Fig. 8.9</strong> <strong>(a)</strong> The scale of pattern in <em>Festuca</em> with <strong>(b)</strong> the correlated pattern of soil iron and <strong>(c)</strong> the correlated pattern of soil boron. <strong>(d)</strong> The correlation of pattern scales between soil iron and soil boron levels. (From Hall, 1967; Ph.D Thesis, London.)
+                </figcaption>
+            </figure
+
+            <p>
+                formed of alternating hollows and mounds was correlated with the distribution of several dune slack species. Similarly, Kershaw (1962<em>c</em>) obtained a relationship between the micro-topography of a <em>Rhacomitrium</em> heath in Central Iceland and the distribution of <em>Carex bigelowii</em> and <em>Festuca rubra</em> (see above). In some reported investigations there is a marked pattern at the largest block size caused by an almost imperceptible slope in the area sampled and such a large and intense scale of pattern may often obscure smaller patterns due to other causes (see Greig-Smith 1961<em>a</em>). Similar, but more obvious, patterns have been reported by Billings and Mooney (1959) and Warren Wilson (1952).
+            </p>
+
+           <figure class="figure-break" id="fig-8-10">
+                <img src="../images/Fig.8.10.jpg" alt="The correlation of soil depth and pattern scales in Festuca, Bromus, and Brachypodium">
+                <figcaption>
+                    <strong>Fig. 8.10</strong> The correlation of soil depth and pattern scales in <strong>(a)</strong> <em>Festuca</em>, <strong>(b)</strong> <em>Bromus</em>, <strong>(c)</strong> <em>Brachypodium</em>. (From Hall 1967; Ph.D. Thesis, London.)
+                </figcaption>
+            </figure>
+
+            <p>
+                Thus it seems likely that drainage, availability of water, leaching, nutrient supply and pH would tend to vary together with changes in micro-topography and it would be difficult, if not impossible, to decide which factor or group of factors was directly controlling the distribution of a species. However, it is suggested that a slight fluctuation of pH or ion concentration would result in a detectable vegetational pattern, and it is interesting that Pigott has demonstrated considerable pH gradients over very short distances in the Burren Peninsula in Ireland. Snaydon (1962) has shown a similar steep pH gradient and also a gradient of calcium, phosphate and potassium concentration, varying by a factor of up to 3 in a distance of only 60 cm. It seems possible that similar or even steeper gradients will prove to be a general characteristic of undisturbed soils, producing the corresponding variations in the vegetation (see also <a class="table-link" href="chapter5.html">Chapter 5</a>). Thus the demonstration of a correlation between soil oxygen diffusion rate, and concentration of soil iron or boron (see above) are only three of the probable soil factors controlling pattern. Undoubtedly micro-gradients of other parameters will in the future be demonstrated as important in the control of pattern.
+            </p>
+
+            <p>
+                Other environmental parameters are of equal importance in controlling pattern scales. Kershaw and Rouse (1971) examined the pattern in the homogeneous and often pure stands of the ground lichen <em>Cladonia alpestris</em>, in spruce-lichen woodland in N. Ontario. It had been shown previously that the lichen mat acts as an extremely efficient mulch, the moisture content of the soil layers underlying a sample quadrat effectively denoting the relative amounts of integrated net radiation at that point, over the preceding period of weeks. Furthermore, since the metabolism of a lichen is entirely dependent on it being wet or at least moist, the relative drying rate of the lichen canopy will also control the growth pattern of the lichen. Pattern analysis of the depth of lichen mat, soil moisture (as a measure of incoming energy and hence drying rate of the lichen) and per cent cover of an associated woody shrub species <em>Ledum groenlandicum</em>, are given below (<a class="table-link" href="#fig-8-11">Fig. 8.11</a>). The covariance data (<a class="table-link" href="#fig-8-12">Fig. 8.12</a>) show a marked positive relationship between <em>Ledum</em> and soil moisture. The homogeneous lichen surface in fact is a mosaic of differential growth rates induced by a mosaic of differential rates of drying of the lichen surface. These rates in turn are related to a complex of tree shadows changing throughout the day and year as the sun alters its position. The existence of this gradient and its effectiveness was demonstrated by measurements of the drying rate of the lichen surface, at varying distances into an open area of woodland (<a class="table-link" href="#fig-8-13">Fig. 8.13</a>). Yarranton and Green (1966) have shown two marked pattern scales in four lichen species growing on rock surfaces. The primary pattern scale is related to the angle of slope of the rock surface and the secondary pattern scale to vertical position on the cliff. Certainly the secondary pattern scale represents an additional example of micro-climate control of pattern scales, and it is probable that in the future other microclimate parameters will be shown to control patterns of species distribution (see also Barclay-Estrup, 1971, p. 75).
+            </p>
+
+           <figure class="figure-break" id="fig-8-11">
+                <img src="../images/Fig.8.11.jpg" alt="The pattern analysis of the ground layer of uniform spruce-lichen woodland">
+                <figcaption>
+                    <strong>Fig. 8.11</strong> The pattern analysis of the ground layer of uniform spruce-lichen woodland. <strong>(a)</strong> Soil moisture; <strong>(b)</strong> <em>Ledum groenlandicum</em>; <strong>(c)</strong> depth of lichen mat. (From Kershaw and Rouse 1971; reproduced by permission of the National Research Council of Canada from <em>Can. J. Bot.</em>, <strong>49</strong>, pp. 1389–1399).
+                </figcaption>
+            </figure>
+
+
+           <figure class="figure-break" id="fig-8-12">
+                <img src="../images/Fig.8.12.jpg" alt="Covariance analysis of the pattern interactions of soil moisture with Ledum groenlandicum and depth of lichen mat">
+                <figcaption>
+                    <strong>Fig. 8.12</strong> Covariance analysis of the pattern interactions of soil moisture with <strong>(a)</strong> <em>Ledum groenlandicum</em>; <strong>(b)</strong> depth of lichen mat, in spruce-lichen woodland. (From Kershaw and Rouse 1971; courtesy of <em>Canadian Journal of Botany</em>.)
+                </figcaption>
+            </figure>
+
+            <figure class="figure-break" id="fig-8-13">
+                <img src="../images/Fig.8.13.jpg" alt="Drying rate of the lichen canopy at the surface and 2.5 cm down on three sites">
+                <figcaption>
+                    <strong>Fig. 8.13</strong> Drying rate of the lichen canopy at <strong>(a)</strong> the surface, <strong>(b)</strong> 2.5 cm down on three sites, 12 m, 6 m, and 2 m into an open area in spruce-lichen woodland. (From Kershaw and Rouse, 1971; courtesy of <em>Can. J. Bot.</em>)
+                </figcaption>
+            </figure>
+        </details>
+    </div>
+
+    <div class="chapter-section">
+        <details class="section">
+            <summary>Sociological pattern</summary>
+
+            <p>
+                The term 'sociological pattern' covers a range of pattern units which are the products of several inter-related causal factors operating at small block sizes (up to a pattern scale of 80 cm dimensions in grassland, for example). These factors are partly due to intrinsic properties of the plants themselves and partly due to the micro-environment. Thus sociological pattern is a product of the interaction of species on species and individual on individual which may or may not be directly modified by micro-environment.
+            </p>
+
+            <p>
+                These small-scale sociological effects often take the form of a mosaic of patches of different density levels dynamically related to each other in time and space. The causal factors of sociological pattern are not only dependent on the competitive ability of an individual (which may also be, in part, dependent on the micro-environment), but also on the possible presence of toxins exuded by an individual, and its age. Several of these relationships can be examined by correlation methods and have been discussed previously (<a class="table-link" href="chapter5.html">Chapter 5</a>). However, they are usually evident in studies of pattern and are included here for completeness.
+            </p>
+
+           <p>
+                Almost every effect of one species on another (excluding parasitism) is in the form of a modification of the environment and it is possible that the environmental pattern which limits the distribution (in terms of density) of a species was in the first place imposed on the environment by another species. Zinke (1962) investigated the modification of the environment under <em>Sequoia gigantea</em>, <em>Pinus contorta</em> and other species. These modifications were expressed by pH, nitrogen content and exchangeable bases in the surface mineral soil. There was a marked radial relationship between these soil factors and tree cover (<a class="table-link" href="#fig-8-14">Fig. 8.14</a>) and it is readily understood how such a pattern of environmental factors would impose a corresponding pattern of ground vegetation detectable for several years after the removal of the tree cover. The steady accumulation of leaf litter and corresponding increase in soil nitrogen is a well marked and expected result of tree establishment in a given site. It is very likely that similar less obvious gradients are developed in relation to all perennial species and a mosaic of micro-environmental variations will be rapidly developed which will subsequently influence the establishment of other species or individuals in the area. Accordingly some small-scale patterns, which strictly speaking should be grouped under 'Environmental Pattern', may be included in this section. This is quite justified by the realization that under different conditions of the environment the outcome of competition may be different: thus under a deficiency of soil nitrogen species <em>A</em> may suppress species <em>B</em> in competition although <em>D</em> could have grown satisfactorily in the absence of <em>A</em>; at a high level of soil nitrogen <em>B</em> may well be able to grow with <em>A</em> or even suppress it.
+            </p>
+
+            <figure class="figure-break" id="fig-8-14">
+                <img src="../images/Fig.8.14.jpg" alt="The gradient of pH and nitrogen of surface mineral soil under a tree of Pinus contorta">
+                <figcaption>
+                    <strong>Fig. 8.14</strong> The gradient of pH <strong>(A)</strong> and nitrogen (per cent by weight) <strong>(B)</strong> of surface mineral soil under a tree of <em>Pinus contorta</em>. The relative proportions of wind directions in the area are indicated. (From Zinke, 1962; courtesy of <em>Ecology</em>.)
+                </figcaption>
+            </figure>
+
+            <p>
+                Since Watt (1947<em>a</em>) outlined several systems in which species were related in cyclical phasic development (see <a class="table-link" href="chapter4.html">Chapter 4</a>), such cyclic phases have been suggested as one of the possible causes of pattern in vegetation. Relatively few further examples of cycles involving several species have been reported in the literature and it would appear that such cycles are rather exceptional and therefore one has to look elsewhere for a general explanation of patterns which are not causally related to environment and morphology. On the other hand the description of cyclical <em>density</em> phases of <em>Pteridium</em> in a pioneer, building, mature and degenerate series (Watt, 1947<em>a</em> and <em>b</em>) (pp. 63–5), where the performance fluctuates, has been confirmed by several workers since (<a class="table-link" href="chapter4.html">Chapter 4</a>). This is distinct from cycles in which the actual species change in a recognizable sequence. Watt (1955) shows that <em>Calluna</em> follows the same phasic development and furthermore that <em>Pteridium</em> as an associated species is inversely related in its distribution to <em>Calluna</em>. Thus where <em>Calluna</em> is at its building/mature phases, bracken is at its minimum development; conversely where <em>Calluna</em> is in its degenerate phase bracken is very much more in evidence. Concurrently, the competitive ability changes with the age series described as pioneer, building, mature and degenerate.
+            </p>
+
+            <p>
+                The phasic development of <em>Pteridium</em> and <em>Calluna</em> have been confirmed by Anderson (1961<em>a</em> and <em>b</em>), Nicholson and Robertson (1958) and the 'marginal effect' of 'advancing front' as described by Watt (1947) and representing the pioneer and building phases, has also been reported in several additional species. Thus Ovington (1953), Caldwell (1957), Pénzes (1958; 1960) and Kershaw (1962<em>a</em>) have described many examples of advancing fronts of even-aged rhizomes at an optimum level of performance (p. 67). Quantitative data showing the relationship between performance and age in <em>Alchemilla alpina</em> and <em>Carex bigelowii</em> (Kershaw 1960<em>b</em>, 1962<em>c</em>) (Figs. 4.11 and 4.12) together with the general observations on the occurrence of advancing fronts, suggest that the performance of most if not all perennial plants will vary with age. Correspondingly the variation of competitive ability with age (Watt, 1955) is likely to be a general phenomenon. Data on the variation of density of <em>Salix herbacea</em> as it is invaded by an 'advancing front' of <em>Eriophorum angustifolium</em> are given by Kershaw (1962<em>a</em>) and confirm the relationship between age and competitive ability. The variation in density of <em>Salix</em> taken from a line of contiguous quadrats running through a circular patch of <em>Eriophorum</em> actively invading a <em>Salix herbacea</em> sward has been discussed previously (p. 69) and the data show the density of <em>Salix</em> to be negatively related to the density of <em>Eriophorum</em> (Fig. 4.9). Furthermore the performance of <em>Eriophorum</em> (leaf length) is negatively related to the density of <em>Salix</em>. Thus when <em>Eriophorum</em> is at an optimum level of performance and density, the density of <em>Salix</em> is at a minimum. Austin (1968) in a similar situation has provided evidence of competition between <em>Zerna erecta</em> and <em>Carex flacca</em>. The internode lengths of the rhizomes of <em>C. flacca</em> were markedly shorter when growing within the clumps of <em>Z. erecta</em> than elsewhere (\(\bar{x} = 1.32 \pm 0.11\) and \(\bar{x} = 2.48 \pm 0.18\)) respectively, \(P < 0.1\) per cent). Since performance varies with age, and the ability to compete varies with the general level of performance of an individual, most if not all perennial plants will have gradually diminishing competitive ability with increase in age. Age as a causal factor of pattern would appear to be of considerable and widespread importance in perennial species, and a mosaic of <em>density phases</em> of a species imposed by the varying competitive ability of an associated species is of frequent occurrence and quite independent of any other environmental consideration. The findings of Barclay-Estrup and Gimingham (1969), and Barclay-Estrup (1971), showing strong microclimatic variability induced by the different cyclic phases in <em>Calluna</em>, strongly supports this conclusion (see Figs 4.13, 4.14, etc.). It also indicates the rather artificial boundary drawn in some instances between 'environmental patterns' and 'sociological patterns'.
+            </p>
+
+            <p>
+                A similar pattern effect has been described by Cooper (1960, 1961) who suggests that pattern in Ponderosa pine stands results from cyclical development governed by fire. As an old-aged stand degenerates young trees invade and establish, rapidly forming an even-aged group. Such groupings are maintained by the inability of young pines to establish underneath mature parents, and also by periodic fires which remove any young small scattered saplings that do occur. An even-aged stand once established remains as a single unit until the degeneration phase is reached. An area of pine thus consists of a mosaic of phases at different density levels, each group being of a different age.
+            </p>
+
+           <p>
+                Sociological pattern is also caused by the effect of an individual on the environment which can be quite independent of the age factor of the individual. The reaction produces a modification of the environment which reduces or enhances the chance of survival of progeny either of the same species or of other species merely, for example, by the annual deposition of leaf litter (see p. 150, Zinke, 1962). The interpretation of such instances is by no means as clear cut as would be imagined. The dependence on shrub cover for some herb species can be interpreted as a response to the accumulation of leaf litter or shelter, or protection from grazing, or protection from grass competition, etc., but considerable argument has developed around this phenomenon as to the likelihood of the direct inhibition of associated species by certain shrub species. The case of <em>Encelia farinosa</em> is capable of two apparently reasonable interpretations. The lack of ground vegetation under the shrub may be a reflection of toxic substances in its leaves but it may equally reflect the failure of this shrub to accumulate beneath it a fine soil tilth. Other species which contain equally powerful toxins in their leaves and yet can accumulate leaf litter and good soil tilth may also have a dense associated ground flora. The existence in the field of a chemical substance actively exuded by plant roots, in quantities sufficiently great to control the establishment or development of associated species, has yet to be demonstrated (see also p. 83), but the possibility of such control of one species by another seems sufficiently probable to necessitate its inclusion in any consideration of pattern.
+            </p>
+
+            <p>
+                A very puzzling feature of some rhizomatous species has been reported by Kershaw (1958; 1962<em>b</em>) where the aggregation of aerial shoots, arising from different and separate rhizome systems as small 'clumps' 5–10 cm in diameter, is responsible for what at first sight would be regarded as merely a very small-scale morphological pattern.
+            </p>
+
+            <p>
+                A typical arrangement of rhizomes and tillers is given in <a class="table-link" href="#fig-8-15">Figs 8.15</a> and <a class="table-link" href="#fig-8-16">8.16</a> for an area of both recently established and mature <em>Calamagrostis neglecta</em> in central Iceland (Kershaw, 1962<em>b</em>). The pattern is quite marked, the small clumps being composed of at least three, and often four or five different rhizome systems. It has been suggested that the consistent orientation of rhizomes and the production of tillers in the form of a clump, may be related to micro-gradients of some environmental factor as yet undetermined, down which the rhizomes grow; finally, tillering occurs at a point where the factor responsible is at its maximum level. However, the possibility does exist that a more orderly and positive mechanism exists. It could be due to the chemical stimulation of a rhizome apex by an established aerial shoot and accordingly this type of pattern is included temporarily at least as a sociological pattern. Whatever the mechanism, it should be emphasized that small-scale pattern should not be immediately dismissed as morphological pattern.
+            </p>
+
+            <figure class="figure-break" id="fig-8-15">
+                <img src="../images/Fig.8.15.jpg" alt="The arrangement of aerial shoots and rhizomes of Calamagrostis neglecta invading bare mud">
+                <figcaption>
+                    <strong>Fig. 8.15</strong> The arrangement of aerial shoots and rhizomes of <em>Calamagrostis neglecta</em> invading bare mud. (From Kershaw, 1962<em>b</em>; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+
+            <p>
+                Contagious distribution of individuals (clumping) in vegetation is a common feature, yet little evidence has appeared to suggest that regular distribution of individuals (underdispersion) is of more than rare occurrence in vegetation. The most likely situation which would produce regular distribution is one where there is a high density of individuals within a uniform area; the resulting active competition would limit both the total density over the area, and at the same time the spatial distribution of an individual relative to its neighbours. The lack of data demonstrating regular distribution suggests that either the theoretical conditions leading to competition between individuals for environmental factors are rarely fulfilled, <em>or are over-shadowed by extreme variations of environmental factors which are able to impose a marked pattern on the species as a whole</em>. Thus it should be emphasized that even though there is marked contagion at one particular block size, at a similar or larger block size there may be an indication of regular distribution of individuals or of pattern units. As Greig-Smith (1952<em>a</em>) states, 'Professor Bartlett (personal communication) has made a preliminary examination of the problem and his provisional conclusions may be briefly summarized as follows: (1) Variance may be expected to rise to a maximum value as block size reaches the <em>mean area of clump</em>, diminishing thereafter if the clumps are underdispersed &hellip; .' Thus if there is a sharp fall of variance following a marked peak, it can be assumed that the units of pattern have a regular distribution in the area examined.
+            </p>
+
+            <p>
+                It is important, however, to bear in mind that such a regular distribution of pattern units is relative to the size of the area investigated, and it is almost certain that an increase in size of the sampling area would show the existence of higher scales of pattern. The evidence to date suggests that frequently there occurs a regular distribution of pattern units up to a limited scale beyond which a further scale of contagion appears. Thus regular distributions of individuals or groups of individuals, rather than being completely absent, are over-shadowed by the scales of contagion present.
+            </p>
+
+            <p>
+                In general it is difficult to categorize causalities which are included here under 'sociological' factors for it is virtually impossible to discriminate in the field between effects due to competition and effects due to micro-variations of the environment. The demonstration of positive or negative association between species is straightforward, but determination of competition between species very often necessitates experimentation (see <a class="table-link" href="chapter3.html">Chapter 3</a>). In certain instances some indication can be obtained from field data: thus Kershaw (1959) showed in <em>Dactylis</em> and <em>Lolium</em> a sociological scale of pattern at 80 cm. His decision was based on a significant negative association at high densities and nil association or even a slight positive association at
+            </p>
+           <figure class="figure-break" id="fig-8-16">
+                <img src="../images/Fig.8.16.jpg" alt="The arrangement of aerial shoots and rhizomes in an established sward of Calamagrostis neglecta in Iceland">
+                <figcaption>
+                    <strong>Fig. 8.16</strong> The arrangement of aerial shoots and rhizomes in an established sward of <em>Calamagrostis neglecta</em> in Iceland. (From Kershaw, 1962<em>b</em>; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+
+            <p>
+                In general it is difficult to categorize causalities which are included here under 'sociological' factors for it is virtually impossible to discriminate in the field between effects due to competition and effects due to micro-variations of the environment. The demonstration of positive or negative association between species is straightforward, but determination of competition between species very often necessitates experimentation (see <a class="table-link" href="chapter3.html">Chapter 3</a>). In certain instances some indication can be obtained from field data: thus Kershaw (1959) showed in <em>Dactylis</em> and <em>Lolium</em> a sociological scale of pattern at 80 cm. His decision was based on a significant negative association at high densities and nil association or even a slight positive association at low densities. This change of trend in association with increasing density does suggest competition rather than the effects of slightly dissimilar environmental requirements.
+            </p>
+
+            <p>
+                A similar example is given by Vasilevich (1961) for <em>Cladonia sylvatica</em> and <em>C. rangiferina</em> in the ground vegetation of pine forest in Russia. The two species are positively associated at low densities and negatively at high densities, again suggesting competition between the species at high densities. A further example of sociological pattern which shows negative association between species which is, in part at least, related to competition is taken from the relationship between <em>Carex bigelowii</em> and <em>Festuca rubra</em> (Kershaw, 1962<em>c</em>) (p. 134). Both the density and performance data of <em>Carex</em> are positively related to micro-topography and negatively related to the density of <em>Festuca</em>. However, the performance of <em>Carex</em> is more markedly affected by <em>Festuca</em> than is the density of <em>Carex</em>, which again suggests an effect of competition (see also <a class="table-link" href="chapter7.html#fig-7-11">Fig. 7.11</a>).
+            </p>
+
+            <h4>General considerations</h4>
+            <p>
+                The widespread detection of non-randomness in vegetation, usually in the form of contagion or clustering of individuals, has led to the realization that all vegetation will contain one or many scales of pattern. The only possible exception to this is in the colonization of a homogenous bare area when the initial migrules may be distributed more or less at random. Morphological scales of pattern will always be present, and it is rare to find an area with such a completely uniform environment as not to produce one or more scales of environmental pattern. The presence of pattern in environmentally uniform areas is also to be expected since intrinsic properties of the plants themselves will interact to produce pattern. Thus it is difficult to envisage an area where all the individuals are of an even age and hence have equal levels of performance and competitive ability. Accordingly we are forced to the conclusion that pattern will always be present in vegetation except in a few rare and extreme cases.
+            </p>
+        </details>
+
         <a class="back-to-top" href="#top">Back to top</a>
     </div>
 </main>
@@ -26,5 +456,13 @@
     <p>&copy; 2026 Quantitative and Dynamic Plant Ecology</p>
 </footer>
 
+
 </body>
 </html>
+
+
+
+
+
+
+
