@@ -1,23 +1,1150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="https://jsdelivr.net" async></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chapter 9 - Quantitative and Dynamic Plant Ecology</title>
     <link rel="stylesheet" href="../css/styles.css">
+
+    <style>
+        a.table-link {
+            color: #2f5d3a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a.table-link:hover {
+            color: #3d7349;
+            text-decoration: none;
+        }
+
+        details.section > summary {
+            font-size: 1.17em;
+            font-weight: bold;
+            color: #2f5d3a;
+            cursor: pointer;
+            margin: 1em 0 0.5em 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.section > summary::-webkit-details-marker {
+            display: none;
+        }
+        details.section > summary::after {
+            content: '▼';
+            font-size: 0.75em;
+            color: #2f5d3a;
+            transition: transform 0.2s;
+        }
+        details.section[open] > summary::after {
+            transform: rotate(180deg);
+        }
+        details.section > summary:hover {
+            color: #3d7349;
+        }
+
+        .abc-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .abc-list li {
+            margin-bottom: 0.6em;
+        }
+
+        /* Data table for aligned values */
+        .data-table {
+            margin: 15px 0;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .data-table td {
+            padding: 4px 10px;
+            text-align: center;
+        }
+
+        .data-table td.label {
+            text-align: left;
+            font-weight: bold;
+            padding-right: 15px;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #acd8af;
+        }
+
+        svg {
+            width: 100%;
+            max-width: 1000px;
+            display: block;
+            margin: auto;
+        }
+
+        .box {
+            fill: #fff;
+            stroke: #333;
+            stroke-width: 0.8;
+        }
+
+        .label {
+            font-size: 13px;
+            text-anchor: middle;
+        }
+
+        .arr {
+            stroke: #333;
+            stroke-width: 1;
+            fill: none;
+            marker-end: url(#arrow);
+        }
+    </style>
 </head>
+
 <body>
 
 <nav>
     <a href="../index.html">Home</a>
     <a href="../Chapters.html">Chapters</a>
     <a href="../Data.html">Data</a>
+    <a href="../Index-page.html">Index</a>
 </nav>
 
 <main>
     <div class="chapter" id="chapter9">
-        <h2>Chapter 9:</h2>
-        <p>The Braun-Blanquet school of plant sociology-constancy, choice of site, minimal area and homogeneity. Correlation methods-dimensional species relationships, hierarchical systems based on contingency tables. The Continuum. Discussion.</p>
+        <h2>Chapter 9: THE DETECTION OF NATURAL GROUPINGS OF SPECIES: CLASSIFICATION METHODS</h2>
+        <p>
+            The two opposing schools of thought which on the one hand consider the climax association to be a complex organism or quasi-organism and on the other hand support the individualistic concept, also reflect the present-day ecological approaches to the delimitation and definition of community units. Thus the concept of the complex organism implies considerable interaction between the species which jointly modify the environment and form a distinguishable vegetational group. Conversely the individualistic concept regards no two communities as being identical, but considers that they show a continuous variation and accordingly can not be readily delimited as definable units. Numerous attempts have been made in recent years to extract statistically or objectively definable units from vegetation, by means which range from complex statistical procedures to rather simple subjective methods. On the other hand there has been a growing awareness that classification of units was in many instances an artificial step. Intermediates were being ignored and this variation, very often of continuous form, was important. Accordingly methods of arranging samples in order of similarity appeared in the literature, and recently the application of multi-variate techniques to this field has resulted in a bewildering array of coefficients, techniques and terminology. An attempt will be made to cover this area in the following chapters.
+        </p>
+
+        <p>
+            Of fundamental importance is the difference of purpose between classification of plant units or arrangement – ordination – of samples. The nature of the unit and its spectrum of species is the main aim of classification. Conversely, the continuous variation expressed in an ordination implies environmental control and the interest is centred around the environmental parameters concerned in the ordination.
+        </p>
+    </div>
+
+    <div class="chapter-section">
+        <details class="section">
+            <summary>The Braun-Blanquet school of plant sociology</summary>
+
+            <p>
+                The aim of the Braun-Blanquet school (Braun-Blanquet, 1932; 1951) is a world-wide classification of plant communities based on a number of concepts which have been critically reviewed by Poore (1955; 1956). The initial attitude of the British ecologists to these methods and to the results was one of extreme criticism, but more recently attempts have been made to understand more fully what the Continental workers are attempting to achieve and the vegetation of the Scottish Highlands has been comprehensively treated by McVean and Ratcliffe (1962) on this basis.
+            </p>
+
+            <p>
+                The foundation of the classificatory system is the <em>association</em> which is the basic vegetational unit and is an abstraction obtained from a number of lists of species from selected sites in the field.
+            </p>
+
+            <p>
+                <a class="table-link" href="#table-9-1">Table 9.1</a> gives an association table for the <em>Rhacomitrium</em>/<em>Carex bigelowii</em> association made up of twelve lists based on the Domin scale with details of each stand incorporated at the head of the table. From such an association table it is possible to pick out those species which occur in a given number of stands, i.e. the <em>degree of presence</em> can be assessed for all species. Braun-Blanquet expresses the degree of presence of a species in a five-degree scale:
+            </p>
+
+            <ul class="abc-list">
+                <li>5 = constantly present (in 80–100% of the stands).</li>
+                <li>4 = mostly present (in 60–80% of the stands).</li>
+                <li>3 = often present (in 40–60% of the stands).</li>
+                <li>2 = seldom present (in 20–40% of the stands).</li>
+                <li>1 = rare (in 1–20% of the stands).</li>
+            </ul>
+
+            <p>
+                Thus in the <em>Rhacomitrium</em>/<em>Carex</em> association table (<a class="table-link" href="#table-9-1">Table 9.1</a>) <em>Carex bigelowii</em>, <em>Dicranum fuscescens</em>, <em>Polytrichum alpinum</em>, <em>Rhacomitrium lanuginosum</em>, <em>Cetraria islandica</em> and <em>Cladonia uncialis</em> occur with a degree of presence 5; similarly <em>Vaccinium myrtillus</em> and <em>Festuca vivipara</em> have a degree of presence 4, and so on down to such species as <em>Lycopodium selago</em>, <em>Nardia scalaris</em>, <em>Coriscium viride</em>, with a degree of presence 1. Where the data of species presence are derived from samples taken from plots of known and limited area the degree of presence is referred to as the <em>degree of constancy</em>.
+            </p>
+
+            <h4>Constancy</h4>
+            <p>
+                It is clear that if a very large sample area is used many more species will be 'constant'; this leads to a discussion of the minimal area concept which will be postponed to a later section (see below). The method of obtaining the lists and measures used have been described fully in <a class="table-link" href="chapter1.html">Chapter 1</a>, but several further concepts are of considerable and fundamental importance.
+            </p>
+
+            <h4>Choice of site</h4>
+            <p>
+                The association tables are derived from a large number of <em>carefully chosen sites</em> and it is clear that the whole basis of the system is established on a markedly non-random sampling procedure. The first important proviso in the choice of a sample plot is its homogeneity. Dahl and Hadac (1949) define homogeneity in the following way:
+            </p>
+
+            <blockquote>
+                'A plant species is said to be homogeneously distributed in a certain area if the possibility to catch an individual of a plant species within the test area of given size is the same in all parts of the area. A plant community is said to be homogeneous if the individuals of the plant species which we use for the characterization of the community are homogeneously distributed.'
+            </blockquote>
+
+            <p>
+                The accumulated evidence relating to the species distribution patterns present in all vegetation types so far examined (<a class="table-link" href="chapter8.html">Chapter 8</a>), throws considerable doubt on the existence of the homogeneous plot ideally suitable for formulation of the association table. Dahl and Hadac recognize the difficulty and state:
+            </p>
+
+            <blockquote>
+'In nature plant communities are never fully homogeneous, i.e. the density of the species of importance by the characterization of the community, especially the dominating species, have not exactly the same density in all parts of the area. We may thus talk of more or less homogeneous plant communities. Measurements on the homogeneity of the plant community are rarely carried out, but the human eye, badly adapted to measurement but well to comparison, rapidly gives the trained sociologist an impression whether a plant community he has before his eyes is highly homogeneous or not.'
+        </blockquote>
+
+
+  <p>Again this seems extremely doubtful since a large number of patterns have been detected in areas which appeared absolutely uniform even to the most careful inspection. This aspect of the method has also been severely criticized by Goodall (1954a) who states '. . . and it is pointed out that no area of vegetation has ever been shown to be fully homogeneous. It is even doubted whether areas with greater and smaller variance between replicate samples may be distinguished in natural vegetation.'     </p>
+
+
+            <figure class="figure-break" id="table-9-1">
+                <figcaption><strong>Table 9.1</strong> <em>Rhacomitrium</em>/<em>Carex bigelowii</em> association table. (From Poore, 1955; courtesy of <em>J. Ecol.</em>)</figcaption>
+                <table style="width:100%; border-collapse: collapse; margin-top: 10px; text-align: left;">
+                    <thead>
+                        <tr style="border-top: 2px solid #333; border-bottom: 1px solid #333;">
+                            <th style="padding: 6px 10px;">No. of sample plot</th>
+                            <th style="padding: 6px 4px; text-align:center;">520010</th>
+                            <th style="padding: 6px 4px; text-align:center;">520011</th>
+                            <th style="padding: 6px 4px; text-align:center;">520035</th>
+                            <th style="padding: 6px 4px; text-align:center;">520064</th>
+                            <th style="padding: 6px 4px; text-align:center;">520068</th>
+                            <th style="padding: 6px 4px; text-align:center;">520076</th>
+                            <th style="padding: 6px 4px; text-align:center;">520117</th>
+                            <th style="padding: 6px 4px; text-align:center;">520162</th>
+                            <th style="padding: 6px 4px; text-align:center;">520167</th>
+                            <th style="padding: 6px 4px; text-align:center;">520144</th>
+                            <th style="padding: 6px 4px; text-align:center;">520006</th>
+                            <th style="padding: 6px 4px; text-align:center;">520193</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Empetrum hermaphroditum</em></td>
+                            <td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">4</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Salix herbacea</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">3</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Vaccinium myrtillus</em></td>
+                            <td style="text-align:center;">5</td><td style="text-align:center;">3</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">4</td><td style="text-align:center;">3</td><td style="text-align:center;">3</td><td style="text-align:center;">3</td><td style="text-align:center;">3</td><td style="text-align:center;">4</td><td style="text-align:center;">4</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>V. vitis-idaea</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">2</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Lycopodium selago</em></td>
+                            <td style="text-align:center;">3</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Agrostis canina</em></td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">3</td><td style="text-align:center;">3</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">3</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Carex pilulifera</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Deschampsia flexuosa</em></td>
+                            <td style="text-align:center;">5</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">3</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Festuca ovina</em> agg.</td>
+                            <td style="text-align:center;">3</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>F. vivipara</em></td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">4</td><td style="text-align:center;">2</td><td style="text-align:center;">3</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">1</td>
+                        </tr>
+                       <tr>
+                            <td style="padding: 4px 10px;"><em>Nardus stricta</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">3</td><td style="text-align:center;">3</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Carex bigelowii</em></td>
+                            <td style="text-align:center;">4</td><td style="text-align:center;">4</td><td style="text-align:center;">4</td><td style="text-align:center;">4</td><td style="text-align:center;">2</td><td style="text-align:center;">3</td><td style="text-align:center;">3</td><td style="text-align:center;">5</td><td style="text-align:center;">4</td><td style="text-align:center;">4</td><td style="text-align:center;">6</td><td style="text-align:center;">9</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Luzula multiflora</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>L. spicata</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Alchemilla alpina</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">3</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">1</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Galium hercynicum</em></td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">2</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">1</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Dicranum fuscescens</em></td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">1</td><td style="text-align:center;">2</td><td style="text-align:center;">2</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">3</td><td style="text-align:center;">2</td><td style="text-align:center;">4</td><td style="text-align:center;">3</td><td style="text-align:center;">3</td><td style="text-align:center;">3</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Hylocomium splendens</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Aligotrichum hercynicum</em></td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">3</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Pleurozium schreberi</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">4</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Pohlia? annotina</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Polytrichum alpinum</em></td>
+                            <td style="text-align:center;">3</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">3</td><td style="text-align:center;">2</td><td style="text-align:center;">2</td><td style="text-align:center;">3</td><td style="text-align:center;">3</td><td style="text-align:center;">1</td><td style="text-align:center;">3</td><td style="text-align:center;">3</td><td style="text-align:center;">2</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Rhacomitrium lanuginosum</em></td>
+                            <td style="text-align:center;">9</td><td style="text-align:center;">7</td><td style="text-align:center;">10</td><td style="text-align:center;">10</td><td style="text-align:center;">9</td><td style="text-align:center;">9</td><td style="text-align:center;">10</td><td style="text-align:center;">10</td><td style="text-align:center;">10</td><td style="text-align:center;">10</td><td style="text-align:center;">6</td><td style="text-align:center;">9</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Rhytidiadelphus loreus</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>?Aplozia sphaerocarpa</em></td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Diplophyllum albicans</em></td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+
+                       <tr>
+                            <td style="padding: 4px 10px;"><em>Nardia scalaris</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Lophozia? ventricosa</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Ptilidium ciliare</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Alectoria nigricans</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Cerania vermicularis</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">1</td><td style="text-align:center;">1</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Cetraria aculeata</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">3</td><td style="text-align:center;">2</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Cetraria islandica</em></td>
+                            <td style="text-align:center;">2</td><td style="text-align:center;">1</td><td style="text-align:center;">2</td><td style="text-align:center;">3</td><td style="text-align:center;">2</td><td style="text-align:center;">1</td><td style="text-align:center;">2</td><td style="text-align:center;">2</td><td style="text-align:center;">3</td><td style="text-align:center;">3</td><td style="text-align:center;">2</td><td style="text-align:center;">3</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Cladonia alpicola</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">2</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>C. bellidiflora</em></td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>C. coccifera</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>C. crispata</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">2</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>C. furcata</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>C. gracilis</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>C. pyxidata</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">3</td><td style="text-align:center;">—</td><td style="text-align:center;">3</td><td style="text-align:center;">2</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>C. rangiferina</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">1</td><td style="text-align:center;">1</td><td style="text-align:center;">1</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>C. sylvatica</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">3</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">3</td><td style="text-align:center;">3</td><td style="text-align:center;">3</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>C. squamosa</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">3</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>C. uncialis</em></td>
+                            <td style="text-align:center;">4</td><td style="text-align:center;">—</td><td style="text-align:center;">3</td><td style="text-align:center;">2</td><td style="text-align:center;">3</td><td style="text-align:center;">1</td><td style="text-align:center;">3</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Coriscium viride</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Icmadophila</em> sp.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Ochrolechia frigida</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr style="border-bottom: 2px solid #333;">
+                            <td style="padding: 4px 10px;"><em>Sphaerophorus globosus</em></td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </figure>
+
+                 <h4>Minimal area and homogeneity</h4>
+            <p>
+                Assuming there is a reasonable degree of uniformity the second proviso is that the stand must be sufficiently large to enable a representative sample to be taken. This minimum size requirement of the sample is termed the <em>minimal area</em> and is related to the number of species which occur as the sample plot increases in size. With a small plot the number of species present is also small but as the size of the plot is increased the number of species increases very noticeably. Eventually the number of new species found in successively larger plots becomes progressively fewer. This general trend is apparent in a graph of the number of species against the area of the sample plot, or a species area curve as it is usually called. The Braun-Blanquet concept of minimal area is related to the area at which the species-area curve becomes approximately horizontal. A number of examples of species-area curves are given below (<a class="table-link" href="#fig-9-1">Fig. 9.1</a>) all broadly similar and of characteristic form. It is apparent that though the slope of the curve changes fairly markedly there is a continued increase in the number of species as the area of the sample plot is further enlarged and this is particularly evident in rain forest (see for example Proctor <em>et al.</em> 1983). Hopkins (1957) presents a clear account of the use of species-area curves relative to the determination of minimal area (see also Goodall, 1952, Greig-Smith, 1957, 1983 and Dietvorst <em>et al.</em>, 1982) and draws attention to the extreme difficulty of establishing any certain definition of the minimal area. Thus the concept of minimal area depends on a definite 'break' in the curve. Cain (1932; 1934) claimed that such a break could be 'recognized' but later (1938) pointed out that its position depended on the ratio of the axes used. Following this a number of attempts to determine the minimal area based on the ratios of species and area have been made. A similar approach was made by DuRietz (1921) who related the number of constant species to area in constancy-area curves, 'constants' being defined as species which have a percentage frequency greater than 90% and the minimal area defined as 'the smallest area on which an association attains a definite number of constants'. Hopkins (1955) gives a number of constancy-area curves (<a class="table-link" href="#fig-9-2">Fig. 9.2</a>) of a very similar form to the species-area curves and with the same attendant difficulty in determining the position of the minimal area. He concludes: 'Thus minimal area cannot be determined objectively from the species-area or constancy-area curve.'
+            </p>
+
+            <figure class="figure-break" id="fig-9-1">
+                <img src="../images/Fig.9.1.jpg" alt="Species area curves from six sample sites">
+                <figcaption>
+                    <strong>Fig. 9.1</strong> Species area curves from six sample sites. (From Hopkins, 1957; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+
+            <figure class="figure-break" id="fig-9-2">
+                <img src="../images/Fig.9.2.jpg" alt="Constancy-area curves from six sample sites">
+                <figcaption>
+                    <strong>Fig. 9.2</strong> Constancy-area curves from six sample sites (From Hopkins, 1957; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+           <p>
+                The problems of homogeneity and minimal area outlined above are interrelated. If true homogeneity existed then minimal area would be a valid concept. However it is clear from the existence of pattern at numerous scales in apparently homogenous vegetation that minimal area can never be more than a gross approximation and accordingly some subjective judgement is necessary in assessing whether the area sampled is large enough to reflect the characteristics of that particular community.
+            </p>
+
+            <p>
+                A more recent review of the Braun-Blanquet system by Moore (1962) avoids the problems of homogeneity and minimal area by accepting the subjectivity of the approach and suggesting that a long 'tail' of isolated occurrences at the foot of an association table is a sign of a badly chosen stand. The fact that this does occur is clear evidence of the impossibility of visually assessing homogeneity and the minimal area required for sampling even by an experienced worker.
+            </p>
+
+            <h4>The association</h4>
+            <p>
+                The mechanical construction of the association table has been described above and the subsequent steps are a careful examination of the tables and separation of any lists which differ consistently and noticeably from the rest. These differences vary considerably from minor variations to more obvious differences which may necessitate the establishment of another association. Poore (1955) sums up this stage of the procedure as 'muddled and haphazard'. 'According to Braun-Blanquet these decisions can only be made by having recourse to a consideration of the fidelity of the various species, and this stage (that of distinguishing associations by faithful species) is one about which the literature is particularly reticent. Apart from the proviso that it requires much time and experience we are told nothing, and observation of the system in use has done nothing to unravel the problem for me.' This seems to be a fair comment on the abstraction of the association that have been established. Fidelity is a characteristic of certain species which shows a degree of exclusiveness towards a particular association. Thus Braun-Blanquet (1951) lists five degrees of fidelity
+            </p>
+
+            <ul class="abc-list">
+                <li><strong>FIDELITY 5</strong>&nbsp;&nbsp;Exclusive species, completely or almost completely confined to one community.</li>
+                <li><strong>FIDELITY 4</strong>&nbsp;&nbsp;Selective species, found most frequently in a certain community but also rarely, in other communities.</li>
+                <li><strong>FIDELITY 3</strong>&nbsp;&nbsp;Preferential species, present in several communities more or less abundantly but predominantly in one certain community and there with a greater degree of vigour.</li>
+                <li><strong>FIDELITY 2</strong>&nbsp;&nbsp;Indifferent species, without a definite affinity for any particular community.</li>
+                <li><strong>FIDELITY 1</strong>&nbsp;&nbsp;Accidentals, species that are rare and accidental intruders from another community or relics of a preceding community.</li>
+            </ul>
+
+            <p>
+                Poore is correct in saying the only situation in which degrees of fidelity can be properly assessed is that which exists when all the vegetation of region has been described. He quite rightly lays emphasis on 'constancy' to delimit the association groupings rather than determining the association by the species faithful to them (fidelity grades 3–5). The differences between 'constancy' and 'fidelity' may not at first sight be clear but would seem to be related to the ecological tolerance of the species. Thus a 'constant' species may have a wide ecological tolerance and occur in several associations, while a species with a high degree of 'fidelity' has a narrow ecological tolerance and only occurs in one association. The situation is rendered even more confusing by an example quoted by Poore (1956) taken from Barkman (1949). The example is an epiphytic association and the association table comprises fourteen lists with seven faithful species. Of the fourteen lists, one contains 5 of the faithful species, one 3, two 2, eight 1, and two 0. Poore expresses his difficulty in deciding which criteria were adopted in retaining the majority of these lists in their association. It would appear that either the associations are based in fact on constancy, in which case degree of fidelity seems unnecessary, or the sites are chosen because species of known narrow ecological amplitude are present, and these species subsequently, by circular argument, are defined as the faithful species. Thus faithful species are those which are confined to one association and the association is recognized by these faithful species; this is perfectly legitimate if the association is delimited by other characteristics in the first place. If in fact the association is recognized by its faithful species it is then not valid to define the faithful species from the associations. Moore (1962) denies the over importance of fidelity and quotes Braun-Blanquet (1959): 'It should not be concluded, as has sometimes been maintained, that the associations are based on fidelity. This is emphatically not the case. The association is an abstraction based on the totality of more or less homogeneous relevés (lists) which floristically correspond closely to one another. It is however, characterized, not merely floristically but also ecologically, dynamically and geographically. Nevertheless, in distinguishing from one another the associations which have been conceived on a floristic basis, far greater importance and more general significance is attributed to fidelity than to purely quantitative characteristics especially when fidelity is combined with high constancy.' This latter instance would seem to be of importance and considerable value, but as has been pointed out only possible when the complete vegetation of a region has been described. Accordingly Poore's approach based on constancy seems fully justified.
+            </p>
+
+            <p>
+                However, it is still a subjective decision to separate out a number of lists from an association table which have one or two species in common and set up a further association. There seems to be no objective reason why the splitting should stop there. Moore (1962) attempts to elucidate this point but states: 'In order to understand this (how the association under discussion is arrived at), it is essential to grasp the principle of the differential species.' It is this tendency for emphasis of fidelity and the suspicion of a circular argument which so reduces the value of the approach. Poore's insistence on the use of the 'constant' species to delimit the 'association' is a great improvement but subjective decisions still have to be taken as to the 'level' of the association and whether a certain group of lists legitimately represent a fragment of a further association. Poore (1956) used a method of successive approximation; if no obvious constants were present in the lists they were taken together and divided on probable differential species (species consistently present in one group of lists). Provisional constants were named and sites were sought which possessed these combinations of constants. If the constants were real such stands were readily found but if not, they proved impossible to find.
+            </p>
+
+            <p>
+                Braun-Blanquet, having established a number of associations then classifies them into a hierarchy, which is a convenient if unnatural system. The shortcomings of the continental system are rather numerous and have been discussed above under each step of the procedure. The modifications as proposed by Poore (1955; 1956) to a large extent remove some of the major criticisms and a workable system is available for the rapid description and characterization of a large area of vegetation. However, the sampling procedure, i.e. the choice of a sample site, is entirely subjective, and the apparent sharpness of the limits of associations are in fact a result of this non-random method of sampling. The sites which are clearly intermediate are avoided as 'not homogenous' and as large numbers of intermediates exist, even if they occur rarely, the sociological approach involving avoidance of such sites over-simplifies the picture to a considerable extent. This <em>by no means invalidates the real existence of the associations</em> that have been erected and they are obviously of frequent and widespread occurrence. A more real interpretation of the association should be
+            </p>
+           <p>
+                A more real interpretation of the association should be based not only on its floristic composition but also on its frequency of occurrence in a region. The term 'noda' introduced by Poore is a satisfactory one and does imply the existence of intermediates of less frequent occurrence relative to the 'central type'. The difficulty of finding an area which is homogenous and of accurately defining the minimal area relative to it is unavoidable. It is worthwhile to accept these limitations within the system outlined by Poore, since it can readily contribute considerably to our knowledge of the vegetation especially in those regions where we have little or no floristic information at all.
+            </p>
+        </details>
+    </div>
+
+    <div class="chapter-section">
+        <details class="section">
+            <summary>Early objective methods</summary>
+
+            <p>
+                The subjective nature of the delimitation of vegetational units as proposed by the Continental and Scandinavian sociologists have led to numerous attempts at establishing similar units by objective methods. If we examine two noda which are positively related to some extent, in both their species composition and also their environmental relationships, we can consider them as an abstraction in terms of their species and also in terms of their relationships with <em>other</em> noda or plant associations.
+            </p>
+
+            <svg viewBox="0 0 650 180" style="max-width: 650px; margin: 15px auto; display: block;">
+                <text x="115" y="75" class="label" style="font-size: 13px;">Characteristic</text>
+                <text x="115" y="92" class="label" style="font-size: 13px;">species</text>
+                <!-- Nodum I letters -->
+                <text x="235" y="32" class="label" style="font-weight:bold;">D</text>
+                <text x="210" y="55" class="label" style="font-weight:bold;">A</text>
+                <text x="315" y="45" class="label" style="font-weight:bold;">B</text>
+                <text x="275" y="75" class="label" style="font-weight:bold;">C</text>
+                <text x="325" y="70" class="label" style="font-weight:bold;">E</text>
+                <text x="300" y="88" class="label" style="font-weight:bold;">F</text>
+                <text x="225" y="112" class="label" style="font-weight:bold;">G</text>
+                <text x="265" y="155" class="label" style="font-size: 12px;">NODUM I</text>
+
+                <!-- Nodum II letters -->
+                <text x="455" y="42" class="label" style="font-weight:bold;">J</text>
+                <text x="515" y="38" class="label" style="font-weight:bold;">K</text>
+                <text x="435" y="52" class="label" style="font-weight:bold;">I</text>
+                <text x="460" y="72" class="label" style="font-weight:bold;">L</text>
+                <text x="530" y="82" class="label" style="font-weight:bold;">M</text>
+                <text x="495" y="115" class="label" style="font-weight:bold;">N</text>
+                <text x="485" y="155" class="label" style="font-size: 12px;">NODUM II</text>
+            </svg>
+
+            <p>
+                In fact this situation has several important mathematical properties, but of immediate relevance is that species A–G and species I–N are postively associated together, but group A–G is negatively associated with group I–N. One further important property of this simple model is that only 'characteristic species' are being utilized. Species H and species O–Z may be present or but do not contribute any significant difference between the two groups. Diagrammatically then:
+            </p>
+
+            <svg viewBox="0 0 650 190" style="max-width: 650px; margin: 15px auto; display: block;">
+                <text x="115" y="80" class="label" style="font-size: 13px;">Characteristic</text>
+                <text x="115" y="97" class="label" style="font-size: 13px;">species</text>
+
+                <!-- Nodum I network -->
+                <polygon points="240,30 300,45 315,75 310,105 265,125 225,105 205,75" fill="none" stroke="#333" stroke-width="0.9"/>
+                <line x1="240" y1="30" x2="315" y2="75" stroke="#333" stroke-width="0.8"/>
+                <line x1="240" y1="30" x2="310" y2="105" stroke="#333" stroke-width="0.8"/>
+                <line x1="240" y1="30" x2="265" y2="125" stroke="#333" stroke-width="0.8"/>
+                <line x1="240" y1="30" x2="225" y2="105" stroke="#333" stroke-width="0.8"/>
+                <line x1="300" y1="45" x2="310" y2="105" stroke="#333" stroke-width="0.8"/>
+                <line x1="300" y1="45" x2="265" y2="125" stroke="#333" stroke-width="0.8"/>
+                <line x1="300" y1="45" x2="225" y2="105" stroke="#333" stroke-width="0.8"/>
+                <line x1="300" y1="45" x2="205" y2="75" stroke="#333" stroke-width="0.8"/>
+                <line x1="315" y1="75" x2="265" y2="125" stroke="#333" stroke-width="0.8"/>
+                <line x1="315" y1="75" x2="225" y2="105" stroke="#333" stroke-width="0.8"/>
+                <line x1="315" y1="75" x2="205" y2="75" stroke="#333" stroke-width="0.8"/>
+                <line x1="310" y1="105" x2="225" y2="105" stroke="#333" stroke-width="0.8"/>
+                <line x1="310" y1="105" x2="205" y2="75" stroke="#333" stroke-width="0.8"/>
+                <line x1="265" y1="125" x2="205" y2="75" stroke="#333" stroke-width="0.8"/>
+
+                <text x="235" y="25" class="label" style="font-weight:bold;">A</text>
+                <text x="307" y="42" class="label" style="font-weight:bold;">F</text>
+                <text x="325" y="78" class="label" style="font-weight:bold;">D</text>
+                <text x="318" y="112" class="label" style="font-weight:bold;">E</text>
+                <text x="265" y="138" class="label" style="font-weight:bold;">G</text>
+                <text x="216" y="114" class="label" style="font-weight:bold;">C</text>
+                <text x="195" y="78" class="label" style="font-weight:bold;">B</text>
+                <text x="260" y="165" class="label" style="font-size: 12px;">NODUM I</text>
+
+                <!-- Negative dashed link -->
+                <line x1="335" y1="78" x2="430" y2="78" stroke="#333" stroke-width="1" stroke-dasharray="5,4"/>
+                <text x="382" y="72" class="label" style="font-size: 12px;">&minus;VE</text>
+
+                <!-- Nodum II network -->
+                <polygon points="465,42 525,38 550,82 520,122 465,115 442,78" fill="none" stroke="#333" stroke-width="0.9"/>
+                <line x1="465" y1="42" x2="550" y2="82" stroke="#333" stroke-width="0.8"/>
+                <line x1="465" y1="42" x2="520" y2="122" stroke="#333" stroke-width="0.8"/>
+                <line x1="465" y1="42" x2="465" y2="115" stroke="#333" stroke-width="0.8"/>
+                <line x1="525" y1="38" x2="520" y2="122" stroke="#333" stroke-width="0.8"/>
+                <line x1="525" y1="38" x2="465" y2="115" stroke="#333" stroke-width="0.8"/>
+                <line x1="525" y1="38" x2="442" y2="78" stroke="#333" stroke-width="0.8"/>
+                <line x1="550" y1="82" x2="465" y2="115" stroke="#333" stroke-width="0.8"/>
+                <line x1="550" y1="82" x2="442" y2="78" stroke="#333" stroke-width="0.8"/>
+                <line x1="520" y1="122" x2="442" y2="78" stroke="#333" stroke-width="0.8"/>
+
+                <text x="462" y="36" class="label" style="font-weight:bold;">I</text>
+                <text x="530" y="34" class="label" style="font-weight:bold;">J</text>
+                <text x="560" y="85" class="label" style="font-weight:bold;">M</text>
+                <text x="525" y="135" class="label" style="font-weight:bold;">L</text>
+                <text x="460" y="128" class="label" style="font-weight:bold;">K</text>
+                <text x="432" y="80" class="label" style="font-weight:bold;">N</text>
+                <text x="495" y="165" class="label" style="font-size: 12px;">NODUM II</text>
+            </svg>
+
+            <p>
+                Objective methods of classification utilize and optimize this situation and several conveniently use \(\chi^2\) as a measure of positive and negative association. Two techniques will be considered illustrative of this approach.
+            </p>
+
+            <h4>Association analysis</h4>
+            <p>
+                The initial contribution to these methods was made by Goodall (1953). It is of considerable interest and will accordingly be described in some detail. \(2 \times 2\) contingency tables were prepared from presence and absence data of all species in a <em>Eucalyptus oleosa</em>/<em>E. dumosa</em> association in Australia. The area was topographically uneven with sandy ridges running east and west separated by hollows with a heavier soil. An area 640 m<sup>2</sup> was delimited and divided into 64 square plots within each of which four 5 m quadrats were placed at random. Fifty-eight species were recorded from the area but 27 only occurred in less than 5 quadrats and were eliminated. \(\chi^2\) values were calculated for the occurrence of the remaining species in pairs. Only positive associations (in the sense that the species were positively correlated) were used in the classification of the quadrat data. Goodall points out that homogenous groups of quadrats can be obtained (which is the object of a system of classification) by eliminating correlation between species in either of four ways.
+            </p>
+
+            <ul class="abc-list">
+                <li>(<em>i</em>) Quadrats with one of two species which are correlated can be separated out as an initial potentially homogeneous group.</li>
+                <li>(<em>ii</em>) Quadrats not containing one of the species represent a similar potentially homogeneous group.</li>
+                <li>(<em>iii</em>) Quadrats containing both the species.</li>
+                <li>(<em>iv</em>) Quadrats containing neither of the species.</li>
+            </ul>
+
+           <p>
+                Goodall analysed the data by the four methods and found reasonable agreement in the results, and concluded that the first system, the presence of a pair of correlated species, was the most convenient method of approach.
+            </p>
+
+           <p>
+                The first step was to separate out from the total sample (256) those quadrats containing <em>Eucalyptus dumosa</em> which showed a number of highly significant correlations with other species, [This in fact is 'association' between species that is measured but the term correlation is employed here to avoid confusion with the use of 'association' in the Braun-Blanquet methodology.] and was the most frequently occurring species in the area (170 quadrats). Within this group of quadrats several highly significant positive correlations were still present and a second division was made, again on the most frequency species, <em>Triodia irritans</em>, which showed a highly positive correlation with some other species. One hundred and nineteen quadrats were separated out and again fresh contingency tables established and the heterogeneity of these 119 quadrats examined. The process was continued with successively smaller groups of quadrats until finally 53 quadrats selected on the presence of <em>Eucalyptus dumosa</em>, <em>Triodia irritans</em> and <em>Stipa variabilis</em> showed no significant correlation between species within the group and were finalized as a homogenous group (group \(\mathcal{A}\)). All the remaining quadrats (203 in all) were pooled and a fresh series of contingency tables constructed. The same procedure was followed and the most frequent species <em>Eucalyptus oleosa</em>, in this residual group of quadrats was used as the initial division (121 quadrats). Subsequently 92 quadrats containing <em>Bassia uniflora</em> and finally 17 quadrats containing <em>Cassia eremophila</em> were separated out.
+            </p>
+           <figure class="figure-break" id="fig-9-3" style="float: left; width: 48%; margin: 0 2% 15px 0;">
+                <img src="../images/Fig.9.3.jpg" alt="Victoria Mallee vegetation. Stages in the classification of quadrats into groups">
+                <figcaption>
+                    <strong>Fig. 9.3</strong> Victoria Mallee vegetation. Stages in the classification of quadrats into groups. At each stage the number of quadrats in which the species in question is present (+) and absent (&minus;) is indicated. (From Goodall, 1953; courtesy of <em>Austr. J. Bot.</em>)
+                </figcaption>
+            </figure>
+
+            <figure class="figure-break" id="fig-9-4" style="float: left; width: 48%; margin: 0 0 15px 0;">
+                <img src="../images/Fig.9.4.jpg" alt="Plan of the area of Mallee vegetation studies indicating the position of each quadrat and the grouping to which it was assigned">
+                <figcaption>
+                    <strong>Fig. 9.4</strong> Plan of the area of Mallee vegetation studies indicating the position of each quadrat and the grouping to which it was assigned. (From Goodall, 1953; courtesy of <em>Austr. J. Bot.</em>)
+                </figcaption>
+            </figure>
+
+            <div style="clear: both;"></div>
+
+           <p>
+                This final group of 17 quadrats showed no significant correlations and were established as group \(\mathcal{B}\). The remaining 186 quadrats were again examined by \(2 \times 2\) contingency tables, divisions being based either on the most frequent species which showed significant correlation or on the next most frequent species with a significant correlation. After the final separation of a homogenous group the total remaining quadrats were subsequently examined each time. The data were divided by this means into five homogenous groups assessed by \(\chi^2\) tests. Each group was finally recombined with each of the other groups in turn and tested for heterogeneity. If the homogenous groups were satisfactory then recombination with other groups would immediately introduce correlation. This was found to be so, with the exception of groups \(\mathcal{A}\) and \(\mathcal{E}\) which on combination showed no significant correlations and were accordingly combined as a single unit (<a class="table-link" href="#fig-9-3">Fig. 9.3</a>). The species components of the groupings are given in <a class="table-link" href="#table-9-2">Table 9.2</a>. Goodall characterizes the four groups \(\mathcal{A}\), \(\mathcal{B}\), \(\mathcal{C}\) and \(\mathcal{D}\) by <em>Vittandinia triloba</em>, <em>Cassia eremophila</em>, <em>Dodonaea bursariifolia</em> and <em>Bassia uniflora</em> based on those species of most frequent occurrence in those quadrats allotted to the same grouping by all four procedures. The distribution of the groupings in relation to the area studied (<a class="table-link" href="#fig-9-4">Fig. 9.4</a>) shows a reasonable correlation with topography. Three ridges run across the area and are occupied predominantly by the <em>Dodonaea</em> and <em>Vittandinia</em> groupings while the hollows between contain the <em>Bassia</em> and <em>Cassia</em> groupings.
+            </p>
+
+           <figure class="figure-break" id="table-9-2">
+                <figcaption><strong>Table 9.2</strong> Frequency (%) of species in four groups of quadrats based on presence of single species showing positive correlations. (From Goodall, 1953; courtesy of <em>Austr. J. Bot.</em>)<br>Frequencies of 50% or more have been given bold type.</figcaption>
+                <table style="width:100%; border-collapse: collapse; margin-top: 10px; text-align: left;">
+                    <thead>
+                        <tr style="border-top: 2px solid #333;">
+                            <th style="padding: 6px 10px;" rowspan="4">Species</th>
+                            <th colspan="4" style="padding: 6px 10px 2px 10px; text-align: center;">Group</th>
+                        </tr>
+                        <tr>
+                            <th style="padding: 2px 6px; text-align:center;"><em>A</em> + <em>E</em></th>
+                            <th style="padding: 2px 6px; text-align:center;"><em>B</em></th>
+                            <th style="padding: 2px 6px; text-align:center;"><em>C</em></th>
+                            <th style="padding: 2px 6px; text-align:center;"><em>D</em></th>
+                        </tr>
+                        <tr>
+                            <th colspan="4" style="padding: 6px 10px 2px 10px; text-align: center;">Number of quadrats</th>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #333;">
+                            <th style="padding: 2px 6px 6px 6px; text-align:center; font-weight: normal;">83</th>
+                            <th style="padding: 2px 6px 6px 6px; text-align:center; font-weight: normal;">17</th>
+                            <th style="padding: 2px 6px 6px 6px; text-align:center; font-weight: normal;">66</th>
+                            <th style="padding: 2px 6px 6px 6px; text-align:center; font-weight: normal;">90</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Acacia rigens</em> A. Cunn.</td>
+                            <td style="text-align:center;">2</td><td style="text-align:center;">0</td><td style="text-align:center;">5</td><td style="text-align:center;">0</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Bassia parviflora</em> Anders</td>
+                            <td style="text-align:center;">2</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">4</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>B. uniflora</em> R. Br.</td>
+                            <td style="text-align:center;">17</td><td style="text-align:center;"><strong>100</strong></td><td style="text-align:center;">5</td><td style="text-align:center;"><strong>100</strong></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Beyeria opaca</em> F. Muell.</td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">6</td><td style="text-align:center;">5</td><td style="text-align:center;">0</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Callitris verrucosa</em> R. Br.</td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">0</td><td style="text-align:center;">26</td><td style="text-align:center;">0</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Cassia eremophila</em> A. Cunn.</td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;"><strong>100</strong></td><td style="text-align:center;">0</td><td style="text-align:center;">2</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Chenopodium pseudomicrophyllum</em> (1)</td>
+                            <td style="text-align:center;">5</td><td style="text-align:center;">6</td><td style="text-align:center;">2</td><td style="text-align:center;">22</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>C. pseudomicrophyllum</em> (2)</td>
+                            <td style="text-align:center;">12</td><td style="text-align:center;">6</td><td style="text-align:center;">0</td><td style="text-align:center;">13</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Danthonia semiannularis</em> R. Br.</td>
+                            <td style="text-align:center;">20</td><td style="text-align:center;">0</td><td style="text-align:center;">6</td><td style="text-align:center;">7</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Dodonaea bursariifolia</em> Behr.</td>
+                            <td style="text-align:center;"><strong>53</strong></td><td style="text-align:center;">0</td><td style="text-align:center;"><strong>71</strong></td><td style="text-align:center;">17</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>D. stenozyga</em> F. Muell.</td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">6</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Enchylaena tomentosa</em> R. Br.</td>
+                            <td style="text-align:center;">4</td><td style="text-align:center;">24</td><td style="text-align:center;">0</td><td style="text-align:center;">3</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Eucalyptus calycogona</em> Turcz.</td>
+                            <td style="text-align:center;">14</td><td style="text-align:center;">18</td><td style="text-align:center;">11</td><td style="text-align:center;">30</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>E. dumosa</em> A. Cunn.</td>
+                            <td style="text-align:center;"><strong>81</strong></td><td style="text-align:center;">12</td><td style="text-align:center;"><strong>100</strong></td><td style="text-align:center;">39</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>E. oleosa</em> F. Muell.</td>
+                            <td style="text-align:center;">49</td><td style="text-align:center;"><strong>100</strong></td><td style="text-align:center;">24</td><td style="text-align:center;"><strong>81</strong></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Grevillea huegelii</em> Meiss</td>
+                            <td style="text-align:center;">5</td><td style="text-align:center;">35</td><td style="text-align:center;">8</td><td style="text-align:center;">4</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Kochia pentatropis</em> R. Tate</td>
+                            <td style="text-align:center;">2</td><td style="text-align:center;">24</td><td style="text-align:center;">0</td><td style="text-align:center;">7</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Lepidosperma viscidum</em> R. Br.</td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">0</td><td style="text-align:center;">9</td><td style="text-align:center;">0</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Lomandra leucocelphala</em> R. Br.</td>
+                            <td style="text-align:center;">4</td><td style="text-align:center;">0</td><td style="text-align:center;">8</td><td style="text-align:center;">0</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Melaleuca pubescens</em> Schau.</td>
+                            <td style="text-align:center;">4</td><td style="text-align:center;">0</td><td style="text-align:center;">8</td><td style="text-align:center;">0</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>M. ucinata</em> R. Br.</td>
+                            <td style="text-align:center;"><strong>55</strong></td><td style="text-align:center;">0</td><td style="text-align:center;"><strong>53</strong></td><td style="text-align:center;">3</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Micromyrtus ciliatus</em> J.M. Black</td>
+                            <td style="text-align:center;">0</td><td style="text-align:center;">0</td><td style="text-align:center;">9</td><td style="text-align:center;">0</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Myoporum platycarpum</em> R. Br.</td>
+                            <td style="text-align:center;">2</td><td style="text-align:center;">0</td><td style="text-align:center;">5</td><td style="text-align:center;">0</td>
+                        </tr>
+                        <tr>
+                       <tr>
+                            <td style="padding: 4px 10px;"><em>Olearia muelleri</em> Bth.</td>
+                            <td style="text-align:center;">5</td><td style="text-align:center;"><strong>59</strong></td><td style="text-align:center;">0</td><td style="text-align:center;">6</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Santalum murrayanum</em> F. Muell.</td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">12</td><td style="text-align:center;">5</td><td style="text-align:center;">1</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Stipa elegantissima</em> Lab.</td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">12</td><td style="text-align:center;">0</td><td style="text-align:center;">3</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>S. molis</em> R. Br.</td>
+                            <td style="text-align:center;">7</td><td style="text-align:center;">0</td><td style="text-align:center;">5</td><td style="text-align:center;">10</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>S. variabilis</em> Hughes</td>
+                            <td style="text-align:center;"><strong>87</strong></td><td style="text-align:center;"><strong>88</strong></td><td style="text-align:center;">0</td><td style="text-align:center;"><strong>78</strong></td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Triodia irritans</em> R. Br.</td>
+                            <td style="text-align:center;"><strong>78</strong></td><td style="text-align:center;">6</td><td style="text-align:center;"><strong>100</strong></td><td style="text-align:center;">3</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Vittadinia triloba</em> D.C.</td>
+                            <td style="text-align:center;">46</td><td style="text-align:center;">24</td><td style="text-align:center;">11</td><td style="text-align:center;">37</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Westringia rigida</em> R. Br.</td>
+                            <td style="text-align:center;">6</td><td style="text-align:center;"><strong>71</strong></td><td style="text-align:center;">5</td><td style="text-align:center;">3</td>
+                        </tr>
+                        <tr style="border-bottom: 2px solid #333;">
+                            <td style="padding: 4px 10px;"><em>Zygophyllum apiculatum</em> F. Muell.</td>
+                            <td style="text-align:center;">4</td><td style="text-align:center;"><strong>65</strong></td><td style="text-align:center;">2</td><td style="text-align:center;">47</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </figure>
+           <p>
+                A similar approach leading to a hierarchical classification has been outlined by Williams and Lambert (1959; 1960). They have three main criticisms of Goodall's method: his use of positive correlations only, his use of the most frequent species as a basis of division of a potentially homogenous group, and the pooling of those quadrats which do not form the initial and successive homogenous groups. The use of negative correlations as well as positive ones greatly stengthens the analysis, as long as due regard is given to the size of quadrat used for sampling since negative correlation between species may frequently occur by virtue of the fact that no two individuals can occupy the same place at any one time. Their criticism of the 'pooling' of quadrats seems equally logical: 'Imagine a population divided on species <em>X</em> into (<em>X</em>) and (<em>x</em>). (<em>X</em>) is still found to be divisible on species <em>Y</em> into (<em>XY</em>) and (<em>Xy</em>). Goodall would "pool" (<em>Xy</em>) with (<em>x</em>) to form a new population. Our chief objective to this system is that information relating to the discontinuity (<em>X</em>)/(<em>x</em>) is being discarded, and on these grounds we would prefer a "hierarchical" system &ndash; a division, once made, would remain inviolate throughout the analysis.' It is also pointed out that Goodall's final groups are not necessarily capable of definition in terms of key species and also that the means by which the groups are obtained do not give any meaningful information.
+            </p>
+
+            <figure class="figure-break" id="fig-9-5">
+                <img src="../images/Fig.9.5.jpg" alt="The Shatterford community analysis">
+                <figcaption>
+                    <strong>Fig. 9.5</strong> The Shatterford community analysis. (From Williams and Lambert, 1960; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+           <p>
+                \(2 \times 2\) contingency tables are used to establish a \(\chi^2\) matrix and the \(\chi^2\) values are summed irrespective of whether they reflect a positive or a negative correlation. The species with the largest \(\Sigma\,(\chi^2)\) and not the most abundant species is used in the sub-division of the sample, the two quadrat groups thus formed then remaining separate throughout the remainder of the sorting procedure. Each of the two groups is re-examined and further divided on the species with the largest \(\Sigma\,(\chi^2)\). The hierarchical division is continued until no significant correlations appear, at which point the group is designated as 'final'. Williams and Lambert give several convincing examples of the application of the method to actual field data. The Shatterford example involving 29 species is extremely clear-cut, the analysis (<a class="table-link" href="#fig-9-5">Fig. 9.5</a>) separating out six major groups which are further subdivided into a larger number of smaller units. The spatial distribution of the individual quadrats in relation to the soil variations of the area is remarkably consistent (<a class="table-link" href="#fig-9-6">Fig. 9.6</a>). The first division (community 4) represents the area of dry heath dominated by <em>Calluna vulgaris</em> with <em>Erica tetralix</em> and <em>Molinia caerulea</em>. Communities 5 and 6 are typical bog communities dominated by <em>Erica tetralix</em> and <em>Molinia caerulea</em> respectively with community 1 occupying an intermediate 'wet heath' position (<a class="table-link" href="#table-9-3">Table 9.3</a>). From the species composition of the groupings and the relative frequency of occurrence the 'constant' species of the grouping are readily apparent. Thus the analysis appears to accomplish all that was intended for it and has the great advantage (in common with Goodall's approach) that the position of each group of quadrats can be accurately plotted on a map and related to the detailed environmental variations of the area as a whole. Thus any group of quadrats can be picked out at a later date and the environmental interrelationships considered in detail.
+            </p>
+
+            <p>
+                In terms of our simple model:
+            </p>
+
+            <svg viewBox="0 0 650 190" style="max-width: 650px; margin: 15px auto; display: block;">
+                <text x="115" y="80" class="label" style="font-size: 13px;">Characteristic</text>
+                <text x="115" y="97" class="label" style="font-size: 13px;">species</text>
+
+                <!-- Nodum I network -->
+                <polygon points="240,30 300,45 315,75 310,105 265,125 225,105 205,75" fill="none" stroke="#333" stroke-width="0.9"/>
+                <line x1="240" y1="30" x2="315" y2="75" stroke="#333" stroke-width="0.8"/>
+                <line x1="240" y1="30" x2="310" y2="105" stroke="#333" stroke-width="0.8"/>
+                <line x1="240" y1="30" x2="265" y2="125" stroke="#333" stroke-width="0.8"/>
+                <line x1="240" y1="30" x2="225" y2="105" stroke="#333" stroke-width="0.8"/>
+                <line x1="300" y1="45" x2="310" y2="105" stroke="#333" stroke-width="0.8"/>
+                <line x1="300" y1="45" x2="265" y2="125" stroke="#333" stroke-width="0.8"/>
+                <line x1="300" y1="45" x2="225" y2="105" stroke="#333" stroke-width="0.8"/>
+                <line x1="300" y1="45" x2="205" y2="75" stroke="#333" stroke-width="0.8"/>
+                <line x1="315" y1="75" x2="265" y2="125" stroke="#333" stroke-width="0.8"/>
+                <line x1="315" y1="75" x2="225" y2="105" stroke="#333" stroke-width="0.8"/>
+                <line x1="315" y1="75" x2="205" y2="75" stroke="#333" stroke-width="0.8"/>
+                <line x1="310" y1="105" x2="225" y2="105" stroke="#333" stroke-width="0.8"/>
+                <line x1="310" y1="105" x2="205" y2="75" stroke="#333" stroke-width="0.8"/>
+                <line x1="265" y1="125" x2="205" y2="75" stroke="#333" stroke-width="0.8"/>
+
+                <text x="235" y="25" class="label" style="font-weight:bold;">A</text>
+                <text x="307" y="42" class="label" style="font-weight:bold;">F</text>
+                <text x="325" y="78" class="label" style="font-weight:bold;">D</text>
+                <text x="318" y="112" class="label" style="font-weight:bold;">E</text>
+                <text x="265" y="138" class="label" style="font-weight:bold;">G</text>
+                <text x="216" y="114" class="label" style="font-weight:bold;">C</text>
+                <text x="195" y="78" class="label" style="font-weight:bold;">B</text>
+                <text x="260" y="165" class="label" style="font-size: 12px;">NODUM I</text>
+
+                <!-- Negative dashed link -->
+                <line x1="335" y1="78" x2="430" y2="78" stroke="#333" stroke-width="1" stroke-dasharray="5,4"/>
+                <text x="382" y="72" class="label" style="font-size: 12px;">&minus;VE</text>
+
+                <!-- Nodum II network -->
+                <polygon points="465,42 525,38 550,82 520,122 465,115 442,78" fill="none" stroke="#333" stroke-width="0.9"/>
+                <line x1="465" y1="42" x2="550" y2="82" stroke="#333" stroke-width="0.8"/>
+                <line x1="465" y1="42" x2="520" y2="122" stroke="#333" stroke-width="0.8"/>
+                <line x1="465" y1="42" x2="465" y2="115" stroke="#333" stroke-width="0.8"/>
+                <line x1="525" y1="38" x2="520" y2="122" stroke="#333" stroke-width="0.8"/>
+                <line x1="525" y1="38" x2="465" y2="115" stroke="#333" stroke-width="0.8"/>
+                <line x1="525" y1="38" x2="442" y2="78" stroke="#333" stroke-width="0.8"/>
+                <line x1="550" y1="82" x2="465" y2="115" stroke="#333" stroke-width="0.8"/>
+                <line x1="550" y1="82" x2="442" y2="78" stroke="#333" stroke-width="0.8"/>
+                <line x1="520" y1="122" x2="442" y2="78" stroke="#333" stroke-width="0.8"/>
+
+                <text x="462" y="36" class="label" style="font-weight:bold;">I</text>
+                <text x="530" y="34" class="label" style="font-weight:bold;">J</text>
+                <text x="560" y="85" class="label" style="font-weight:bold;">M</text>
+                <text x="525" y="135" class="label" style="font-weight:bold;">L</text>
+                <text x="460" y="128" class="label" style="font-weight:bold;">K</text>
+                <text x="432" y="80" class="label" style="font-weight:bold;">N</text>
+                <text x="495" y="165" class="label" style="font-size: 12px;">NODUM II</text>
+            </svg>
+
+            <p>
+                Goodall's approach simply uses the positive relationships existing within the two groups of species. Williams on the other hand utilizes in addition, the negative relationships existing <em>between</em> the two groups. Both methods worked satisfactorily and associated species together into groupings which in turn relate to the ecology of the area sampled. The methods, however, both follow a different pathway of sub-division and furthermore the divisions are based on the commonest species in one method and the species with the strongest level of association in the other. Additional methods of sorting out 'groupings' in objective ways are largely concerned with optimizing the efficiency of classification, and two of the evaluation criteria used are in fact the pathway followed and the method of subdivision. The major factor for assessment of the techniques, however, is the credibility of the result.
+            </p>
+
+            <p>
+                In an ecological context, variation between samples is continuous and there is no implicit evolutionary relationship between the noda which are present. Conversely in a taxonomic situation discontinuities <em>are</em> usually present and one objective of
+            </p>
+
+           <p>
+                In an ecological context, variation between samples is continuous and there is no implicit evolutionary relationship between the noda which are present. Conversely in a taxonomic situation discontinuities <em>are</em> usually present and one objective of classification is the uncovering of possible phylogenetic relationships. In the sense of continuous variation, classification of vegetational samples is thus an artificial concept which is achieved by either ignoring intermediates in the sampling or conversely by ignoring that determinate characteristic of a nodum, the relative abundance of its component species. Goodall and Williams both achieve groupings by utilizing presence-absence data and the resultant clarity is simply due to this. Thus in ecology, in a situation of continuous variation, there is much to be said for simplicity of approach if an arbitrary classification is required; the complexities of methodology should not be allowed to dominate. The use of \(\chi^2\) as a measure of association suffers the disadvantage that the trend of association can be affected by the size of quadrat used in the sampling. Kershaw (1961) has shown that the final quadrat groupings in association analysis depend largely on the size of the quadrat used. The primary divisions are not affected, but such overall differences are usually apparent on visual inspection of the area and do not necessarily need an elaborate technique to pick them out. On the other hand these methods of association analysis are objective, and for the primary survey of an area very effective. The initial problem of computing large numbers of \(\chi^2\) values has been largely removed by the subsequent development of computers with very large central stores and/or peripheral backing store. The original limitations on the size of sample and number of species which could be handled in any one analysis have now disappeared to a great extent.
+            </p>
+
+            <figure class="figure-break" id="fig-9-6">
+                <img src="../images/Fig.9.6.jpg" alt="The Shatterford community map, soil type, and contours">
+                <figcaption>
+                    <strong>Fig. 9.6</strong> The Shatterford community map, soil type, and contours. (From Williams and Lambert, 1960; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+
+            <figure class="figure-break" id="table-9-3">
+                <figcaption><strong>Table 9.3</strong> Species composition of Shatterford groupings at six-community level. (From Williams and Lambert, 1960; courtesy of <em>J. Ecol.</em>)</figcaption>
+                <table style="width:100%; border-collapse: collapse; margin-top: 10px; text-align: left;">
+                    <thead>
+                        <tr style="border-top: 2px solid #333;">
+                            <th style="padding: 6px 10px;">Ref. number of community</th>
+                            <th style="padding: 6px 6px; text-align:center;">4</th>
+                            <th style="padding: 6px 6px; text-align:center;">2</th>
+                            <th style="padding: 6px 6px; text-align:center;">3</th>
+                            <th style="padding: 6px 6px; text-align:center;">1</th>
+                            <th style="padding: 6px 6px; text-align:center;">5</th>
+                            <th style="padding: 6px 6px; text-align:center;">6</th>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #333;">
+                            <th style="padding: 4px 10px;">Number of quadrats</th>
+                            <th style="padding: 4px 6px; text-align:center;">214</th>
+                            <th style="padding: 4px 6px; text-align:center;">26</th>
+                            <th style="padding: 4px 6px; text-align:center;">17</th>
+                            <th style="padding: 4px 6px; text-align:center;">72</th>
+                            <th style="padding: 4px 6px; text-align:center;">50</th>
+                            <th style="padding: 4px 6px; text-align:center;">125</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Erica cinerea</em> L.</td>
+                            <td style="text-align:center;">29</td><td style="text-align:center;">19</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Ulex minor</em> Roth</td>
+                            <td style="text-align:center;">22</td><td style="text-align:center;">23</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Festuca ovina</em> L.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">26</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Pinus sylvestris</em> L.</td>
+                            <td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Calluna vulgaris</em> (L.) Hull</td>
+                            <td style="text-align:center;">214</td><td style="text-align:center;">26</td><td style="text-align:center;">17</td><td style="text-align:center;">72</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Polygala serpyllifolia</em> Hose</td>
+                            <td style="text-align:center;">8</td><td style="text-align:center;">19</td><td style="text-align:center;">5</td><td style="text-align:center;">30</td><td style="text-align:center;">1</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Erica tetralix</em> L.</td>
+                            <td style="text-align:center;">155</td><td style="text-align:center;">26</td><td style="text-align:center;">17</td><td style="text-align:center;">72</td><td style="text-align:center;">50</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Molinia caerulea</em> (L.) Moench</td>
+                            <td style="text-align:center;">155</td><td style="text-align:center;">26</td><td style="text-align:center;">17</td><td style="text-align:center;">72</td><td style="text-align:center;">50</td><td style="text-align:center;">125</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Trichophorum caespitosum</em> (L.) Hartman</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">3</td><td style="text-align:center;">17</td><td style="text-align:center;">70</td><td style="text-align:center;">10</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Drosera rotundifolia</em> L.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">7</td><td style="text-align:center;">68</td><td style="text-align:center;">23</td><td style="text-align:center;">4</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Juncus squarrosus</em> L.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">5</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Gentiana pneumonanthe</em> L.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Epiophorum angustifolium</em> Honck</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">72</td><td style="text-align:center;">50</td><td style="text-align:center;">77</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Narthecium ossifragum</em> (L.) Huds.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">57</td><td style="text-align:center;">49</td><td style="text-align:center;">25</td>
+                        </tr>
+                       <tr>
+                            <td style="padding: 4px 10px;"><em>Drosera intermedia</em> Drev. and Heyne</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">9</td><td style="text-align:center;">15</td><td style="text-align:center;">—</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Carex panicea</em> L.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">32</td><td style="text-align:center;">4</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Potentilla erecta</em> (L.) Rausch.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">2</td><td style="text-align:center;">2</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Myrica gale</em> L.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">4</td><td style="text-align:center;">47</td><td style="text-align:center;">76</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Juncus bulbosus</em> L.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">2</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Carex rostrata</em> Stokes</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">8</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Juncus acutiflorus</em> Hoffm.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">4</td><td style="text-align:center;">37</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Potamogeton polygonifolius</em> Pourr.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td><td style="text-align:center;">23</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Agrostis? gigantea</em> Roth</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">20</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Carex echinata</em> Murr.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td><td style="text-align:center;">28</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Scutellaria minor</em> L.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">26</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Cirsium dissectum</em> (L.) Hill</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">15</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Hypericum elodes</em> L.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">3</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 4px 10px;"><em>Potamogeton natans</em> L.</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">2</td>
+                        </tr>
+                        <tr style="border-bottom: 2px solid #333;">
+                            <td style="padding: 4px 10px;"><em>Eleocharis pauciflora</em> (Lightf.) Link</td>
+                            <td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;">1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </figure>
+
+            <p>
+                The approach of Williams and Lambert (1959; 1960) is more efficient than that of Goodall (1953) in that negative associations are also included in the analysis, and despite the short comings of \(\chi^2\) as a measure, its relative simplicity recommends it. One further aspect is of importance. Williams and Lambert (1961) showed that in addition to the 'normal' analysis of plot data, a similar but 'inverse' analysis could be made of the species interrelationships.
+            </p>
+
+            <p>
+                For species \(\mathcal{A}\), \(\mathcal{B}\), \(\mathcal{C}\), \(\mathcal{D}\) in sample plots 1, 2, 3, 4, calculation of the number of joint occurrences for entry into \(2 \times 2\) contingency tables of the 'normal' or plot analysis are calculated as follows:
+            </p>
+           <svg viewBox="0 0 560 210" style="max-width: 560px; margin: 15px auto; display: block;">
+                <text x="80" y="20" class="label" style="font-size: 12px;">Plot</text>
+                <text x="80" y="34" class="label" style="font-size: 12px;">1</text>
+                <text x="150" y="20" class="label" style="font-size: 12px;">Plot</text>
+                <text x="150" y="34" class="label" style="font-size: 12px;">2</text>
+                <text x="220" y="20" class="label" style="font-size: 12px;">Plot</text>
+                <text x="220" y="34" class="label" style="font-size: 12px;">3</text>
+                <text x="290" y="20" class="label" style="font-size: 12px;">Plot</text>
+                <text x="290" y="34" class="label" style="font-size: 12px;">4</text>
+
+                <!-- Plot 1 column -->
+                <text x="80" y="55" class="label" style="font-style:italic; font-weight:bold;">A</text>
+                <text x="80" y="92" class="label" style="font-style:italic; font-weight:bold;">B</text>
+                <text x="80" y="130" class="label" style="font-style:italic; font-weight:bold;">C</text>
+                <text x="80" y="168" class="label" style="font-style:italic; font-weight:bold;">D</text>
+                <path d="M 73 53 Q 63 72 73 89" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 71 53 Q 54 90 71 127" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 69 53 Q 45 108 69 165" fill="none" stroke="#333" stroke-width="0.9"/>
+
+                <!-- Plot 2 column -->
+                <text x="150" y="55" class="label" style="font-style:italic; font-weight:bold;">A</text>
+                <text x="150" y="92" class="label" style="font-style:italic; font-weight:bold;">B</text>
+                <text x="150" y="130" class="label" style="font-style:italic; font-weight:bold;">C</text>
+                <text x="150" y="168" class="label" style="font-style:italic; font-weight:bold;">D</text>
+                <path d="M 143 53 Q 133 72 143 89" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 141 53 Q 124 90 141 127" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 139 53 Q 115 108 139 165" fill="none" stroke="#333" stroke-width="0.9"/>
+
+                <!-- Plot 3 column -->
+                <text x="220" y="55" class="label" style="font-style:italic; font-weight:bold;">A</text>
+                <text x="220" y="92" class="label" style="font-style:italic; font-weight:bold;">B</text>
+                <text x="220" y="130" class="label" style="font-style:italic; font-weight:bold;">C</text>
+                <text x="220" y="168" class="label" style="font-size:13px; font-style:italic; font-weight:bold;">D</text>
+                <path d="M 213 53 Q 203 72 213 89" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 211 53 Q 194 90 211 127" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 209 53 Q 185 108 209 165" fill="none" stroke="#333" stroke-width="0.9"/>
+
+                <!-- Plot 4 column -->
+                <text x="290" y="55" class="label" style="font-style:italic; font-weight:bold;">A</text>
+                <text x="290" y="92" class="label" style="font-style:italic; font-weight:bold;">B</text>
+                <text x="290" y="130" class="label" style="font-style:italic; font-weight:bold;">C</text>
+                <text x="290" y="168" class="label" style="font-style:italic; font-weight:bold;">D</text>
+                <path d="M 283 53 Q 273 72 283 89" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 281 53 Q 264 90 281 127" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 279 53 Q 255 108 279 165" fill="none" stroke="#333" stroke-width="0.9"/>
+
+                <text x="360" y="108" class="label" style="font-size: 12px;">etc.</text>
+                <text x="185" y="198" class="label" style="font-size: 12px;">etc.</text>
+            </svg>
+
+            <p>
+                Species \(\mathcal{A} + \mathcal{B}\), \(\mathcal{A} + \mathcal{C}\), \(\mathcal{A} + \mathcal{D}\), etc., in this case, each show four joint occurrences in the plots. From species comparisons, the species with the strongest level of association is selected and the <em>plots</em> subdivided on this species.
+            </p>
+
+            <p>
+                Conversely in an inverse analysis:
+            </p>
+
+            <svg viewBox="0 0 560 210" style="max-width: 560px; margin: 15px auto; display: block;">
+                <text x="80" y="20" class="label" style="font-size: 12px;">Plot</text>
+                <text x="80" y="34" class="label" style="font-size: 12px;">1</text>
+                <text x="150" y="20" class="label" style="font-size: 12px;">Plot</text>
+                <text x="150" y="34" class="label" style="font-size: 12px;">2</text>
+                <text x="220" y="20" class="label" style="font-size: 12px;">Plot</text>
+                <text x="220" y="34" class="label" style="font-size: 12px;">3</text>
+                <text x="290" y="20" class="label" style="font-size: 12px;">Plot</text>
+                <text x="290" y="34" class="label" style="font-size: 12px;">4</text>
+
+                <!-- Row A -->
+                <text x="80" y="55" class="label" style="font-style:italic; font-weight:bold;">A</text>
+                <text x="150" y="55" class="label" style="font-style:italic; font-weight:bold;">A</text>
+                <text x="220" y="55" class="label" style="font-style:italic; font-weight:bold;">A</text>
+                <text x="290" y="55" class="label" style="font-style:italic; font-weight:bold;">A</text>
+                <path d="M 86 58 Q 115 68 144 58" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 86 60 Q 150 76 214 60" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 86 62 Q 185 84 284 62" fill="none" stroke="#333" stroke-width="0.9"/>
+
+                <!-- Row B -->
+                <text x="80" y="92" class="label" style="font-style:italic; font-weight:bold;">B</text>
+                <text x="150" y="92" class="label" style="font-style:italic; font-weight:bold;">B</text>
+                <text x="220" y="92" class="label" style="font-style:italic; font-weight:bold;">B</text>
+                <text x="290" y="92" class="label" style="font-style:italic; font-weight:bold;">B</text>
+                <path d="M 86 95 Q 115 105 144 95" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 86 97 Q 150 113 214 97" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 86 99 Q 185 121 284 99" fill="none" stroke="#333" stroke-width="0.9"/>
+
+                <!-- Row C -->
+                <text x="80" y="130" class="label" style="font-style:italic; font-weight:bold;">C</text>
+                <text x="150" y="130" class="label" style="font-style:italic; font-weight:bold;">C</text>
+                <text x="220" y="130" class="label" style="font-style:italic; font-weight:bold;">C</text>
+                <text x="290" y="130" class="label" style="font-style:italic; font-weight:bold;">C</text>
+                <path d="M 86 133 Q 115 143 144 133" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 86 135 Q 150 151 214 135" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 86 137 Q 185 159 284 137" fill="none" stroke="#333" stroke-width="0.9"/>
+
+                <!-- Row D -->
+                <text x="80" y="168" class="label" style="font-style:italic; font-weight:bold;">D</text>
+                <text x="150" y="168" class="label" style="font-style:italic; font-weight:bold;">D</text>
+                <text x="220" y="168" class="label" style="font-style:italic; font-weight:bold;">D</text>
+                <text x="290" y="168" class="label" style="font-style:italic; font-weight:bold;">D</text>
+                <path d="M 86 171 Q 115 181 144 171" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 86 173 Q 150 189 214 173" fill="none" stroke="#333" stroke-width="0.9"/>
+                <path d="M 86 175 Q 185 197 284 175" fill="none" stroke="#333" stroke-width="0.9"/>
+
+                <text x="360" y="108" class="label" style="font-size: 12px;">etc.</text>
+                <text x="185" y="198" class="label" style="font-size: 12px;">etc.</text>
+            </svg>
+
+            <p>
+                Plots \(1 + 2\), \(1 + 3\), \(1 + 4\), etc. in this case, each show four joint occurrences of species. From plot comparisons the plot with the strongest level of association is selected, and <em>species</em> sub-divided in relation to this plot. Thus those species present in that plot form a group of species which are subsequently re-examined throughout the sample for further possible sub-division. The final outcome is species groupings whose ecological preferences are closely similar.
+            </p>
+
+            <p>
+                The results from an inverse analysis of the Shatterford data previously discussed are given below (<a class="table-link" href="#fig-9-7">Fig. 9.7</a>) and show four species groupings. Group \(\mathcal{A}\) comprised of <em>Calluna vulgaris</em>, <em>Molinia caerulea</em>, and <em>Erica tetralix</em>, a very characteristic combination of wet heathland species, Group \(\mathcal{B}\) with <em>Trichophorum caespitosum</em>, <em>Eriophorum angustifolium</em> and <em>Narthecium ossifragum</em> typical of wet heath/bog, Group \(\mathcal{C}\) composed of the dry heath species <em>Erica cinerea</em>, <em>Ulex minor</em>, <em>Festuca ovina</em>, and <em>Polygala serpyllifolia</em>. The final group \(\mathcal{D}\) is a group of species of wet boggy habitats, but whose representation in the sample is poor. The 'inverse analysis' thus complements the 'normal' association analysis findings.
+            </p>
+
+           <figure class="figure-break" id="fig-9-7">
+                <img src="../images/Fig.9.7.jpg" alt="The inverse association analysis of the Shatterford data">
+                <figcaption>
+                    <strong>Fig. 9.7</strong> The inverse association analysis of the Shatterford data. (From Williams and Lambert 1961; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+
+            <p>
+                There has been considerable confusion of terminology following the application of the more recent multivariate techniques to the problem of vegetational groupings. The so-called R &amp; Q techniques, despite an attempt by Williams and Dale (1965) to clarify the situation, are still utterly confusing to the non-mathematician. Accordingly it is advisable and much simpler, to use the terms <em>plot classification</em> and <em>species classification</em> which are readily understandable, together with sufficient detail of the actual method used so as to avoid further confusion. This nomenclature will be followed here and also extended to plot and species ordinations subsequently (see below).
+            </p>
+
+            <p>
+                The simplicity and effectiveness of <em>plot</em> and <em>species</em> classifications probably accounts for their initial widespread use (for example, Gittins, 1965; Gimingham <em>et al.</em>, 1966; Harrison, 1970; Ward, 1970; Flenley, 1969; Hopkins, 1968; Poore, 1968; Greig-Smith <em>et al.</em>, 1967; and Kershaw 1968). If classification seems a useful approach then the oversimplification inherent in the \(\chi^2\) methods of analysis is probably beneficial in the first instance.
+            </p>
+
+            <p>
+                The use of a single species to divide data sets into appropriate subunits, is termed monothetic division and the association analysis of Williams and Lambert (1959) provides an excellent example of such an approach. However it clearly departs from ecological reality in that it is not merely the presence of a species which forms the basis for an association but the spectrum of species as well as their density, distribution, size, growth-form and their vigour. Thus, ideally any classificatory system should be based on the range of species present, but also on appropriate measures of their abundance, distribution, size and vigour. The use of a <em>number</em> of a species to classify vegetation is termed a polythetic method and certainly provides a more satisfactory although computationally more difficult approach.
+            </p>
+
+           <p>
+                On this basis the Braun-Blanquet approach also falls short of the ideal. It is based on non-random sampling, and it employs the measure of presence or absence only to characterize the association, and although some estimate of abundance is available from the description of the stands in the field, little or no subsequent use appears to be made of it. The use of \(\chi^2\) contingency table and the subsequent arrangement of a system of units, either hierarchical or spatial, similarly falls short of the ideal. The method employed by Williams and Lambert picks out species groupings which are given artificial boundaries since at each stage of the procedure the quadrats are repeatedly divided into those with and those without a certain species. This presents a tidy and organized classification but one which is highly artificial and has little ecological meaning. The method undoubtedly arose as a result of the parallel hierarchical classification used in taxonomy with the implied phylogeny and genetical relationships between different groups. However, in ecology no such relationship exists and a hierarchical classification may well separate two groups of plants which prefer acid conditions since one grows in a wet bog and the other in a dry heath. This is well summarized by Webb (1954), and though such a classification appears to be readily assimilated and orderly, it is an erroneous and over-simplified version of the real state of affairs. The outstanding advantage is that it produces a map of the area studied, with arbitrary lines drawn on the boundaries of the spatial limits of a species or groups of species. Subsequently detailed attention can be directed to those parts of the 'map' which are markedly different and these differences investigated in relation to the local environment factors.
+            </p>
+
+            <p>
+                Greig-Smith (1980) has summarized very clearly the development of classification methods over the last decade that followed association analysis and has emphasised that the generally agreed concepts of what was essential in the ultimate technique always far exceeded the computational power available at the time. He has also emphasised that the classification approach using the association analysis of Williams and Lambert (1960; 1961) relies completely on the presence or absence of a single species for each division of the data set. Unfortunately vegetation does not subscribe to rigid numerical rules and the normal degree of variation frequently provides for the case where a quadrat has all the 'correct' species of an association are present <em>except one</em>. Such quadrats can then be seriously mis-classified if the species in question happens to be one of the divisive criteria in the analysis.
+            </p>
+
+            <p>
+                As a result of these inadequacies, there has been a pronounced level of activity examining alternative objective methods for establishing and classifying vegetational units, resulting in a sharp focus on the desirable essentials of methods, certainly a plethora of techniques, but remarkably little gain in ecological understanding. The problem is quite straightforward and it has already been referred to several times in this and previous sections &ndash; it is the characteristic combination of <em>several</em> species occurring together at an appropriate level of <em>abundance</em> that visually substantiates the reality of the plant association. Unfortunately polythetic divisive methods, however appropriate ecologically rapidly become impractical as a result of the excessive computing levels involved when more than a few species are used for division.
+            </p>
+
+            <p>
+                The alternative approaches to divisive methods are the <em>agglomerative</em> methods where a single quadrat is 'matched' against all the others in the sample and identical or 'similar' quadrats fused into a group which finally is representative of a plant association. The difficulty of course lies in the definition of 'similar' since rarely, if ever, do identical vegetational samples exist. The nature of the definition not only determines the dimension of the 'cluster' but in part at least the distance from it, of other clusters or associations. Again, polythetic methods are more realistic than monothetic comparisons, as are the use of abundance values rather than simple presence or absence data.
+            </p>
+
+            <p>
+                There has been a remarkable amount of energy and ingenuity expended on a plethora of polythetic agglomerative techniques. This possibly reflects at least in part, simply the enthusiasm of the mathematical and computing fraternity. Certainly many of the fundamental concepts embodied in the apparent success of phytosociology appear to have been completely or largely overlooked, particularly the essential component of the initial non-random sampling, and the arbitrary rejection (based on experience) of non-homogenous sample plots. Thus it should be clearly recognized that the success of the Braun-Blanquet method of establishing clear-cut associations rests entirely on the careful choice of stand with the stipulations of minimal area and homogeneity. This is highly subjective, and initially at least, with only the central 'nodum' (see Poore, 1955–6) being isolated, characterized and described. This produces clear-cut associations, the numerous intermediates are ignored. At a later stage the more obvious intermediates could possibly be considered, and described as 'associations' or 'facies', but it is debatable whether this ultimate stage is possible in practice. Neither monothetic or polythetic agglomerative techniques allow for this prior selection of the sample data to be used. As a result boundaries are arbitrary and are perhaps best viewed as a continuum in the sense of Curtis <em>et al.</em> where a random selection of sites necessarily includes 'noda' and intermediates alike (see below). For example, the universal presence of genetic variability in a population has never been specifically recognized as perhaps the ultimate reason why classification methods are at worst impossible, at best only partly successful. Thus population variability, either phenotypic or genotypic, is widely documented at the <em>sub-specific</em> level yet ecology uses only attributes at the <em>species</em> level to define plant associations. As a result even non-random sampling provides data that rarely will yield ideal 'clear-cut' plant associations. Fundamentally this is encouraging, although annoying &ndash; it does substantiate however the findings of an important branch of biology. Austin (1980) has also questioned the scarcely appropriate models that have been used by numerical methods particularly in terms of the inappropriate use of species distributions that perhaps are valid in theory but never realized in natural data sets (see also the comments of Greig-Smith, 1980; 1983).
+            </p>
+
+            <p>
+                Thus, the general ecological consensus in 1984 is to compromise between the positive combined features of both classification and ordination. But, without some level of human judgement, classification approaches however sophisticated, will always be prone to the limitations of field taxonomy as well as sampling error. As a result it is probably most conservative of energy either to follow the traditional Braun-Blanquet approach, most certainly with computer assistance (Maarel <em>et al.</em>, 1978) or to ordinate the data set with the association boundaries subsequently overlayed. These approaches are discussed in the subsequent chapters here.
+            </p>
+       </details>
+
         <a class="back-to-top" href="#top">Back to top</a>
     </div>
 </main>
@@ -26,5 +1153,15 @@
     <p>&copy; 2026 Quantitative and Dynamic Plant Ecology</p>
 </footer>
 
+
 </body>
 </html>
+
+
+
+
+
+
+
+
+
