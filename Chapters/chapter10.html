@@ -1,23 +1,2769 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chapter 10 - Quantitative and Dynamic Plant Ecology</title>
-    <link rel="stylesheet" href="../css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Early Techniques - Nodum Model</title>
+  <style>
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      line-height: 1.42;
+      color: #111;
+      background-color: #f9f8f4;
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 24px;
+    }
+    h1 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1.55rem;
+      font-weight: bold;
+      margin-bottom: 1.1rem;
+    }
+    p {
+      margin: 0.9rem 0;
+      text-align: justify;
+    }
+    .intro {
+      text-align: left;
+    }
+    .indent {
+      text-indent: 1.5rem;
+    }
+    .diagram-container {
+      margin: 1.2rem 0;
+      text-align: center;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+    .label {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      fill: #111;
+      text-anchor: middle;
+    }
+  </style>
 </head>
 <body>
+  <article>
+    <h1>Early Techniques</h1>
+    <p class="intro">In our simple nodum model:</p>
 
-<nav>
-    <a href="../index.html">Home</a>
-    <a href="../Chapters.html">Chapters</a>
-    <a href="../Data.html">Data</a>
-</nav>
+    <!-- Diagram 1: Nodum I and Nodum II -->
+    <figure class="diagram-container">
+      <svg viewBox="0 0 600 180" xmlns="http://w3.org">
+        <!-- Left annotation -->
+        <text x="85" y="75" class="label" style="font-weight:bold;">Characteristic</text>
+        <text x="85" y="88" class="label" style="font-weight:bold;">species</text>
 
-<main>
-    <div class="chapter" id="chapter10">
-        <h2>Chapter 10: ORDINATION METHODS</h2>
-        <p>Put Chapter 10 content here.</p>
+        <!-- Nodum I network (7-node complete graph: A, F, D, E, G, C, B) -->
+        <polygon points="205,28 258,42 275,74 260,108 232,130 195,122 165,78" fill="none" stroke="#333" stroke-width="1.3"/>
+        <!-- Internal chords from A (205,28) -->
+        <line x1="205" y1="28" x2="275" y2="74" stroke="#333" stroke-width="0.7"/>
+        <line x1="205" y1="28" x2="260" y2="108" stroke="#333" stroke-width="0.7"/>
+        <line x1="205" y1="28" x2="232" y2="130" stroke="#333" stroke-width="0.7"/>
+        <line x1="205" y1="28" x2="195" y2="122" stroke="#333" stroke-width="0.7"/>
+        <!-- Internal chords from F (258,42) -->
+        <line x1="258" y1="42" x2="260" y2="108" stroke="#333" stroke-width="0.7"/>
+        <line x1="258" y1="42" x2="232" y2="130" stroke="#333" stroke-width="0.7"/>
+        <line x1="258" y1="42" x2="195" y2="122" stroke="#333" stroke-width="0.7"/>
+        <line x1="258" y1="42" x2="165" y2="78" stroke="#333" stroke-width="0.7"/>
+        <!-- Internal chords from D (275,74) -->
+        <line x1="275" y1="74" x2="232" y2="130" stroke="#333" stroke-width="0.7"/>
+        <line x1="275" y1="74" x2="195" y2="122" stroke="#333" stroke-width="0.7"/>
+        <line x1="275" y1="74" x2="165" y2="78" stroke="#333" stroke-width="0.7"/>
+        <!-- Internal chords from E (260,108) -->
+        <line x1="260" y1="108" x2="195" y2="122" stroke="#333" stroke-width="0.7"/>
+        <line x1="260" y1="108" x2="165" y2="78" stroke="#333" stroke-width="0.7"/>
+        <!-- Internal chord from G (232,130) -->
+        <line x1="232" y1="130" x2="165" y2="78" stroke="#333" stroke-width="0.7"/>
+
+        <!-- Nodum I labels -->
+        <text x="205" y="22" class="label" style="font-weight:bold;">A</text>
+        <text x="266" y="42" class="label" style="font-weight:bold;">F</text>
+        <text x="285" y="77" class="label" style="font-weight:bold;">D</text>
+        <text x="270" y="113" class="label" style="font-weight:bold;">E</text>
+        <text x="232" y="143" class="label" style="font-weight:bold;">G</text>
+        <text x="186" y="128" class="label" style="font-weight:bold;">C</text>
+        <text x="155" y="81" class="label" style="font-weight:bold;">B</text>
+        <text x="225" y="165" class="label" style="font-size: 12px;">NODUM I</text>
+
+        <!-- Negative association link -->
+        <line x1="295" y1="75" x2="340" y2="75" stroke="#333" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="358" y="79" class="label" style="font-weight:bold;">- VE</text>
+        <line x1="378" y1="75" x2="425" y2="75" stroke="#333" stroke-width="1" stroke-dasharray="4,3"/>
+
+        <!-- Nodum II network -->
+        <polygon points="465,42 525,38 550,82 520,122 465,115 442,78" fill="none" stroke="#333" stroke-width="0.9"/>
+        <line x1="465" y1="42" x2="550" y2="82" stroke="#333" stroke-width="0.8"/>
+        <line x1="465" y1="42" x2="520" y2="122" stroke="#333" stroke-width="0.8"/>
+        <line x1="465" y1="42" x2="465" y2="115" stroke="#333" stroke-width="0.8"/>
+        <line x1="525" y1="38" x2="520" y2="122" stroke="#333" stroke-width="0.8"/>
+        <line x1="525" y1="38" x2="465" y2="115" stroke="#333" stroke-width="0.8"/>
+        <line x1="525" y1="38" x2="442" y2="78" stroke="#333" stroke-width="0.8"/>
+        <line x1="550" y1="82" x2="465" y2="115" stroke="#333" stroke-width="0.8"/>
+        <line x1="550" y1="82" x2="442" y2="78" stroke="#333" stroke-width="0.8"/>
+        <line x1="520" y1="122" x2="442" y2="78" stroke="#333" stroke-width="0.8"/>
+
+        <text x="462" y="36" class="label" style="font-weight:bold;">I</text>
+        <text x="530" y="34" class="label" style="font-weight:bold;">J</text>
+        <text x="560" y="85" class="label" style="font-weight:bold;">M</text>
+        <text x="525" y="135" class="label" style="font-weight:bold;">L</text>
+        <text x="460" y="128" class="label" style="font-weight:bold;">K</text>
+        <text x="432" y="80" class="label" style="font-weight:bold;">N</text>
+        <text x="495" y="165" class="label" style="font-size: 12px;">NODUM II</text>
+      </svg>
+    </figure>
+
+    <p>there was a deliberate simplification &ndash; implicit in the term nodum, is a &lsquo;blurring&rsquo; of the distinctness of the grouping and:</p>
+
+    <!-- Diagram 2: Cross-linked conceptual model -->
+    <figure class="diagram-container">
+      <svg viewBox="0 0 600 250" xmlns="http://w3.org">
+        <!-- Top-left cluster (Y) -->
+        <polygon points="75,20 112,28 122,55 95,72 62,62 55,35" fill="none" stroke="#333" stroke-width="0.9"/>
+        <line x1="75" y1="20" x2="122" y2="55" stroke="#333" stroke-width="0.7"/>
+        <line x1="75" y1="20" x2="95" y2="72" stroke="#333" stroke-width="0.7"/>
+        <line x1="75" y1="20" x2="62" y2="62" stroke="#333" stroke-width="0.7"/>
+        <line x1="112" y1="28" x2="95" y2="72" stroke="#333" stroke-width="0.7"/>
+        <line x1="112" y1="28" x2="62" y2="62" stroke="#333" stroke-width="0.7"/>
+        <line x1="112" y1="28" x2="55" y2="35" stroke="#333" stroke-width="0.7"/>
+        <line x1="122" y1="55" x2="62" y2="62" stroke="#333" stroke-width="0.7"/>
+        <line x1="122" y1="55" x2="55" y2="35" stroke="#333" stroke-width="0.7"/>
+        <line x1="95" y1="72" x2="55" y2="35" stroke="#333" stroke-width="0.7"/>
+        <text x="118" y="24" class="label" style="font-size: 9px;">Y</text>
+
+        <!-- Bottom-left cluster (Z) -->
+        <polygon points="145,180 180,192 185,222 155,238 122,226 118,196" fill="none" stroke="#333" stroke-width="0.9"/>
+        <line x1="145" y1="180" x2="185" y2="222" stroke="#333" stroke-width="0.7"/>
+        <line x1="145" y1="180" x2="155" y2="238" stroke="#333" stroke-width="0.7"/>
+        <line x1="145" y1="180" x2="122" y2="226" stroke="#333" stroke-width="0.7"/>
+        <line x1="180" y1="192" x2="155" y2="238" stroke="#333" stroke-width="0.7"/>
+        <line x1="180" y1="192" x2="122" y2="226" stroke="#333" stroke-width="0.7"/>
+        <line x1="180" y1="192" x2="118" y2="196" stroke="#333" stroke-width="0.7"/>
+        <line x1="185" y1="222" x2="122" y2="226" stroke="#333" stroke-width="0.7"/>
+        <line x1="185" y1="222" x2="118" y2="196" stroke="#333" stroke-width="0.7"/>
+        <line x1="155" y1="238" x2="118" y2="196" stroke="#333" stroke-width="0.7"/>
+        <text x="145" y="174" class="label" style="font-size: 9px;">Z</text>
+
+        <!-- Center-left cluster (A, F, D, E, G, C, B) -->
+        <polygon points="195,55 225,52 245,78 258,112 230,142 195,135 175,92" fill="none" stroke="#333" stroke-width="0.9"/>
+        <!-- Internal chords -->
+        <line x1="195" y1="55" x2="245" y2="78" stroke="#333" stroke-width="0.7"/>
+        <line x1="195" y1="55" x2="258" y2="112" stroke="#333" stroke-width="0.7"/>
+        <line x1="195" y1="55" x2="230" y2="142" stroke="#333" stroke-width="0.7"/>
+        <line x1="195" y1="55" x2="195" y2="135" stroke="#333" stroke-width="0.7"/>
+        <line x1="225" y1="52" x2="258" y2="112" stroke="#333" stroke-width="0.7"/>
+        <line x1="225" y1="52" x2="230" y2="142" stroke="#333" stroke-width="0.7"/>
+        <line x1="225" y1="52" x2="195" y2="135" stroke="#333" stroke-width="0.7"/>
+        <line x1="225" y1="52" x2="175" y2="92" stroke="#333" stroke-width="0.7"/>
+        <line x1="245" y1="78" x2="230" y2="142" stroke="#333" stroke-width="0.7"/>
+        <line x1="245" y1="78" x2="195" y2="135" stroke="#333" stroke-width="0.7"/>
+        <line x1="245" y1="78" x2="175" y2="92" stroke="#333" stroke-width="0.7"/>
+        <line x1="258" y1="112" x2="195" y2="135" stroke="#333" stroke-width="0.7"/>
+        <line x1="258" y1="112" x2="175" y2="92" stroke="#333" stroke-width="0.7"/>
+        <line x1="230" y1="142" x2="175" y2="92" stroke="#333" stroke-width="0.7"/>
+
+        <text x="190" y="51" class="label" style="font-size: 9px;">A</text>
+        <text x="230" y="48" class="label" style="font-size: 9px;">F</text>
+        <text x="254" y="75" class="label" style="font-size: 9px;">D</text>
+        <text x="266" y="114" class="label" style="font-size: 9px;">E</text>
+        <text x="233" y="152" class="label" style="font-size: 9px;">G</text>
+        <text x="188" y="142" class="label" style="font-size: 9px;">C</text>
+        <text x="167" y="95" class="label" style="font-size: 9px;">B</text>
+
+        <!-- Center-right cluster (I, J, M, L, K, N) -->
+        <line x1="355" y1="62" x2="418" y2="95" stroke="#333" stroke-width="0.7"/>
+        <line x1="355" y1="62" x2="395" y2="128" stroke="#333" stroke-width="0.7"/>
+      </svg>
+    </figure>
+
+    <p>The code concludes the SVG diagram and is followed by text discussing conceptual models of species/plots, spatial configurations, and Agnew's (1961) examination of <em>Juncus effusus</em> communities in North Wales.</p>
+
+            <figure class="figure-break" id="fig-10-1">
+                <img src="../images/Fig.10.1.jpg" alt="The Shatterford community analysis">
+                <figcaption>
+                    <strong>Fig. 10.1</strong> Complete chi-square matrix for 99 Juncus effusus stands showing the positive and negative species relationships present. (From Agnew, 1961; courtesy <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+
+    <p>
+        The reciprocal of the calculated value of &chi;<sup>2</sup> between each species pair is used to construct the diagram. Thus two species highly positively associated and with a large &chi;<sup>2</sup>-value are positioned close to one another. In practice some approximation is necessary (see below). The arrangement of species reflects positive correlations in the main, the general position of each group of species being related to the negative correlations also present. On pure chance alone some correlations will be significant (1 in 20 at a 5 per cent significance level) and accordingly those species with only a single correlation at a 5 per cent level are not included in the diagram. It is immediately obvious that three groupings of species occur (see Fig. 10.2).
+    </p>
+
+    <h5>
+        Group 1 (left-hand side of the diagram)
+    </h5>
+
+    <p>
+        <em>Holcus lanatus, Lolium perenne, Phleum pratense, Ranunculus repens, Stellaria media</em> and <em>Trifolium repens.</em>
+    </p>
+
+    <h5>
+        Group 2 (lower right-hand side of the diagram)
+    </h5>
+
+    <p>
+        <em>Angelica sylvestris, Carex panicea, Galium uliginosum,Hydrocotyle vulgaris, Lotus uliginosus, Molinia caerulea, Potentilla palustris</em> and <em>Succisa pratensis.</em>
+    </p>
+
+    <h5>
+        Group 3 (upper right-hand side of the diagram)
+    </h5>
+
+    <p>
+        <em>Aulacomnium palustre, Deschampsia flexuosa, Hylocomium splendens, Polytrichum commune, Pseudoscleropodium purum, Rhytidiadelphus squarrosus</em> and <em>Sphagnum recurvum.</em>
+    </p>
+
+            <figure class="figure-break" id="fig-10-2">
+                <img src="../images/Fig.10.2.jpg">
+                <figcaption>
+  <strong>Fig. 10.2</strong> The species 'constellation' based on \(\mathcal{X}^2\) values and showing positive correlations from 99 <em>Juncus effusus</em> stands. (From Agnew, 1961; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+
+    <p>
+        It is equally clear that none of the three groupings are  isolated and distinct entities; each is linked to the adjacent group by correlation between member species of the respective groups or through an intermediate species, e.g. <em>Juncus acutiflorus.</em> Agnew suggests it is possible that such intermediate species may prove on a more extensive survey to be part of additional groupings. The deduction that these correlated groupings of species represent significant ‘communities’ or plant associations (in the sense intended by Braun-Blanquet) is considerably strengthened by additional ecological information. Thus the general linear relationship of the three groups follows a pH gradient which is highly significant (r = &minus;0.509, <em>p</em> &lt; 0.001).
+    </p>
+
+            <figure class="figure-break" id="fig-10-3">
+                <img src="../images/Fig.10.3.jpg">
+                <figcaption> 
+  <strong>Fig. 10.3</strong> Positive associations between plant species in woodland in Tanzania. (From Welch, 1960; courtesy of <em>J. Ecol.</em>)
+                </figcaption>
+            </figure>
+
+    <p>
+        Welch (1960) present a similar series taken from woodland in Tanzania (Fig. 10.3).
+    </p>
+
+
+
+<p>The very obvious grouping on the left of the diagram represents a group of species which form dense thickets; the central group linked to the thicket species through <em>Albizia, Canthium</em> and <em>Acacia pennata</em> represents a group of pioneer species which invades abandoned cultivated land. Similarly the group of species on the right of the diagram represents a woodland association dominant in some adjacent areas. The three groups in fact reflect the initial and secondary stages of two lines of succession.</p>
+
+<p>De Vries (1953) examined a large number of grassland sites in Holland and estimated the percentage frequency of the species in each of the sample sites. Correlation coefficients were calculated and the data presented in the form of a two-dimensional diagram (<a class="table-link" href="#fig-10-4">Fig. 10.4</a>) based on positive correlations similar to the <em>Juncus effusus</em> example above. Again a number of groupings are present, all of them interrelated yet forming fairly distinct ecological groupings.</p>
+
+<h5>Group 1 (top left of the diagram)</h5>
+<p><em>Molinia caerulea, Sieglingia decumbens, Carex panicea, Potentilla erecta</em> and <em>Cirsium dissectum</em>, typical of acidic soils of low fertility.</p>
+
+<h5>Group 2 (bottom left of the diagram)</h5>
+<p><em>Glyceria maxima, Caltha palustris, Phalaris arundinacea, Lychnis flos-cuculi, Carex distcha, Kanunculus repens, Glyceria fluitans</em> and <em>Alopecurus geniculatus</em>, typical of moist neutral-acidie grassland.</p>
+
+<h5>Group 3 (top right of the diagram)</h5>
+<p><em>Arrhentherum elatius, Trisetum flavescens, Dactylis glomerata</em>, typical of dry hay meadows.</p>
+
+<h5>Group 4 (bottom right of the diagram)</h5>
+<p><em>Lolium perenne, Cynosurus cristatus, Poa pratense, Agrostis stolonifera, Plantago major</em> and <em>Trifolium repens</em>, typical of fertile neutral pastures.</p>
+
+
+<p>This method of approach has several advantages: the initial subjective choice of site is eliminated to a large extent and a partial-random choice can be made at least.</p>
+
+<p>The initial decision of the type of site (a grassland, woodland, etc.) is obviously unavoidable. Secondly the groupings of species are completely objective and present a more realistic picture with the interrelationships and almost continuous variation of the groupings readily appreciated. At the same time the element of constancy is present and Agnew (1961) suggests <em>Trifolium repens, Potentilla palustris</em> and <em>Galium saxatilis</em> represent constants for groups 1, 2 and 3 respectively. The major disadvantage of the approach lies in the lengthy computation necessary where the number of sites is large. Since the larger the number of samples the more complete and significant the interrelationships become, this is a serious disadvantage. The lack of over-all sensitivity of the method also detracts from its use as a standard approach.</p>
+
+<p>It is retained here however, as one of the original ordination methods that was used extensively, but particularly to illustrate dimensional distortion which is inherent to many ordination procedures (see p. 192).</p>
+
+<p>Although environmental gradients are also implied, the species constellation diagram does not show them clearly. Corresponding plot constellation diagrams are usually too complicated and cumbersome to attempt, even though an environmental gradient could be evidenced as an equivalent abundance gradient of species components in the plot ordination. That species abundance can be equated to environmental parameters is an important concept with far reaching implications (see below).</p>
+
+<p>A more effective way of ordinating plots in relation to an environmental gradient is that developed by Cottam (1949) and Curtis and McIntosh (1950; 1951). This development is usually called the Continuum approach. It implies a continuous variation of vegetation, and thus a viewpoint that vegetation is a continuum and cannot be classified into discrete entities (associations in the Braun-Blanquet sense).</p>
+
+<p>Furthermore rather than sampling the presence or absence of a species as a simple attribute of the vegetation, the method employs abundance measures. The definitive data were obtained from a randomized sample of woodlands in N. America. The choice of a sample site was based on criteria which avoided preconceived ideas and eliminated the conscious selection of sites inherent in the Braun-Blanquet approach.</p>
+
+<p>Thus any woodland stand was sampled which was 'natural' (not planted), of adequate size (6 hectares being the minimum) and not disturbed as far as could be determined by grazing, excessive cutting or fire. All the species of trees, herbs, shrubs were included and the frequency, density and dominance measured. Cottam (1949) defined frequency as the percentage occurrence of a species in the total sample, density as the total number of individuals of a species relative to the total area examined, and 'dominance' is expressed as basal area. From the frequency, density and dominance values a 'relative importance value was derived by addition of the values, the DFD index (Curtis, 1947). subsequently these measures were modified by Curtis and Mcintosh (1950) and used in the form of:</p>
+
+<div class="equation">
+  <span>Relative density =</span>
+  <div class="fraction">
+    <span class="numerator">Number of individuals of species x</span>
+    <span class="denominator">Total number of individuals of all species</span>
+  </div>
+  <span>&times; 100</span>
+</div>
+
+<div class="equation">
+  <span>Relative frequency =</span>
+  <div class="fraction">
+    <span class="numerator">Frequency of species x</span>
+    <span class="denominator">Sum of frequency values of all species</span>
+  </div>
+  <span>&times; 100</span>
+</div>
+
+
+
+<p>and similarly relative dominance is used instead of dominance.</p>
+
+<p>These measures are totalled and constitute the importance value, which can range from 0 to 300. The subsequent treatment of the data is most suitably described by reference to a specific set of data, given by Brown and Curtis (1952). The data relate to upland conifer-hardwood forests of northern Wisconsin, the sampling sites being chosen by the criteria listed above with the additional feature of the absence of standing run-off water. For each stand in turn, an importance value is calculated for each species present and by inspection of the importance values each stand is assigned a leading dominant, i.e. that species with the highest importance value.</p>
+
+            <figure class="figure-break" id="table-10-1">
+                <figcaption><strong>Table 10.1</strong> Average importance value of trees in stands with given species as leading dominant &ndash; 104 stands. (From Brown and Curtis, 1952; courtesy of <em>Ecol. Monog.</em></figcaption>
+
+<table>
+  <thead>
+    <tr>
+      <th>Number<br>of<br>stand</th>
+      <th>Leading<br>dominant</th>
+      <th><i>Acer<br>saccharum</i></th>
+      <th><i>Tsuga<br>canadensis</i></th>
+      <th><i>Betula<br>lutea</i></th>
+      <th><i>Acer<br>rubrum</i></th>
+      <th><i>Quercus<br>rubra</i></th>
+      <th><i>Betula<br>papyrifera</i></th>
+      <th><i>Pinus<br>strobus</i></th>
+      <th><i>Pinus<br>resinosa</i></th>
+      <th><i>Populus<br>tremuloides</i></th>
+      <th><i>Quercus<br>ellipsoidalis</i></th>
+      <th><i>Pinus<br>banksiana</i></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>23</td>
+      <td><i>Acer<br>saccharum</i></td>
+      <td>145</td>
+      <td>25</td>
+      <td>21</td>
+      <td>7</td>
+      <td>22</td>
+      <td>6</td>
+      <td>1</td>
+      <td>&ndash;</td>
+      <td>1</td>
+      <td>&ndash;</td>
+      <td>&ndash;</td>
+    </tr>
+    <tr>
+      <td>23</td>
+      <td><i>Tsuga<br>canadensis</i></td>
+      <td>40</td>
+      <td>152</td>
+      <td>47</td>
+      <td>11</td>
+      <td>3</td>
+      <td>5</td>
+      <td>4</td>
+      <td>3</td>
+      <td>&ndash;</td>
+      <td>&ndash;</td>
+      <td>&ndash;</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><i>Quercus<br>rubra</i></td>
+      <td>27</td>
+      <td>1</td>
+      <td>3</td>
+      <td>29</td>
+      <td>138</td>
+      <td>23</td>
+      <td>10</td>
+      <td>8</td>
+      <td>5</td>
+      <td>3</td>
+      <td>&ndash;</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><i>Betula<br>papyrifera</i></td>
+      <td>48</td>
+      <td>8</td>
+      <td>7</td>
+      <td>27</td>
+      <td>16</td>
+      <td>108</td>
+      <td>19</td>
+      <td>1</td>
+      <td>29</td>
+      <td>1</td>
+      <td>&ndash;</td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td><i>Pinus<br>strobus</i></td>
+      <td>12</td>
+      <td>6</td>
+      <td>2</td>
+      <td>24</td>
+      <td>12</td>
+      <td>12</td>
+      <td>150</td>
+      <td>39</td>
+      <td>9</td>
+      <td>5</td>
+      <td>&ndash;</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td><i>Pinus<br>resinosa</i></td>
+      <td>3</td>
+      <td>&ndash;</td>
+      <td>1</td>
+      <td>12</td>
+      <td>15</td>
+      <td>14</td>
+      <td>56</td>
+      <td>156</td>
+      <td>24</td>
+      <td>4</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><i>Populus<br>tremuloides</i></td>
+      <td>11</td>
+      <td>&ndash;</td>
+      <td>&ndash;</td>
+      <td>10</td>
+      <td>29</td>
+      <td>34</td>
+      <td>14</td>
+      <td>19</td>
+      <td>140</td>
+      <td>&ndash;</td>
+      <td>&ndash;</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><i>Quercus<br>ellipsoidalis</i></td>
+      <td>&ndash;</td>
+      <td>&ndash;</td>
+      <td>&ndash;</td>
+      <td>5</td>
+      <td>7</td>
+      <td>1</td>
+      <td>11</td>
+      <td>9</td>
+      <td>9</td>
+      <td>103</td>
+      <td>56</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td><i>Pinus<br>banksiana</i></td>
+      <td>&ndash;</td>
+      <td>&ndash;</td>
+      <td>&ndash;</td>
+      <td>3</td>
+      <td>3</td>
+      <td>3</td>
+      <td>13</td>
+      <td>12</td>
+      <td>14</td>
+      <td>36</td>
+      <td>213</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+<p>Having designated the leading dominant in each stand, the data are then sub-divided so that each group of stands has the same leading dominant. Obviously some of the subordinate species in any one stand will be the leading dominants of other stands and consequently a fresh importance value is then calculated for each species based on the group of stands with their common leading dominant. In the conifer-hardwood data the leading dominants (<a class="table-link" href="#table-10-1">Table 10.1</a>) are <em>Tsuga canadensis, Quercus rubra, Betula lutea, Acer rubrum, Betula papyrifera, Pinus strobus, Populus tremuloides, Pinus resinosa, Quercus ellipsoidalis</em> and <em>Pinus banksiana</em> in decreasing order of importance (importance values 25, 22, 21, 7, 6, 1, 1, 0, 0 and 0 respectively). <em>Acer rubrum</em> and <em>Betula lutea</em> do not achieve dominance in any stand and accordingly are not included by Brown and Curtis in the provisional arrangement of 'leading dominants'. These two species considered apart, the remaining mean importance value in those stands dominated by <em>Acer saccharum</em> gives a general basis for the arrangement of the leading dominants in a phytosociological order. Thus <em>Pinus banksiana</em> has an importance value of 0 and is generally ecologically accepted as a typical pioneer species in Wisconsin, the remaining species falling between this and the final 'climax' association dominated by <em>Acer saccharum</em>.</p>
+
+<p>The next highest importance value to <em>Acer saccharum</em> is <em>Tsuga canadensis</em> and accordingly this is placed in an adjacent position to <em>Acer saccharum</em>. Confirmation of the validity of this is obtained from the relative size of the mean importance value of the species in the <em>Tsuga</em> dominated group. Thus (discounting <em>Betula lutea</em>) <em>Acer saccharum</em> has the highest importance value and should thus be close to the group which is in fact dominated by <em>Acer saccharum</em>. On this basis and with due consideration to the columns of numbers both horizontal and vertical, approaching at least a smooth curve, the remaining leading dominants are arranged. On the basis of the order of the leading dominants the remaining tree species are included, and an arbitrary climax adaptation number ranging from 1 to 10 is assigned to each species (<a class="table-link" href="#table-10-2">Table 10.2</a>). <em>Pinus banksiana</em> is given an adaptation number of 1 and similarly <em>Acer saccharum</em> 10 representing the two ends of the continuum. The remaining species receive adaptation numbers of intermediate value so that species which frequently occur together and have similar environmental requirements, have the same or closely similar adaptation numbers. Finally the importance value of each species in each sample is multiplied by the adaptation number, the total sum of these values for each stand being termed the continuum index of the stand. This index is regarded as a measure of the total environment of a stand of trees expressed in terms of species composition and their relative abundance. Brown and Curtis (1952) give a detailed table of data (<a class="table-link" href="#table-10-3">Table 10.3</a>) representative of the information extracted by the method from a mass of otherwise extremely variable data. The results are best appreciated as a series of graphs. A considerable scatter of points is usually present and the data are 'smoothed' by a standard procedure given by the formula</p>
+
+<div class="equation">
+    <math display="block">
+        <mi>B</mi>
+        <mo>=</mo>
+        <mfrac>
+            <mrow>
+                <msub><mi>n</mi><mi>a</mi></msub>
+                <mo>+</mo>
+                <mn>2</mn>
+                <msub><mi>n</mi><mi>b</mi></msub>
+                <mo>+</mo>
+                <msub><mi>n</mi><mi>c</mi></msub>
+            </mrow>
+            <mrow>
+                <msub><mi>n</mi><mi>a</mi></msub>
+                <mo>+</mo>
+                <mn>2</mn>
+                <msub><mi>n</mi><mi>b</mi></msub>
+                <mo>+</mo>
+                <msub><mi>n</mi><mi>c</mi></msub>
+            </mrow>
+        </mfrac>
+    </math>
+</div>
+
+<p>where (\(\mathcal{B}\)) is the smoothed value of average b and n<sub>a</sub>, n<sub>b</sub> and n<sub>c</sub> are the numbers of stands from which the averages a, b and c have been derived. The relationship between the importance value and continuum index is a Gaussian type of curve or part of such a curve (<a class="table-link" href="#fig-10-5">Figs 10.5</a> and <a class="table-link" href="#fig-10-6">10.6</a>), and clearly there is no grouping of curves in zones of the continuum index as should be the case if there were discrete and recognizable associations. On the contrary there is always a continuous overlap of several adjacent leading dominants. Similarly the species with intermediate and with lower importance values show the same overlap over a considerable range of the continuum index. It is of considerable interest that measures of environmental factors taken simultaneously with sampling of each stand show marked trends. The specific gravity of screened soil samples, the moisture holding capacity and the available calcium, in the A<sub>1</sub> horizon all follow a very definite trend in relation to the continuum index (<a class="table-link" href="#fig-10-7">Figs 10.7</a>, <a class="table-link" href="#fig-10-8">10.8</a> and <a class="table-link" href="#fig-10-9">10.9</a>). In addition to the inter-relationship of the species, some interactions between the vegetational continuum and the environment are thus suggested.</p>
+<figure class="figure-break" id="table-10-2">
+  <figcaption><strong>Table 10.2</strong> Climax adaptation numbers of tree species found in stands studied. (From Brown and Curtis, 1952; courtesy of <em>Ecol. Monog.</em>)</figcaption>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Tree species</th>
+        <th>Climax<br>adaptation<br>number</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><i>Pinus banksiana</i></td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <td><i>Quercus ellipsoidalis</i></td>
+        <td>2</td>
+      </tr>
+      <tr>
+        <td><i>Quercus macrocarpa</i></td>
+        <td>2</td>
+      </tr>
+      <tr>
+        <td>* <i>Populus balsamifera</i></td>
+        <td>2</td>
+      </tr>
+      <tr>
+        <td><i>Populus tremuloides</i></td>
+        <td>2</td>
+      </tr>
+      <tr>
+        <td><i>Populus grandidentata</i></td>
+        <td>2</td>
+      </tr>
+      <tr>
+        <td><i>Pinus resinosa</i></td>
+        <td>3</td>
+      </tr>
+      <tr>
+        <td><i>Pinus pensylvanica</i></td>
+        <td>3</td>
+      </tr>
+      <tr>
+        <td><i>Quercus alba</i></td>
+        <td>4</td>
+      </tr>
+      <tr>
+        <td><i>Prunus serotina</i></td>
+        <td>4</td>
+      </tr>
+      <tr>
+        <td><i>Prunus virginiana</i></td>
+        <td>4</td>
+      </tr>
+      <tr>
+        <td><i>Pinus strobus</i></td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td><i>Betula papyrifera</i></td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td>* <i>Juglans cinerea</i></td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td><i>Acer rubrum</i></td>
+        <td>6</td>
+      </tr>
+      <tr>
+        <td>* <i>Acer spicatum</i></td>
+        <td>6</td>
+      </tr>
+      <tr>
+        <td>* <i>Fraxinus nigra</i></td>
+        <td>6</td>
+      </tr>
+      <tr>
+        <td>* <i>Picea glauca</i></td>
+        <td>6</td>
+      </tr>
+      <tr>
+        <td><i>Quercus rubra</i></td>
+        <td>6</td>
+      </tr>
+      <tr>
+        <td><i>Abies balsamea</i></td>
+        <td>7</td>
+      </tr>
+      <tr>
+        <td>* <i>Thuja occidentalis</i></td>
+        <td>7</td>
+      </tr>
+      <tr>
+        <td>* <i>Carpinus caroliniana</i></td>
+        <td>7</td>
+      </tr>
+      <tr>
+        <td><i>Tsuga canadensis</i></td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td><i>Betula lutea</i></td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td>* <i>Carya cordiformis</i></td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td><i>Fraxinus americana</i></td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td><i>Tilia americana</i></td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td><i>Ulmus americana</i></td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td><i>Ostrya virginiana</i></td>
+        <td>9</td>
+      </tr>
+      <tr>
+        <td><i>Fagus grandifolia</i></td>
+        <td>10</td>
+      </tr>
+      <tr>
+        <td><i>Acer saccharum</i></td>
+        <td>10</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>* Climax adaptation number of these species is tentative only, because of their low presence in the stands studied.</p>
+</figure>
+
+
+<div style="display: flex; gap: 20px; align-items: flex-start;">
+  <figure class="figure-break" id="fig-10-5" style="flex: 1; margin: 0;">
+    <img src="../images/Fig.10.5.jpg" alt="Importance value curves for the five leading tree species (1) Pinus banksiana, (2) P. resinosa, (3) P. strobus, (4) Tsuga canadensis, (5) Acer saccharum." style="width: 100%; height: auto;">
+    <figcaption>
+      <strong>Fig. 10.5</strong> Importance value curves for the five leading tree species (1) <em>Pinus banksiana</em>, (2) <em>P. resinosa</em>, (3) <em>P. strobus</em>, (4) <em>Tsuga canadensis</em>, (5) <em>Acer saccharum</em>. (From Brown and Curtis, 1952; courtesy and <em>Ecol. Monog.</em>)
+    </figcaption>
+  </figure>
+
+  <figure class="figure-break" id="fig-10-6" style="flex: 1; margin: 0;">
+    <img src="../images/Fig.10.6.jpg" alt="Importance value curves for five intermediate tree species. (1) Quercus ellipsoidalis, (2) Populus tremuloides, (3) Quercus alba, (4) Betula papyrifera, (5) Quercus rubra." style="width: 100%; height: auto;">
+    <figcaption>
+      <strong>Fig. 10.6</strong> Importance value curves for five intermediate tree species. (1) <em>Quercus ellipsoidalis</em>, (2) <em>Populus tremuloides</em>, (3) <em>Quercus alba</em>, (4) <em>Betula papyrifera</em>, (5) <em>Quercus rubra</em>. (From Brown and Curtis, 1952; courtesy of <em>Ecol. Monog.</em>)
+    </figcaption>
+  </figure>
+
+  <figure class="figure-break" id="fig-10-7" style="flex: 1; margin: 0;">
+    <img src="../images/Fig.10.7.jpg" alt="Specific gravity of screened samples of the A1 soil horizons of stands arranged in 100 unit classes." style="width: 100%; height: auto;">
+    <figcaption>
+      <strong>Fig. 10.7</strong> Specific gravity of screened samples of the A<sub>1</sub> soil horizons of stands arranged in 100 unit classes. (From Brown and Curtis, 1952; courtesy of <em>Ecol. Monographs.</em>)
+    </figcaption>
+  </figure>
+</div>
+
+<p>The assignment of the climax adaptation number is necessarily partly subjective and can be criticized on these grounds. However, considerable use is made of the relative importance values of each species within each leading dominant group. Data obtained from limestone grassland in Yorkshire are given below (<a class="table-link" href="#table-10-4">Tables 10.4</a>, <a class="table-link" href="#table-10-5">10.5</a> and <a class="table-link" href="#table-10-6">10.6</a>) to illustrate the point. The data were obtained from a number of sites, frequency and cover repetition (p. 13) being recorded for each species and used jointly as a measure of the importance value. The limestone area is very variable, the soils ranging from pockets of acidic boulder clay to dark soils immediately overlying limestone rock with a pH above 7.0. The grass cover reflects this wide range of pH, varying from <em>Nardus stricta</em> dominated areas to almost pure stands of <em>Sesleria caerulea</em>. The importance value calculated from the relative frequency and relative cover of each species, shows <em>Festuca rubra</em>, <em>Agrostis tenuis</em>, <em>Nardus stricta</em> and <em>Sesleria caerulea</em> to be the leading dominants in the area. The data are accordingly split into these four groups and importance values calculated for each species (<a class="table-link" href="#table-10-4">Table 10.4</a>).</p>
+
+
+<figure class="figure-break" id="table-10-3">
+  <figcaption>
+    <strong>Table 10.3</strong> Original data for importance values of seventeen species and for three soil characters. (From Brown and Curtis, 1952; courtesy of <em>Ecol. Monog.</em>)
+  </figcaption>
+  <table style="width:100%; border-collapse: collapse; margin-top: 10px; text-align: right; font-size: 0.85em;">
+    <thead>
+      <tr style="border-top: 2px solid #333; border-bottom: 1px solid #333;">
+        <th style="padding: 6px 4px; text-align: left;">Stand Number</th>
+        <th style="padding: 6px 4px; text-align: left;">Continuum Index</th>
+        <th style="padding: 6px 4px;"><em>Pinus banksiana</em></th>
+        <th style="padding: 6px 4px;"><em>Quercus ellipsoidalis</em></th>
+        <th style="padding: 6px 4px;"><em>Populus tremuloides</em></th>
+        <th style="padding: 6px 4px;"><em>Populus grandidentata</em></th>
+        <th style="padding: 6px 4px;"><em>Pinus resinosa</em></th>
+        <th style="padding: 6px 4px;"><em>Quercus alba</em></th>
+        <th style="padding: 6px 4px;"><em>Pinus strobus</em></th>
+        <th style="padding: 6px 4px;"><em>Betula papyrifera</em></th>
+        <th style="padding: 6px 4px;"><em>Acer rubrum</em></th>
+        <th style="padding: 6px 4px;"><em>Quercus rubra</em></th>
+        <th style="padding: 6px 4px;"><em>Abies balsamea</em></th>
+        <th style="padding: 6px 4px;"><em>Betula lutea</em></th>
+        <th style="padding: 6px 4px;"><em>Tsuga canadensis</em></th>
+        <th style="padding: 6px 4px;"><em>Ulmus americana</em></th>
+        <th style="padding: 6px 4px;"><em>Tilia americana</em></th>
+        <th style="padding: 6px 4px;"><em>Ostrya virginiana</em></th>
+        <th style="padding: 6px 4px;"><em>Acer saccharum</em></th>
+        <th style="padding: 6px 4px;">Calcium in A<sub>1</sub> layer (100's lb. per acre)</th>
+        <th style="padding: 6px 4px;">pH of A<sub>1</sub> layer</th>
+        <th style="padding: 6px 4px;">WRC of A<sub>1</sub> layer</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Group 1 -->
+      <tr>
+        <td style="padding: 4px; text-align: left;">084</td>
+        <td style="padding: 4px; text-align: left;">356</td>
+        <td><strong>272</strong></td>
+        <td>4</td>
+        <td>9</td>
+        <td></td>
+        <td>12</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>4</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>4.3</td>
+        <td>5.1</td>
+        <td>77</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">066</td>
+        <td style="padding: 4px; text-align: left;">375</td>
+        <td><strong>237</strong></td>
+        <td>46</td>
+        <td></td>
+        <td>6</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>5.3</td>
+        <td>4.9</td>
+        <td>36</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">068</td>
+        <td style="padding: 4px; text-align: left;">467</td>
+        <td><strong>164</strong></td>
+        <td>117</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>5</td>
+        <td></td>
+        <td>15</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>2.9</td>
+        <td>4.9</td>
+        <td>54</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">098</td>
+        <td style="padding: 4px; text-align: left;">560</td>
+        <td><strong>157</strong></td>
+        <td>95</td>
+        <td>14</td>
+        <td>7</td>
+        <td></td>
+        <td>16</td>
+        <td></td>
+        <td>14</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>2.1</td>
+        <td>4.6</td>
+        <td>164</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #333;">
+        <td style="padding: 4px; text-align: left;">055</td>
+        <td style="padding: 4px; text-align: left;">594</td>
+        <td><strong>178</strong></td>
+        <td></td>
+        <td>30</td>
+        <td></td>
+        <td>46</td>
+        <td></td>
+        <td>39</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>1.4</td>
+        <td>4.5</td>
+        <td>102</td>
+      </tr>
+
+      <!-- Group 2 -->
+      <tr>
+        <td style="padding: 4px; text-align: left;">049</td>
+        <td style="padding: 4px; text-align: left;">664</td>
+        <td><strong>122</strong></td>
+        <td><strong>100</strong></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>6</td>
+        <td></td>
+        <td>11</td>
+        <td></td>
+        <td>4</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>2.9</td>
+        <td>4.0</td>
+        <td>118</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">082</td>
+        <td style="padding: 4px; text-align: left;">721</td>
+        <td><strong>181</strong></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>59</td>
+        <td>4</td>
+        <td>4</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>1.1</td>
+        <td>4.6</td>
+        <td>99</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">067</td>
+        <td style="padding: 4px; text-align: left;">749</td>
+        <td><strong>100</strong></td>
+        <td>62</td>
+        <td>9</td>
+        <td>8</td>
+        <td>7</td>
+        <td><strong>101</strong></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>5</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>2.9</td>
+        <td>4.7</td>
+        <td>54</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">113</td>
+        <td style="padding: 4px; text-align: left;">848</td>
+        <td>10</td>
+        <td></td>
+        <td><strong>68</strong></td>
+        <td></td>
+        <td></td>
+        <td><strong>204</strong></td>
+        <td>14</td>
+        <td></td>
+        <td>4</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>6.4</td>
+        <td>4.3</td>
+        <td>148</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #333;">
+        <td style="padding: 4px; text-align: left;">064</td>
+        <td style="padding: 4px; text-align: left;">868</td>
+        <td></td>
+        <td></td>
+        <td><strong>194</strong></td>
+        <td>24</td>
+        <td>7</td>
+        <td></td>
+        <td>34</td>
+        <td>16</td>
+        <td>14</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>-</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <!-- Group 3 -->
+      <tr>
+        <td style="padding: 4px; text-align: left;">039</td>
+        <td style="padding: 4px; text-align: left;">934</td>
+        <td></td>
+        <td><strong>132</strong></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><strong>107</strong></td>
+        <td></td>
+        <td>4</td>
+        <td>3</td>
+        <td>22</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>2.1</td>
+        <td>4.7</td>
+        <td>60</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">115</td>
+        <td style="padding: 4px; text-align: left;">964</td>
+        <td></td>
+        <td></td>
+        <td>6</td>
+        <td>4</td>
+        <td><strong>268</strong></td>
+        <td></td>
+        <td></td>
+        <td>16</td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>7.2</td>
+        <td>5.4</td>
+        <td>110</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">150</td>
+        <td style="padding: 4px; text-align: left;">984</td>
+        <td></td>
+        <td></td>
+        <td>54</td>
+        <td><strong>162</strong></td>
+        <td>5</td>
+        <td></td>
+        <td></td>
+        <td>30</td>
+        <td>35</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>-</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">053</td>
+        <td style="padding: 4px; text-align: left;">991</td>
+        <td></td>
+        <td></td>
+        <td><strong>63</strong></td>
+        <td></td>
+        <td><strong>159</strong></td>
+        <td></td>
+        <td>74</td>
+        <td>4</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>-</td>
+        <td>4.3</td>
+        <td>-</td>
+      </tr>
+     <tr style="border-bottom: 1px solid #333;">
+        <td style="padding: 4px; text-align: left;">140</td>
+        <td style="padding: 4px; text-align: left;">1082</td>
+        <td></td>
+        <td></td>
+        <td><strong>62</strong></td>
+        <td></td>
+        <td>116</td>
+        <td></td>
+        <td><strong>121</strong></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>3.6</td>
+        <td>5.1</td>
+        <td>281</td>
+      </tr>
+
+      <!-- Group 4 -->
+      <tr>
+        <td style="padding: 4px; text-align: left;">044</td>
+        <td style="padding: 4px; text-align: left;">1107</td>
+        <td></td>
+        <td></td>
+        <td>8</td>
+        <td>4</td>
+        <td>20</td>
+        <td><strong>153</strong></td>
+        <td>11</td>
+        <td>82</td>
+        <td></td>
+        <td>18</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>3.6</td>
+        <td>5.2</td>
+        <td>400</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">141</td>
+        <td style="padding: 4px; text-align: left;">1168</td>
+        <td>7</td>
+        <td>4</td>
+        <td>31</td>
+        <td>33</td>
+        <td>65</td>
+        <td></td>
+        <td><strong>145</strong></td>
+        <td>3</td>
+        <td>7</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>0.7</td>
+        <td>4.5</td>
+        <td>269</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">132</td>
+        <td style="padding: 4px; text-align: left;">1209</td>
+        <td></td>
+        <td></td>
+        <td>5</td>
+        <td></td>
+        <td><strong>138</strong></td>
+        <td></td>
+        <td><strong>157</strong></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>-</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">059</td>
+        <td style="padding: 4px; text-align: left;">1290</td>
+        <td></td>
+        <td></td>
+        <td>4</td>
+        <td></td>
+        <td>96</td>
+        <td></td>
+        <td><strong>186</strong></td>
+        <td>7</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>4.3</td>
+        <td>5.7</td>
+        <td>43</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #333;">
+        <td style="padding: 4px; text-align: left;">070</td>
+        <td style="padding: 4px; text-align: left;">1363</td>
+        <td></td>
+        <td>32</td>
+        <td>16</td>
+        <td></td>
+        <td></td>
+        <td><strong>109</strong></td>
+        <td>46</td>
+        <td></td>
+        <td><strong>84</strong></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>-</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <!-- Group 5 -->
+      <tr>
+        <td style="padding: 4px; text-align: left;">050</td>
+        <td style="padding: 4px; text-align: left;">1403</td>
+        <td></td>
+        <td>3</td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td>41</td>
+        <td><strong>243</strong></td>
+        <td>10</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>7.1</td>
+        <td>4.9</td>
+        <td>49</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">089</td>
+        <td style="padding: 4px; text-align: left;">1436</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>41</td>
+        <td><strong>238</strong></td>
+        <td>5</td>
+        <td>10</td>
+        <td>4</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>0.7</td>
+        <td>5.2</td>
+        <td>126</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">107</td>
+        <td style="padding: 4px; text-align: left;">1508</td>
+        <td></td>
+        <td></td>
+        <td>15</td>
+        <td></td>
+        <td></td>
+        <td>38</td>
+        <td><strong>180</strong></td>
+        <td>3</td>
+        <td>15</td>
+        <td><strong>40</strong></td>
+        <td>3</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>6.4</td>
+        <td>5.2</td>
+        <td>106</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">106</td>
+        <td style="padding: 4px; text-align: left;">1518</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>12</td>
+        <td>18</td>
+        <td>51</td>
+        <td>42</td>
+        <td>21</td>
+        <td><strong>54</strong></td>
+        <td><strong>84</strong></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>12</td>
+        <td></td>
+        <td>8.6</td>
+        <td>5.5</td>
+        <td>180</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #333;">
+        <td style="padding: 4px; text-align: left;">090</td>
+        <td style="padding: 4px; text-align: left;">1573</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>12</td>
+        <td>15</td>
+        <td>11</td>
+        <td><strong>166</strong></td>
+        <td></td>
+        <td>39</td>
+        <td>13</td>
+        <td>3</td>
+        <td>3</td>
+        <td>16</td>
+        <td></td>
+        <td>3</td>
+        <td></td>
+        <td>3.2</td>
+        <td>5.5</td>
+        <td>65</td>
+      </tr>
+
+      <!-- Group 6 -->
+      <tr>
+        <td style="padding: 4px; text-align: left;">105</td>
+        <td style="padding: 4px; text-align: left;">1582</td>
+        <td></td>
+        <td></td>
+        <td>17</td>
+        <td></td>
+        <td></td>
+        <td>9</td>
+        <td><strong>158</strong></td>
+        <td>3</td>
+        <td>9</td>
+        <td><strong>82</strong></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td>6</td>
+        <td></td>
+        <td>8.6</td>
+        <td>5.0</td>
+        <td>225</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">043</td>
+        <td style="padding: 4px; text-align: left;">1640</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>5</td>
+        <td>7</td>
+        <td>39</td>
+        <td><strong>121</strong></td>
+        <td>4</td>
+        <td><strong>65</strong></td>
+        <td>22</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td></td>
+        <td>3</td>
+        <td>3</td>
+        <td>5.4</td>
+        <td>4.9</td>
+        <td>89</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">147</td>
+        <td style="padding: 4px; text-align: left;">1750</td>
+        <td></td>
+        <td></td>
+        <td>10</td>
+        <td>22</td>
+        <td>3</td>
+        <td></td>
+        <td>4</td>
+        <td><strong>52</strong></td>
+        <td>20</td>
+        <td><strong>143</strong></td>
+        <td></td>
+        <td></td>
+        <td>10</td>
+        <td>20</td>
+        <td>3</td>
+        <td>3</td>
+        <td>3</td>
+        <td>7.9</td>
+        <td>5.4</td>
+        <td>279</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">153</td>
+        <td style="padding: 4px; text-align: left;">1807</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>10</td>
+        <td></td>
+        <td></td>
+        <td>56</td>
+        <td><strong>96</strong></td>
+        <td>12</td>
+        <td>6</td>
+        <td><strong>47</strong></td>
+        <td>16</td>
+        <td>7</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>57</td>
+        <td>5.4</td>
+        <td>5.2</td>
+        <td>268</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #333;">
+        <td style="padding: 4px; text-align: left;">086</td>
+        <td style="padding: 4px; text-align: left;">1888</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>61</td>
+        <td>54</td>
+        <td></td>
+        <td>4</td>
+        <td></td>
+        <td></td>
+        <td>11</td>
+        <td><strong>158</strong></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>0.7</td>
+        <td>4.4</td>
+        <td>192</td>
+      </tr>
+
+      <!-- Group 7 -->
+      <tr>
+        <td style="padding: 4px; text-align: left;">102</td>
+        <td style="padding: 4px; text-align: left;">1950</td>
+        <td></td>
+        <td>4</td>
+        <td></td>
+        <td></td>
+        <td>4</td>
+        <td></td>
+        <td>10</td>
+        <td>13</td>
+        <td>20</td>
+        <td>26</td>
+        <td><strong>141</strong></td>
+        <td></td>
+        <td>3</td>
+        <td></td>
+        <td>19</td>
+        <td>7</td>
+        <td>35</td>
+        <td>2.7</td>
+        <td>4.9</td>
+        <td>91</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">095</td>
+        <td style="padding: 4px; text-align: left;">1966</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>12</td>
+        <td></td>
+        <td><strong>106</strong></td>
+        <td></td>
+        <td><strong>58</strong></td>
+       <td></td>
+        <td></td>
+        <td>19</td>
+        <td>84</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>21</td>
+        <td>1.1</td>
+        <td>5.3</td>
+        <td>67</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">101</td>
+        <td style="padding: 4px; text-align: left;">2060</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>11</td>
+        <td></td>
+        <td>3</td>
+        <td>9</td>
+        <td><strong>124</strong></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td>17</td>
+        <td>6</td>
+        <td><strong>89</strong></td>
+        <td>12.5</td>
+        <td>5.5</td>
+        <td>180</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">119</td>
+        <td style="padding: 4px; text-align: left;">2173</td>
+        <td></td>
+        <td></td>
+        <td>17</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>5</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><strong>29</strong></td>
+        <td>7</td>
+        <td>49</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>73</td>
+        <td>35.7</td>
+        <td>6.1</td>
+        <td>373</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #333;">
+        <td style="padding: 4px; text-align: left;">139</td>
+        <td style="padding: 4px; text-align: left;">2215</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>11</td>
+        <td>41</td>
+        <td>3</td>
+        <td>6</td>
+        <td>12</td>
+        <td><strong>176</strong></td>
+        <td>4</td>
+        <td></td>
+        <td></td>
+        <td>32</td>
+        <td>4.6</td>
+        <td>4.6</td>
+        <td>270</td>
+      </tr>
+
+      <!-- Group 8 -->
+      <tr>
+        <td style="padding: 4px; text-align: left;">138</td>
+        <td style="padding: 4px; text-align: left;">2234</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>10</td>
+        <td></td>
+        <td>11</td>
+        <td>12</td>
+        <td></td>
+        <td>11</td>
+        <td></td>
+        <td>3</td>
+        <td><strong>81</strong></td>
+        <td><strong>111</strong></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>15</td>
+        <td>2.1</td>
+        <td>3.7</td>
+        <td>409</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">104</td>
+        <td style="padding: 4px; text-align: left;">2287</td>
+        <td></td>
+        <td>7</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>8</td>
+        <td></td>
+        <td>19</td>
+        <td><strong>59</strong></td>
+        <td>15</td>
+        <td>15</td>
+        <td></td>
+        <td>17</td>
+        <td>20</td>
+        <td>12</td>
+        <td><strong>102</strong></td>
+        <td>16.0</td>
+        <td>4.5</td>
+        <td>269</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">116</td>
+        <td style="padding: 4px; text-align: left;">2314</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><strong>28</strong></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><strong>29</strong></td>
+        <td>24</td>
+        <td>32</td>
+        <td>8</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>11</td>
+        <td><strong>161</strong></td>
+        <td>7.2</td>
+        <td>5.2</td>
+        <td>200</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">111</td>
+        <td style="padding: 4px; text-align: left;">2366</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>11</td>
+        <td>32</td>
+        <td>5</td>
+        <td></td>
+        <td>52</td>
+        <td><strong>157</strong></td>
+        <td></td>
+        <td>4</td>
+        <td>3</td>
+        <td>33</td>
+        <td>8.6</td>
+        <td>5.0</td>
+        <td>223</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #333;">
+        <td style="padding: 4px; text-align: left;">063</td>
+        <td style="padding: 4px; text-align: left;">2379</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>13</td>
+        <td>6</td>
+        <td></td>
+        <td></td>
+        <td>60</td>
+        <td><strong>206</strong></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>15</td>
+        <td>-</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <!-- Group 9 -->
+      <tr>
+        <td style="padding: 4px; text-align: left;">136</td>
+        <td style="padding: 4px; text-align: left;">2404</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>15</td>
+        <td></td>
+        <td>12</td>
+        <td></td>
+        <td><strong>25</strong></td>
+        <td><strong>72</strong></td>
+        <td><strong>145</strong></td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td>33</td>
+        <td>5.4</td>
+        <td>4.6</td>
+        <td>400</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">085</td>
+        <td style="padding: 4px; text-align: left;">2430</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>12</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>15</td>
+        <td><strong>198</strong></td>
+        <td></td>
+        <td></td>
+        <td>9</td>
+        <td>24</td>
+        <td>14.3</td>
+        <td>5.5</td>
+        <td>258</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">062</td>
+        <td style="padding: 4px; text-align: left;">2464</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><strong>28</strong></td>
+        <td></td>
+        <td></td>
+        <td><strong>66</strong></td>
+        <td><strong>182</strong></td>
+        <td></td>
+        <td>16</td>
+        <td></td>
+        <td>31</td>
+        <td>7.1</td>
+        <td>5.6</td>
+        <td>210</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">134</td>
+        <td style="padding: 4px; text-align: left;">2502</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>7</td>
+        <td><strong>84</strong></td>
+        <td>87</td>
+        <td></td>
+        <td>8</td>
+        <td></td>
+        <td><strong>82</strong></td>
+        <td>4.3</td>
+        <td>4.4</td>
+        <td>335</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #333;">
+        <td style="padding: 4px; text-align: left;">118</td>
+        <td style="padding: 4px; text-align: left;">2520</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>7</td>
+        <td>29</td>
+        <td><strong>160</strong></td>
+        <td></td>
+        <td>19</td>
+        <td>11</td>
+        <td>66</td>
+        <td>12.9</td>
+        <td>5.0</td>
+        <td>497</td>
+      </tr>
+
+      <!-- Group 10 -->
+      <tr>
+        <td style="padding: 4px; text-align: left;">125</td>
+        <td style="padding: 4px; text-align: left;">2553</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>58</td>
+        <td><strong>106</strong></td>
+        <td>25</td>
+        <td><strong>34</strong></td>
+        <td>4</td>
+        <td>73</td>
+        <td>3.6</td>
+        <td>5.4</td>
+        <td>398</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">034</td>
+        <td style="padding: 4px; text-align: left;">2591</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>10</td>
+        <td>35</td>
+        <td>5</td>
+        <td>8</td>
+        <td>8</td>
+        <td>27</td>
+        <td></td>
+        <td></td>
+        <td>13</td>
+        <td><strong>23</strong></td>
+        <td><strong>115</strong></td>
+        <td>45.7</td>
+        <td>5.6</td>
+        <td>365</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">121</td>
+        <td style="padding: 4px; text-align: left;">2617</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td>35</td>
+        <td>69</td>
+        <td></td>
+        <td><strong>49</strong></td>
+        <td>8</td>
+        <td><strong>111</strong></td>
+        <td>28.6</td>
+        <td>5.4</td>
+        <td>131</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">103</td>
+        <td style="padding: 4px; text-align: left;">2636</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>8</td>
+        <td></td>
+        <td><strong>80</strong></td>
+        <td><strong>30</strong></td>
+        <td>6</td>
+        <td><strong>128</strong></td>
+        <td>42.8</td>
+        <td>5.5</td>
+        <td>305</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #333;">
+        <td style="padding: 4px; text-align: left;">135</td>
+        <td style="padding: 4px; text-align: left;">2711</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>4</td>
+        <td>22</td>
+        <td>86</td>
+        <td>3</td>
+        <td>19</td>
+        <td>18</td>
+        <td><strong>149</strong></td>
+        <td>42.9</td>
+        <td>6.9</td>
+        <td>119</td>
+      </tr>
+
+      <!-- Group 11 -->
+      <tr>
+        <td style="padding: 4px; text-align: left;">080</td>
+        <td style="padding: 4px; text-align: left;">2747</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>40</td>
+        <td>34</td>
+        <td>11</td>
+        <td>22</td>
+        <td>21</td>
+        <td><strong>162</strong></td>
+        <td>6.4</td>
+        <td>4.8</td>
+        <td>158</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">094</td>
+        <td style="padding: 4px; text-align: left;">2780</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>17</td>
+        <td>13</td>
+        <td>8</td>
+        <td><strong>44</strong></td>
+        <td>13</td>
+        <td><strong>183</strong></td>
+        <td>23.6</td>
+        <td>5.3</td>
+        <td>129</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">076</td>
+        <td style="padding: 4px; text-align: left;">2852</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td></td>
+        <td>3</td>
+        <td>23</td>
+        <td>18</td>
+        <td><strong>204</strong></td>
+        <td>51.0</td>
+        <td>5.6</td>
+        <td>137</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px; text-align: left;">033</td>
+        <td style="padding: 4px; text-align: left;">2867</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>3</td>
+        <td>12</td>
+        <td></td>
+        <td><strong>32</strong></td>
+        <td>16</td>
+        <td>10</td>
+        <td><strong>226</strong></td>
+        <td>10.7</td>
+        <td>5.7</td>
+        <td>526</td>
+      </tr>
+      <tr style="border-bottom: 2px solid #333;">
+        <td style="padding: 4px; text-align: left;">114</td>
+        <td style="padding: 4px; text-align: left;">2938</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>6</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>8</td>
+        <td></td>
+        <td>7</td>
+        <td><strong>268</strong></td>
+        <td>10.0</td>
+        <td>5.0</td>
+        <td>157</td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+
+<p>The leading dominants ecologically form a series with <em>Nardus</em> and <em>Sesleria</em> at the two extremes and <em>Agrostis</em>/<em>Festuca</em> falling in an intermediate position. The importance values in each group confirm this relationship <em>Agrostis</em> and <em>Festuca</em> having a similar relationship at the acidic end of the scale, but <em>Festuca</em> being clearly more closely related to <em>Sesteria</em> at the basic end. The remaining species are included in the comparison and importance values calculated for each species in each group (<a class="table-link" href="#table-10-5">Table 10.5</a>). From <a class="table-link" href="#table-10-5">Table 10.5</a> it is now possible to arrange all the species in their relative order and assign to each of them an adaptation number. <em>Nardus</em> is arbitrarily designated 1 and is most closely related to <em>Agrostis</em>, <em>Galium hercynicum</em> is similarly closely related to both <em>Agrostis</em> and <em>Nardus</em> and in <a class="table-link" href="#table-10-5">Table 10.5</a> shows a slightly closer relation to <em>Agrostis</em> than to <em>Nardus</em>. Accordingly <em>Galium</em> is allocated an adaptation number of 3 and <em>Agrostis</em> 4 (<a class="table-link" href="#table-10-6">Table 10.6</a>). The species of maximum importance left in the <em>Agrostis</em> group are <em>Carex</em> and <em>Deschampsia</em> and reference to the <em>Festuca</em> group shows <em>Deschampsia</em> to be much more closely related to <em>Agrostis</em> and accordingly is allocated 5 as its adaptation number. At the other end of the series <em>Sesleria</em> is arbitrarily designated as 10, and clearly <em>Carex</em> is closely related to it and allocated an adaptation number of 9. Similarly <em>Thymus</em>, <em>Linum</em>, <em>Viola</em> and <em>Koeleria</em> are more or less equally related to <em>Sesleria</em> and are thus all give an adaptation number of 8.<em>Festuca</em> is allocated an adaptation value of 7 and the remaining three species referred to a value of 6. These three species, <em>Anthoxanthum</em>, <em>Trifolium</em> and <em>Potentilla</em>, all have low importance values and are unfortunately of relatively infrequent occurrence in the samples available. It is possible that a larger sample might indicate a reversal of the order of <em>Festuca</em> and these three species, but it is unlikely that the present arrangement will unduly influence the continuum indices of the samples. This final arrangement of species is given in <a class="table-link" href="#table-10-6">Table 10.6</a>.</p>
+
+
+<figure class="figure-break" id="table-10-4">
+  <figcaption>
+    <strong>Table 10.4</strong> Importance values of the four most abundant species in relation to the leading dominant in an area of grassland in Yorkshire.
+  </figcaption>
+  <table style="width:100%; border-collapse: collapse; margin-top: 10px; text-align: left;">
+    <thead>
+      <tr style="border-top: 2px solid #333; border-bottom: 1px solid #333;">
+        <th style="padding: 8px 10px;"></th>
+        <th style="padding: 8px 10px;"></th>
+        <th style="padding: 8px 10px; text-align:center;">Nardus</th>
+        <th style="padding: 8px 10px; text-align:center;">Agrostis</th>
+        <th style="padding: 8px 10px; text-align:center;">Festuca</th>
+        <th style="padding: 8px 10px; text-align:center;">Sesleria</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="4" style="padding: 8px 10px; vertical-align: middle;">Leading<br>dominant</td>
+        <td style="padding: 4px 10px;"><em>Nardus</em></td>
+        <td style="text-align:center;">58.6</td>
+        <td style="text-align:center;">44.0</td>
+        <td style="text-align:center;">49.5</td>
+        <td style="text-align:center;">0</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Agrostis</em></td>
+        <td style="text-align:center;">36.0</td>
+        <td style="text-align:center;">58.1</td>
+        <td style="text-align:center;">50.2</td>
+        <td style="text-align:center;">4.5</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Festuca</em></td>
+        <td style="text-align:center;">15.5</td>
+        <td style="text-align:center;">37.5</td>
+        <td style="text-align:center;">53.9</td>
+        <td style="text-align:center;">12.7</td>
+      </tr>
+      <tr style="border-bottom: 2px solid #333;">
+        <td style="padding: 4px 10px;"><em>Sesleria</em></td>
+        <td style="text-align:center;">0</td>
+        <td style="text-align:center;">13.6</td>
+        <td style="text-align:center;">45.1</td>
+        <td style="text-align:center;">61.6</td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+
+<figure class="figure-break" id="table-10-5">
+  <figcaption>
+    <strong>Table 10.5</strong> The importance values of each species present in an area of grassland overlying limestone in Yorkshire in relation to four leading dominants.
+  </figcaption>
+  <table style="width:100%; border-collapse: collapse; margin-top: 10px; text-align: left;">
+    <thead>
+      <tr style="border-top: 2px solid #333; border-bottom: 1px solid #333;">
+        <th style="padding: 8px 10px; text-align:center;">Species</th>
+        <th style="padding: 8px 10px; text-align:center;">Festuca<br>group</th>
+        <th style="padding: 8px 10px; text-align:center;">Agrostis<br>group</th>
+        <th style="padding: 8px 10px; text-align:center;">Sesleria<br>group</th>
+        <th style="padding: 8px 10px; text-align:center;">Nardus<br>group</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Festuca rubra</em></td>
+        <td style="text-align:center;">53.9</td>
+        <td style="text-align:center;">50.2</td>
+        <td style="text-align:center;">45.1</td>
+        <td style="text-align:center;">49.5</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Agrostis tenuis</em></td>
+        <td style="text-align:center;">37.5</td>
+        <td style="text-align:center;">58.1</td>
+        <td style="text-align:center;">13.6</td>
+        <td style="text-align:center;">44.0</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Sesleria caerulea</em></td>
+        <td style="text-align:center;">12.7</td>
+        <td style="text-align:center;">4.5</td>
+        <td style="text-align:center;">61.6</td>
+        <td style="text-align:center;">0</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Nardus stricta</em></td>
+        <td style="text-align:center;">15.5</td>
+        <td style="text-align:center;">36.0</td>
+        <td style="text-align:center;">0</td>
+        <td style="text-align:center;">58.6</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Koeleria gracilis</em></td>
+        <td style="text-align:center;">9.3</td>
+        <td style="text-align:center;">0</td>
+        <td style="text-align:center;">9.7</td>
+        <td style="text-align:center;">0</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Thymus drucei</em></td>
+        <td style="text-align:center;">3.8</td>
+        <td style="text-align:center;">3.6</td>
+        <td style="text-align:center;">11.7</td>
+        <td style="text-align:center;">0</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Linum catharticum</em></td>
+        <td style="text-align:center;">2.5</td>
+        <td style="text-align:center;">0</td>
+        <td style="text-align:center;">11.2</td>
+        <td style="text-align:center;">0</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Viola riviniana</em> / <em>lutea</em></td>
+        <td style="text-align:center;">5.8</td>
+        <td style="text-align:center;">3.6</td>
+        <td style="text-align:center;">11.4</td>
+        <td style="text-align:center;">0</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Carex flacca</em> / <em>panicea</em></td>
+        <td style="text-align:center;">11.9</td>
+        <td style="text-align:center;">7.9</td>
+        <td style="text-align:center;">18.7</td>
+        <td style="text-align:center;">0</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Deschampsia caespitosa</em></td>
+        <td style="text-align:center;">3.9</td>
+        <td style="text-align:center;">7.9</td>
+        <td style="text-align:center;">0</td>
+        <td style="text-align:center;">0</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Trifolium repens</em></td>
+        <td style="text-align:center;">6.2</td>
+        <td style="text-align:center;">0</td>
+        <td style="text-align:center;">5.5</td>
+        <td style="text-align:center;">0</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Potentilla erecta</em></td>
+        <td style="text-align:center;">8.4</td>
+        <td style="text-align:center;">0</td>
+        <td style="text-align:center;">0</td>
+        <td style="text-align:center;">0</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Anthoxanthum odoratum</em></td>
+        <td style="text-align:center;">5.1</td>
+        <td style="text-align:center;">0</td>
+        <td style="text-align:center;">1.0</td>
+        <td style="text-align:center;">0</td>
+      </tr>
+      <tr style="border-bottom: 2px solid #333;">
+        <td style="padding: 4px 10px;"><em>Galium hercynicum</em></td>
+        <td style="text-align:center;">10.6</td>
+        <td style="text-align:center;">22.8</td>
+        <td style="text-align:center;">0</td>
+        <td style="text-align:center;">22.0</td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+
+
+<figure class="figure-break" id="table-10-6">
+  <figcaption>
+    <strong>Table 10.6</strong>
+  </figcaption>
+  <table style="width:100%; border-collapse: collapse; margin-top: 10px; text-align: left;">
+    <thead>
+      <tr style="border-top: 2px solid #333; border-bottom: 1px solid #333;">
+        <th style="padding: 8px 10px; text-align:center;">Species</th>
+        <th style="padding: 8px 10px; text-align:center;">Adaptation number</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Nardus stricta</em></td>
+        <td style="text-align:center;">1</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Galium hercynicum</em></td>
+        <td style="text-align:center;">3</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Agrostis tenuis</em></td>
+        <td style="text-align:center;">4</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Deschampsia caespitosa</em></td>
+        <td style="text-align:center;">5</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Anthoxanthum odoratum</em></td>
+        <td style="text-align:center;">6</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Trifolium repens</em></td>
+        <td style="text-align:center;">6</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Potentilla erecta</em></td>
+        <td style="text-align:center;">7</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Festuca rubra</em></td>
+        <td style="text-align:center;">7</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Koeleria gracilis</em></td>
+        <td style="text-align:center;">8</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Viola rivinina</em> /<em>lutea</em></td>
+        <td style="text-align:center;">8</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Linum catharticum</em></td>
+        <td style="text-align:center;">8</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Thymus drucei</em></td>
+        <td style="text-align:center;">8</td>
+      </tr>
+      <tr>
+        <td style="padding: 4px 10px;"><em>Carex flacca</em> /<em>panicea</em></td>
+        <td style="text-align:center;">9</td>
+      </tr>
+      <tr style="border-bottom: 2px solid #333;">
+        <td style="padding: 4px 10px;"><em>Sesleria caerulea</em></td>
+        <td style="text-align:center;">10</td>
+      </tr>
+    </tbody>
+  </table>
+</figure>
+
+<p>Thus the allocation of an adaptation number is based largely on the relative orders of the importance values of each of the species and the element of subjective assessment necessary is slight and restricted to the species with a low percentage occurrence. This can be circumvented by taking a more adequate sample but the labour of such an increase in sample size could be excessive in some instances. The general relationship of the four most abundant species again shows a considerable overlap of their range relative to the continuum index (<a class="table-link" href="#fig-10-10">Fig. 10.10</a>) and is broadly similar to the results given by Brown and Curtis (1952). There is no discrete zone solely dominated by one species, or a group of species, but instead there is a continuous variation of composition along the continuum index.</p>
+
+<figure class="figure-break" id="fig-10-10">
+
+    <img src="../images/Fig.10.10.jpg" alt="The importance value/continuum index curves for the four leading dominants of sample plots in limestone grassland">
+
+    <figcaption>
+        <strong>Fig. 10.10</strong> The importance value/continuum index curves for the four leading dominants of sample plots in limestone grassland.
+    </figcaption>
+
+</figure>
+
+<p>In essence the continuum approach is using a single axis which is proportional in length to the abundance of the commonest (dominant) species in the sample. Each plot sample is then positioned on that axis. The so-called climax adaptation numbers are simply weighting factors to 'magnify' the effect of inter-plot abundances and thus distances. All the species are used to assess inter-plot distance and where there is a <em>single overriding environmental parameter</em> controlling the vegetation, only then will the continuum approach produce a sensible result. However, when two or more separate parameters are controlling the plant associations sampled, a single axis will not form an effective framwork on which to ordinate the samples. Two or more axes will be required.</p>
+
+<p>Using a simple vector representation, two environmental parameters A and B, that operate on vegetation independently can be represented as:</p>
+
+<div class="figure-break" style="display: flex; align-items: center; justify-content: center; gap: 20px;">
+
+    <img src="../images/[first-image-filename].jpg"
+         alt="Vector representation of two independent environmental parameters A and B"
+         style="width: 42%;">
+
+    <span>and similarly</span>
+
+    <img src="../images/[second-image-filename].jpg"
+         alt="Second vector representation of two independent environmental parameters A and B"
+         style="width: 42%;">
+
+</div>
+
+
+<p>represents three environmental parameters \(\mathcal{A}\), \(\mathcal{B}\) and \(\mathcal{C}\) where \(\mathcal{B}\) and \(\mathcal{C}\) are closely correlated together but both unrelated to \(\mathcal{A}\). For a series of plant associations '\(\mathcal{A}\)' could be pH, '\(\mathcal{B}\)' aspect and '\(\mathcal{C}\)' temperature, and correlated with each axis would be a range of species abundances which in turn were controlled by the parameters pH and temperature. For example:</p>
+
+
+
+<figure class="figure-break">
+    <img src="../images/Ph - temp graph ch.10.jpg"
+         alt="pH and temperature graph">
+</figure>
+
+
+
+<p>In this simple ordination model we have a number of plots on warm (south facing) slopes with high pH, a group with cooler temperatures and with high pH, and a large group of low pH, low temperature plots. A simple ordination using the continuum approach would give a very distorted image of the real situation.</p>
+
+<p>Since many environmental factors operate simultaneously on vegetation and only in a gross climatic sense are there usually overriding parameters, the continuum as a method will have a very restrictive usage; effectively only in geographical surveys where a single dominant factor is operating.</p>
+
+<p>In the simple ordination model used above, instead of the axes being pH and temperature respectively they could be two of the commoner species whose distribution is controlled by pH and temperature. In general, ordination axes are usually related to the abundance of indicator species, where hopefully, information about the ecology of each species is available and can be used to identify the environmental variables correlated with each axis. Often the correlation of an axis with an environmental variable is intuitive and necessitates a considerable amount of experimental and environmental work subsequently.</p>
+
+<p>Our model is still simple. The axes are arbitrarily at right angles to each other by convention, there are only two of them, they lie on a single plane surface, and they are straight lines. This is a closely similar model to that used previously (p. 176 above). In addition, as was pointed out above, in the construction of a constellation diagram from the scaled reciprocals of the x<sup>2</sup> values between species pairs, some approximation is necessary. This arises during the construction of the diagram in the following way.</p>
+
+<p>If \(\mathcal{A}\), \(\mathcal{B}\) and \(\mathcal{C}\) are equally correlated together then this relationship can be simply represented as:</p>
+
+<figure class="figure-break" id="figure-triangle-abc">
+  <svg viewBox="0 0 300 250" style="width: 100%; max-width: 300px; height: auto; display: block; margin: 10px auto;" xmlns="http://w3.org">
+    <!-- Triangle edges -->
+    <line x1="150" y1="35" x2="55" y2="205" stroke="#333" stroke-width="2" />
+    <line x1="150" y1="35" x2="245" y2="205" stroke="#333" stroke-width="2" />
+    <line x1="55" y1="205" x2="245" y2="205" stroke="#333" stroke-width="2" />
+
+    <!-- Vertex A -->
+    <circle cx="150" cy="35" r="20" fill="#fff" stroke="#333" stroke-width="2" />
+    <text x="150" y="36" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="central">A</text>
+
+    <!-- Vertex B -->
+    <circle cx="55" cy="205" r="20" fill="#fff" stroke="#333" stroke-width="2" />
+    <text x="55" y="206" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="central">B</text>
+
+    <!-- Vertex C -->
+    <circle cx="245" cy="205" r="20" fill="#fff" stroke="#333" stroke-width="2" />
+    <text x="245" y="206" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="central">C</text>
+  </svg>
+</figure>
+
+<p>When a fourth species D is introduced, also equally correlated with A, B and C, there is no simple way this can be represented in the diagram. A three-dimensional model is required and the diagram can only (at best) represent a three-dimensional arrangement of species, condensed into two dimensions:</p>
+
+
+<figure class="figure-break" id="figure-triangle-abcd">
+  <svg viewBox="0 0 300 250" style="width: 100%; max-width: 300px; height: auto; display: block; margin: 10px auto;" xmlns="http://w3.org">
+    <!-- Outer solid triangle edges -->
+    <line x1="150" y1="35" x2="55" y2="205" stroke="#333" stroke-width="2" />
+    <line x1="150" y1="35" x2="245" y2="205" stroke="#333" stroke-width="2" />
+    <line x1="55" y1="205" x2="245" y2="205" stroke="#333" stroke-width="2" />
+
+    <!-- Inner dashed lines to D -->
+    <line x1="150" y1="35" x2="150" y2="148" stroke="#333" stroke-width="2" stroke-dasharray="6,5" />
+    <line x1="55" y1="205" x2="150" y2="148" stroke="#333" stroke-width="2" stroke-dasharray="6,5" />
+    <line x1="245" y1="205" x2="150" y2="148" stroke="#333" stroke-width="2" stroke-dasharray="6,5" />
+
+    <!-- Vertex A -->
+    <circle cx="150" cy="35" r="20" fill="#fff" stroke="#333" stroke-width="2" />
+    <text x="150" y="36" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="central">A</text>
+
+    <!-- Vertex B -->
+    <circle cx="55" cy="205" r="20" fill="#fff" stroke="#333" stroke-width="2" />
+    <text x="55" y="206" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="central">B</text>
+
+    <!-- Vertex C -->
+    <circle cx="245" cy="205" r="20" fill="#fff" stroke="#333" stroke-width="2" />
+    <text x="245" y="206" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="central">C</text>
+
+    <!-- Center Vertex D -->
+    <circle cx="150" cy="148" r="20" fill="#fff" stroke="#333" stroke-width="2" />
+    <text x="150" y="149" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" dominant-baseline="central">D</text>
+  </svg>
+</figure>
+
+
+
+
+
+<p>When further species are added to the diagram, numerous other distortions are introduced resulting in the necessary approximations of interspecies distances. This is a general situation. To represent accurately intercorrelation distances between either species or plots, necessitates many dimensions. Three species or plots can be represented in two dimensions, four requires three dimensions and so on. The difficulty of representation in more than three dimensions at once (other than in a mathematical sense) needs some simplification and usually only three axes are considered at any one time.</p>
+
+<p>Thus our ordination model can now become:</p>
+
+
+
+
+
+<figure class="figure-break" id="figure-3d-axes">
+  <svg viewBox="0 0 540 500" style="width: 100%; max-width: 540px; height: auto; display: block; margin: 10px auto;" xmlns="http://w3.org">
+    <!-- Three Axes -->
+    <!-- Vertical Axis (Sp. A) -->
+    <line x1="255" y1="275" x2="252" y2="30" stroke="#333" stroke-width="1.3" />
+    <!-- Bottom-Left Axis (Sp. B) -->
+    <line x1="255" y1="275" x2="72" y2="418" stroke="#333" stroke-width="1.3" />
+    <!-- Bottom-Right Axis (Sp. C) -->
+    <line x1="255" y1="275" x2="462" y2="416" stroke="#333" stroke-width="1.3" />
+
+    <!-- Axis Labels -->
+    <text x="256" y="42" font-family="sans-serif" font-size="13" fill="#333">Sp. A = Environmental</text>
+    <text x="296" y="57" font-family="sans-serif" font-size="13" fill="#333">parameter ‘a’</text>
+
+    <text x="55" y="446" font-family="sans-serif" font-size="13" fill="#333">Sp. B =</text>
+    <text x="55" y="462" font-family="sans-serif" font-size="13" fill="#333">Environmental</text>
+    <text x="55" y="478" font-family="sans-serif" font-size="13" fill="#333">parameter ‘b’</text>
+
+    <text x="451" y="446" font-family="sans-serif" font-size="13" fill="#333">Sp. C =</text>
+    <text x="383" y="462" font-family="sans-serif" font-size="13" fill="#333">Environmental</text>
+    <text x="383" y="478" font-family="sans-serif" font-size="13" fill="#333">parameter ‘c’</text>
+
+    <!-- Data Stems (Lines + Dots) -->
+    <g stroke="#333" stroke-width="1.5" fill="#333">
+      <!-- Left Tall Cluster -->
+      <line x1="109" y1="406" x2="109" y2="219" />
+      <circle cx="109" cy="219" r="2.6" />
+
+      <line x1="121" y1="397" x2="121" y2="188" />
+      <circle cx="121" cy="188" r="2.6" />
+
+      <line x1="133" y1="383" x2="133" y2="173" />
+      <circle cx="133" cy="173" r="2.6" />
+
+      <line x1="146" y1="378" x2="146" y2="191" />
+      <circle cx="146" cy="191" r="2.6" />
+
+      <line x1="156" y1="375" x2="156" y2="214" />
+      <circle cx="156" cy="214" r="2.6" />
+
+      <line x1="164" y1="364" x2="164" y2="232" />
+      <circle cx="164" cy="232" r="2.6" />
+
+      <line x1="174" y1="358" x2="174" y2="162" />
+      <circle cx="174" cy="162" r="2.6" />
+
+      <line x1="181" y1="359" x2="181" y2="291" />
+      <circle cx="181" cy="291" r="2.6" />
+
+      <line x1="187" y1="351" x2="187" y2="148" />
+      <circle cx="187" cy="148" r="2.6" />
+
+      <!-- Bottom-Left Short Cluster -->
+      <line x1="157" y1="426" x2="157" y2="411" />
+      <circle cx="157" cy="411" r="2.6" />
+
+      <line x1="168" y1="417" x2="168" y2="401" />
+      <circle cx="168" cy="401" r="2.6" />
+
+      <line x1="179" y1="425" x2="179" y2="408" />
+      <circle cx="179" cy="408" r="2.6" />
+
+      <line x1="183" y1="406" x2="183" y2="392" />
+      <circle cx="183" cy="392" r="2.6" />
+
+      <line x1="193" y1="408" x2="193" y2="398" />
+      <circle cx="193" cy="398" r="2.6" />
+
+      <line x1="204" y1="406" x2="204" y2="393" />
+      <circle cx="204" cy="393" r="2.6" />
+
+      <line x1="214" y1="431" x2="214" y2="361" />
+      <circle cx="214" cy="361" r="2.6" />
+
+      <line x1="221" y1="428" x2="221" y2="353" />
+      <circle cx="221" cy="353" r="2.6" />
+
+      <line x1="229" y1="418" x2="229" y2="364" />
+      <circle cx="229" cy="364" r="2.6" />
+
+      <line x1="238" y1="406" x2="238" y2="371" />
+      <circle cx="238" cy="371" r="2.6" />
+
+      <!-- Center / Mid Cluster -->
+      <line x1="255" y1="354" x2="255" y2="292" />
+      <circle cx="255" cy="292" r="2.6" />
+
+      <line x1="275" y1="403" x2="275" y2="351" />
+      <circle cx="275" cy="351" r="2.6" />
+
+      <line x1="317" y1="416" x2="317" y2="365" />
+      <circle cx="317" cy="365" r="2.6" />
+
+      <!-- Right Tall Cluster -->
+      <line x1="287" y1="326" x2="287" y2="162" />
+      <circle cx="287" cy="162" r="2.6" />
+
+      <line x1="298" y1="364" x2="298" y2="206" />
+      <circle cx="298" cy="206" r="2.6" />
+
+      <line x1="315" y1="340" x2="315" y2="173" />
+      <circle cx="315" cy="173" r="2.6" />
+
+      <line x1="325" y1="336" x2="325" y2="134" />
+      <circle cx="325" cy="134" r="2.6" />
+
+      <line x1="336" y1="353" x2="336" y2="170" />
+      <circle cx="336" cy="170" r="2.6" />
+
+      <line x1="348" y1="383" x2="348" y2="226" />
+      <circle cx="348" cy="226" r="2.6" />
+
+      <!-- Bottom-Right Cluster -->
+      <line x1="368" y1="376" x2="368" y2="319" />
+      <circle cx="368" cy="319" r="2.6" />
+
+      <line x1="386" y1="418" x2="386" y2="376" />
+      <circle cx="386" cy="376" r="2.6" />
+
+      <line x1="404" y1="442" x2="404" y2="340" />
+      <circle cx="404" cy="340" r="2.6" />
+
+      <line x1="411" y1="432" x2="411" y2="393" />
+      <circle cx="411" cy="393" r="2.6" />
+
+      <line x1="420" y1="418" x2="420" y2="362" />
+      <circle cx="420" cy="362" r="2.6" />
+
+      <line x1="430" y1="422" x2="430" y2="383" />
+      <circle cx="430" cy="383" r="2.6" />
+
+      <line x1="439" y1="408" x2="439" y2="360" />
+      <circle cx="439" cy="360" r="2.6" />
+
+      <line x1="448" y1="433" x2="448" y2="384" />
+      <circle cx="448" cy="384" r="2.6" />
+    </g>
+  </svg>
+</figure>
+
+
+
+<p>An example of such an ordination is given below (<a class="table-link" href="#fig-10-11">Fig. 10.11</a>) of 130 plots sampled from lichen heath in Northern Ontario. The three species chosen as axes were three of the most abundant in the area sampled. <em>Cetraria nivalis</em> is representative of slightly moist conditions, <em>Cladonia rangiferina</em> characteristic of the general associations on the intermediate and dry slopes, and <em>Dryas integrifolia</em> dominant on the exposed and dry summits of mounds and low ridges. As a dimensional ordination approach its chief merit is its extreme simplicity. It is a gross approximation since only three of the N-species are being used. Having spent considerable time and effort sampling the total species complement, throwing most of it away subsequently is totally unacceptable. Even more serious, information relating to the structure of the ordination, carried by the other common species, is also being thrown away. The extent of this information loss can be seen by comparing <a class="table-link" href="#fig-10-11">Figs 10.11</a> and <a class="table-link" href="#fig-10-12">10.12</a> which is an analysis of the same lichen heath data using a component analysis (see below).</p>
+
+
+
+<figure class="figure-break" id="fig-10-11">
+    <img src="../images/Fig.10.11.jpg" alt="Ordination of plots using three of the commonest species in the data as abundance axes">
+    <figcaption>
+        <strong>Fig. 10.11</strong> Ordination of plots using three of the commonest Species in the data as abundance axes. The data are taken from lichen heath in northern Ontario.
+    </figcaption>
+</figure>
+
+<figure class="figure-break" id="fig-10-12">
+    <img src="../images/Fig.10.12.jpg" alt="Plot ordination of the same lichen heath data from northern Ontario, using a principal component analysis">
+    <figcaption>
+        <strong>Fig. 10.12</strong> Plot ordination of the same lichen heath data from northern Ontario, but using a principal component analysis. The ringed points represent the superimposed Braun-Blanquet associations previously extracted
+    </figcaption>
+</figure>
+
+<p>We arrive then, at our final model situation for a plot ordination:</p>
+
+<figure class="figure-break" id="figure-dot-clusters">
+  <img src="path/to/your-image.png" alt="Clustered scatter plot enclosed within a dashed oval boundary" style="width: 100%; max-width: 600px; height: auto; display: block; margin: 10px auto; filter: grayscale(100%) contrast(160%) brightness(115%);" />
+</figure>
+
+
+
+<p>We know the sample plots lie in some type of spatial cluster of ellipsoidal form. We do not want to use simple species axes, because this is too wasteful. But certainly axes are required to which the data can be related. Three possible configurations could be: </p>
+
+<figure class="figure-break" id="figure-axes-abc">
+  <svg viewBox="0 0 720 260" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 10px auto;" xmlns="http://w3.org">
+    
+    <!-- PANEL A -->
+    <g>
+      <!-- Dashed Ellipse -->
+      <ellipse cx="133" cy="72" rx="68" ry="30" transform="rotate(-38 133 72)" fill="none" stroke="#333" stroke-width="1.3" stroke-dasharray="6,4" />
+      <!-- Axes (Vertex at 128, 132) -->
+      <!-- Axis II (up-right, ~53 deg) -->
+      <line x1="128" y1="132" x2="203" y2="33" stroke="#333" stroke-width="1.4" />
+      <!-- Axis I (down-right, ~37 deg) -->
+      <line x1="128" y1="132" x2="225" y2="203" stroke="#333" stroke-width="1.4" />
+      <!-- Labels -->
+      <text x="206" y="30" font-family="serif" font-size="15" fill="#333">II</text>
+      <text x="229" y="210" font-family="serif" font-size="15" fill="#333">I</text>
+      <text x="118" y="248" font-family="sans-serif" font-size="14" fill="#333">A</text>
+    </g>
+
+    <!-- PANEL B -->
+    <g>
+      <!-- Dashed Ellipse -->
+      <ellipse cx="334" cy="65" rx="68" ry="30" transform="rotate(-30 334 65)" fill="none" stroke="#333" stroke-width="1.3" stroke-dasharray="6,4" />
+      <!-- Axes (Vertex at 286, 154) -->
+      <!-- Axis II (up-left, ~60 deg) -->
+      <line x1="286" y1="154" x2="228" y2="55" stroke="#333" stroke-width="1.4" />
+      <!-- Axis I (up-right, ~30 deg) -->
+      <line x1="286" y1="154" x2="432" y2="70" stroke="#333" stroke-width="1.4" />
+      <!-- Labels -->
+      <text x="220" y="49" font-family="serif" font-size="15" fill="#333">II</text>
+      <text x="437" y="66" font-family="serif" font-size="15" fill="#333">I</text>
+      <text x="312" y="248" font-family="sans-serif" font-size="14" fill="#333">B</text>
+    </g>
+
+    <!-- PANEL C -->
+    <g>
+      <!-- Dashed Ellipse -->
+      <ellipse cx="527" cy="68" rx="68" ry="30" transform="rotate(-33 527 68)" fill="none" stroke="#333" stroke-width="1.3" stroke-dasharray="6,4" />
+      <!-- Axes (Vertex at 534, 217) -->
+      <!-- Axis II (vertical up) -->
+      <line x1="534" y1="217" x2="533" y2="112" stroke="#333" stroke-width="1.4" />
+      <!-- Axis I (horizontal right) -->
+      <line x1="534" y1="217" x2="651" y2="216" stroke="#333" stroke-width="1.4" />
+      <!-- Labels -->
+      <text x="539" y="122" font-family="serif" font-size="15" fill="#333">II</text>
+      <text x="646" y="211" font-family="serif" font-size="15" fill="#333">I</text>
+      <text x="533" y="248" font-family="sans-serif" font-size="14" fill="#333">C</text>
+    </g>
+
+  </svg>
+</figure>
+
+<p>These are an infinite number of such possible axes to choose from. Intuitively '\(\mathcal{B}\)' would seem to be better than '\(\mathcal{A}\)' and '\(\mathcal{C}\)', but the objective reasons for this decision involve some complex mathematical concepts and techniques.</p>
+
+<p>One simple approach is that given by Bray and Curtis (1957), using a series of coefficients of similarity to set up a primary axis and subsequent continuum axes. The sampling sites were chosen at random as before and quantitative measurements taken of the tree, shrub and herb population in each stand (density and basal area for the trees, frequency for the herbs and shrubs). Fifty-nine stands were sampled and each of these stands was compared with the other 58 and a coefficient of similarity calculated. The coefficient used was that proposed by Gleason (1920), \(C = \frac{2w}{a + b}\), where \(a\) and \(b\) are the quantities of all the plants found in the two stands to be compared and \(w\) is the sum of the lesser value for those species common to the two stands. Thus if the two stands were absolutely identical \(a\) and \(b\) and \(w\) would be equal and \(C\) then equals 1. Conversely with complete dissimilarity \(C = 0\). From the 1711 values thus obtained the two most dissimilar stands are chosen as the end points of an axis and the remainder of the stands located on the axis by using the inverse value of the other coefficients as ordinates. From this arrangement several stands were found to be more or less equidistant from the two ends of the first axis but were still very dissimilar. These were examined and the most dissimilar pair again used to establish a second axis. The stands were repositioned by the two axes, again using the inverse coefficients as co-ordinates. A third axis was finally established on the most dissimilar pair of stands which occurred equidistant from the ends of the axes but which were still very different in composition. From the resultant three axes, each stand is thus located by three co-ordinates to form a three-dimensional spacing. This final positioning in three dimensions produced a highly significant correlation between the spacing of the stands and the original coefficient calculated from the data. From the spatial arrangement of the stands the arrangement of the species can be readily determined although there is some difficulty in representing the three-dimensional spacing on paper. Bray and Curtis give data of the dominant tree species (Figs <a class="table-link" href="#fig-10-13">10.13</a> and <a class="table-link" href="#fig-10-14">10.14</a>). Each species shows a definite spatial *centre of importance' (related to the number and size of the balls). Away from the centre the concentration and importance of a species diminishes, but not equally in different directions. The three axes are interpreted as: (1) Reflecting recovery from major past disturbance and showing a marked correlation with features of an increasingly mesic environment and with several soil factors - organic matter, pH, Ca, P, etc. (2) Related to drainage and soil aeration and showing correlation with soil water retaining capacity and ammonium ion concentration. (3) Related to recent disturbance and the influence of gap phase replacement.</p>
+
+<figure class="figure-break" id="figure-10-13-14">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 10px;">
+    <img src="path/to/fig-10-13.png" alt="Figure 10.13" style="width: 49%; height: auto; filter: grayscale(100%) contrast(160%) brightness(115%);" />
+    <img src="path/to/fig-10-14.png" alt="Figure 10.14" style="width: 49%; height: auto; filter: grayscale(100%) contrast(160%) brightness(115%);" />
+  </div>
+  <figcaption>
+    <strong>Fig. 10.13 and 10.14 (opposite)</strong> The dominance behaviour of the eight most important tree species at three levels of the ordination. (From Bray and Curtis, 1957; courtesy of <em>Ecol. Monographs</em>.)
+  </figcaption>
+</figure>
+
+<p>The ordination procedure of Bray and Curtis (1957) is fairly crude and very unwieldy with a large sample. It did, however, stimulate a considerable interest in ordination methods in general, and specifically the use of more exact and effective methods of axis construction. In 1954, Goodall (1954<em>b</em>) had applied the technique of factor analysis to ordinate Australian mallee data. The extremely heavy computation necessary certainly limited the impact of the paper. Dagnelie (1960) extended its application further and with the increasing availability of computers a number of related techniques have now been employed. The methods can be considered as two major categories from a user's point of view. Factor analysis which attempts to look for groups of correlated environmental parameters controlling different plant associations, and component analysis which seeks to display, in as economical a way as possible, the continuous variation of population structure. The mathematically inclined reader is referred to Williams and Dale (1965) and Grieg-Smith (1983) for the general implications in classification and ordination approaches, and Kendall (1957) for computational details. The discussion here will be initially restricted to principal component analysis (PCA) which as an ordination technique is extremely efficient.</p>
+
+<p>More simply from our final ordination model:</p>
+
+<figure class="figure-break" id="figure-ordination-axes">
+  <svg viewBox="0 0 460 245" style="width: 100%; max-width: 460px; height: auto; display: block; margin: 10px auto;" xmlns="http://w3.org">
+    <!-- Dashed Ellipse -->
+    <ellipse cx="224" cy="118" rx="134" ry="78" transform="rotate(-13.3 224 118)" fill="none" stroke="#333" stroke-width="1.3" stroke-dasharray="6,4" />
+
+    <!-- Axis I (Horizontal-ish) -->
+    <line x1="48" y1="160" x2="382" y2="81" stroke="#333" stroke-width="1.4" />
+
+    <!-- Axis II (Vertical-ish) -->
+    <line x1="200" y1="15" x2="253" y2="238" stroke="#333" stroke-width="1.4" />
+
+    <!-- Axis Labels -->
+    <text x="388" y="86" font-family="serif" font-size="15" fill="#333">I</text>
+    <text x="187" y="13" font-family="serif" font-size="15" fill="#333">II</text>
+  </svg>
+</figure>
+
+<p>PCA would construct axis I through the maximum spatial variation present, axis II through the next highest spatial variation and so on, each axis being at right angles to the previous axis. PCA achieves, with maximum efficiency and in an objective way, what was attempted intuitively (p. 195). Since variation in a population is related to one or several environmental parameters and in turn these are reflected in the abundance of indicator species, the resultant ordination can efficiently summarize a large body of information. If noda are present, they equally will be clearly evident in the resultant ordination. PCA can operate on a correlation matrix and produce either an ordination of species or plots. Again there has been tremendous confusion over terminology and in agreement with Ivimey-Cook et al. (1969) a descriptive terminology is recommended (see p. 172). Computer facilities are essential for PCA and several computer packages are now available. The output is in the form of a series of eigenvalues (latent roots) which are proportional to the variation accounted for by each axis, with eigen vectors (latent vectors) which are the loadings or, after standardization in each set so that the sum of their squares is equal  to the respective eigenvalue, simply the spatial co-ordinates of each plot (or species in a species ordination). Usually only the first three axes are examined, the fourth and subsequent axes only accounting for small and decreasing amounts of residual percentage variation. Most packages will operate on either correlation, covariance or a defined 'similarity' matrix, of which several have been proposed. The choice as to which is most effective has very largely been decided by the outcome of the analysis - from experience a simple correlation coefficient or Orloci's coefficient</p>
+
+<div style="text-align: center; margin: 15px 0;">
+  $$\sum_{i=1}^{N} (x_{ij} - \bar{x}_{i})(x_{ih} - \bar{x}_{i})$$
+</div>
+
+<p>where $N =$ number of species $x_{i}$, $x_{ij}$ and $x_{ih}$ are the abundance of species $i$ in samples $j$ and $h$, and $x_{i}$ is the mean abundance value for species $i$ (Orloci, 1966; Austin and Orloci, 1966).</p>
+
+<p>The presentation of the data output can take the form of a standard ordination on each of the three pairs of axes, or more effectively as Grieg-Smith <em>et al.</em> (1967) have done, as projections of the spatial cluster of plots on each plane surface in turn (<a class="table-link" href="#fig-10-15">Fig. 10.15</a>).</p>
+
+<figure class="figure-break" id="fig-10-15">
+    <img src="../images/Fig.10.15.jpg" alt="Method of projecting the spatial plot locations on to the three plane surfaces composed of Axis 1-2, Axis, 1-3, and Axis 2-3">
+    <figcaption>
+        <strong>Fig. 10.15</strong> Method of projecting the spatial plot locations on to the three plane surfaces composed of Axis 1-2, Axis, 1-3, and Axis 2-3.
+    </figcaption>
+</figure>
+
+
+<p>The identification of the trends in the ordination is achieved by overlaying species abundance values or environmental measure on the plot ordination. Austin and Orloci (1966) ordinated dune slack vegetation from Newborough Warren, Anglesey, sampled using percentage frequency as a measure of abundance. The ordination is given below (Fig. <a class="table-link" href="#fig-10-16">10.16</a>) together with the corresponding plot frequencies of <em>Ammophila arenaria</em>, <em>Potentilla anserina</em>, and <em>Carex serotina</em>. These three species are characteristic of dunes and dry slacks, moist slacks, and wet alkaline slacks respectively. Accordingly axis I is related to a vegetational gradient from transitional dunes or dry slacks, to slack communities, whilst axis Il follows a vegetational gradient from wet alkaline slacks to the more leached meadow type of dune slack. Similarly Grieg-Smith <em>et al</em>. (1967) ordinating tropical forest from density data sampled from Kolombangara Island in the Solomon archipelago in the S. W Pacific showed a marked distribution of altitude and slope classes with the plot ordination (Fig. <a class="table-link" href="#fig-10-17">10.17</a>).</p>
+
+
+<figure class="figure-break" id="fig-10-16">
+    <img src="../images/Fig.10.16.jpg" alt="The ordination of dune slack data on the first two PCA axes, with the abundance of Ammophila arenaria, Potentilla anserina and Carex serotina in each plot">
+    <figcaption>
+        <strong>Fig. 10.16</strong> The ordination of dune slack data on the first two PCA axes (A) with the abundance (per cent frequency) of <em>Ammophila arenaria</em> (B), <em>Potentilla anserina</em> (C) and <em>Carex serotina</em> (D) in each plot. (From Austin and Orloci, 1966; courtesy of <em>J. Ecol.</em>)
+    </figcaption>
+</figure>
+
+<p>Kershaw (1968) ordinating Domin values sampled from savanna vegetation in Northern Nigeria showed the first three PCA axes were identified with low/high water availability, presence/absence of fossil ironstone cuirass material, and a northern/southern trend respectively. Traditional Braun-Blanquet associations extracted previously showed a close level of agreement with the ordination (Fig. <a class="table-link" href="#fig-10-18">10.18</a>).</p>
+
+<p>The successful outcome of a PCA analysis is very dependent on the initial degree of heterogeneity in the data. If the data are markedly discontinuous, for example, with one or two associations which are very clear cut from the remaining central mass of data, these groupings will certainly be distinct in the ordination but the main bulk of the data will also remain as an unstructured 'central mass'. Use of PCA should be thus restricted to relatively homogeneous data. If the analysis is unsatisfactory then the variation should be reduced. This can be achieved in several ways: extreme associations can be simply deleted from the data and the residual bulk of the data re-analysed. Thus Austin and Grieg-Smith (1968) used an association analysis on</p>
+<figure class="figure-break" id="fig-10-17">
+    <img src="../images/Fig.10.17.jpg" alt="Correlation of altitude and topography with the plot ordination on the first two PCA axes from tropical forest data in the Solomon Islands">
+    <figcaption>
+        <strong>Fig. 10.17</strong> Correlation of altitude and topography with the plot ordination on the first two PCA axes from tropical forest data in the Solomon Islands. S, Steep slope: G, gentle slope: F, flat/plateau; V. valley; M, varied topography. Figures indicate actual plot altitude in 10-m classes. (From Greig-Smith <em>et al.</em>, 1967; courtesy of <em>J. Ecol.</em>)
+    </figcaption>
+</figure>
+
+<p>their Kolombangara Island data to divide it into more homogeneous units prior to PCA. Kershaw 1968) used square-root transformation of the data and achieved an improvement in the ordination. Thus it is decidedly more effective to analyse presence-absence data, or Domin values, than density or percentage cover data where the variance is inevitably much greater. Implied in this is also the additional advantage of the simplicity of sampling in the field.</p>
+
+<p>Reduction of the total variation in the data is particularly effective in improving a species ordination and especially the removal of the less common species from the analysis. Thus most of the information relating to the structure of the ordination is carried by the most abundant species. This fact is of considerable importance and immediately simplifies the orginal collection of the data enormously - the rare species can simply be ignored. Austin and Grieg-Smith (1968) simultaneously reached the same conclusion and showed that an efficient ordination could be achieved with 25% of the total flora. Using standardization procedures, species ordination was markedly improved, especially where the abundance gradient was removed, which usually is extracted by the first axis of a species ordination. Thus PCA extracts the maximum variance with each axis. In data which is markedly heterogeneous the maximum variance lies in the relative species abundances which will range from high levels of abundance to isolated occurrences. The first axis accordingly has the common species loaded at one end and rare species at the other and is little information value. However, the ecological interpretation of a plot ordination is quite insensitive to either data standardisation or to centering and this will be discussed further in Chapter 11.</p>
+
+<figure class="figure-break" id="fig-10-18">
+    <img src="../images/Fig.10.18.jpg" alt="Braun-Blanquet associations superimposed on the principal component plot ordination of savanna data from Northern Nigeria">
+    <figcaption>
+        <strong>Fig. 10.18</strong> Braun-Blanquet associations superimposed on the principal component plot ordination of savanna data from Northern Nigeria. (A), Monotes association (southern): (B), Monotes association (northern); (C). Monotes-Parinari association; Daniellia-Gardenia-Detarium association; (F), (D). Parinari-Gardenia-Detarium association; (E), Monotes-/soberlinia association; Gardenia ironstone association; (H). Combretum (G), Detarium-glutinosum-Dichrostachys-Entada ironstone pavement association, Anogeissus-Feretia river bank association, Bombax-Diospyros-Ficus inselberg association, ano the Dichrostachys erosion complex association, (, tood plain association J. Isoberlinia-Parinari association; (L), Isoberlinia tomentosa-l. doka association: (M), Isoberlinia-Annona-Terminalia-Ximenia association. (From Kershaw, 1968; courtesy of <em>J. Ecol.</em>)
+    </figcaption>
+</figure>
+
+<p>Newnham (1968) applied PCA to climatic data consisting of 19 variables from 70 weather stations in British Columbia. Two components extracted from a correlation matrix accounted for 87% of the total variation. They were correlated with a general index of winter-fall climate/length of growing season, and spring-summer temperatures/precipitation (Fig. <a class="table-link" href="#fig-10-19">10.19</a>).</p>
+
+<figure class="figure-break" id="fig-10-19">
+    <img src="../images/Fig.10.19.jpg" alt="Ordination of meteorological data from 70 stations in British Columbia on the first two principal component axes">
+    <figcaption>
+        <strong>Fig. 10.19</strong> Ordination of meteorological data from 70 stations in British Columbia on the first two principal component axes. (From Newnham, 1968; courtesy of <em>Forest Sci.</em>)
+    </figcaption>
+</figure>
+
+
+<p>Overlaying the known distribution of Sitka spruce, Engelman spruce or White spruce, Black spruce, Ponderosa pine, Garry oak, ete., reveals a very marked correlation with the ordination of climatic factors (Fig. <a class="table-link" href="#fig-10-20">10.20</a>). This is an unusual and interesting use of component analysis - in a normal ecological context rarely are there more than 3 or 4 environmental parameters available to correlate with a plot ordination.</p>
+
+
+<figure class="figure-break" id="figure-10-20">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
+    <img src="path/to/fig-10-20-a.png" alt="Figure 10.20 (A)" style="width: 32%; height: auto; filter: grayscale(100%) contrast(160%) brightness(115%);" />
+    <img src="path/to/fig-10-20-b.png" alt="Figure 10.20 (B)" style="width: 32%; height: auto; filter: grayscale(100%) contrast(160%) brightness(115%);" />
+    <img src="path/to/fig-10-20-c.png" alt="Figure 10.20 (C)" style="width: 32%; height: auto; filter: grayscale(100%) contrast(160%) brightness(115%);" />
+  </div>
+  <figcaption>
+    <strong>Fig. 10.20</strong> (A) the correlation of Garry oak, Ponderosa pine, and Black spruce distribution with the meteorological ordination: (B) the correlation of Western hemlock and (C) the correlation of Sitka spruce: Engelmann spruce or White spruce distribution with the principal component ordination. (From Newnham, 1968; courtesy of <em>Forest Sci.</em>)
+  </figcaption>
+</figure>
+
+<p>The presentation of PCA output has followed the standard approaches which have been adopted by various workers (Figs <a class="table-link" href="#fig-10-16">10.16</a>-<a class="table-link" href="#fig-10-18">10.18</a>). Both these procedures, in fact, obscure the multi-dimensional structure derived from the PCA and certainly a three-dimensional physical model is considerably more informative. However, the construction of such models is extremely time consuming and only possible with relatively small samples. The approach of Kershaw and Shepherd (1972), utilizing the off-line graphics facilities of a computer to output perspective drawings of the three-dimensional spatial configuration as viewed from any desired observer's location, is an improvement. Considerable structural detail emerges which is completely obscured by projection of the spatial clusters on to the plane surfaces 1-2, 1-3, and 2-3 (Fig. <a class="table-link" href="#fig-10-21">10.21</a>).</p>
+
+<figure class="figure-break" id="figure-10-21">
+  <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 10px;">
+    <div>
+      <img src="path/to/fig-10-21-a.png" alt="Figure 10.21 (A)" style="width: 100%; height: auto; display: block; filter: grayscale(100%) contrast(160%) brightness(115%);" />
+    </div>
+    <div>
+      <img src="path/to/fig-10-21-b.png" alt="Figure 10.21 (B)" style="width: 100%; height: auto; display: block; margin-bottom: 6px; filter: grayscale(100%) contrast(160%) brightness(115%);" />
+      <p style="font-size: 0.9em; margin: 0;"><strong>Fig. 10.21 (B)</strong> The origin of the ordination lies at the left centre (ORIGIN) of the model.</p>
+    </div>
+    <div>
+      <img src="path/to/fig-10-21-c.png" alt="Figure 10.21 (C)" style="width: 100%; height: auto; display: block; margin-bottom: 6px; filter: grayscale(100%) contrast(160%) brightness(115%);" />
+      <p style="font-size: 0.9em; margin: 0;"><strong>Fig. 10.21 (C)</strong> Perspective view of the same model viewed from 'behind"</p>
+    </div>
+    <div>
+      <img src="path/to/fig-10-21-d.png" alt="Figure 10.21 (D)" style="width: 100%; height: auto; display: block; margin-bottom: 6px; filter: grayscale(100%) contrast(160%) brightness(115%);" />
+      <p style="font-size: 0.9em; margin: 0;"><strong>Fig. 10.21 (D)</strong> Perspective view of the model after a further rotation, the origin now lying at the right rear of the ordination.</p>
+    </div>
+  </div>
+  <figcaption>
+    <strong>Fig. 10.21</strong> (A) Ordination of lichen heath data from N.W. Ontario as a projection on to the plane surfaces bounded by the first three component axes; (B), (C) and (D) persepective drawings of the spatial configuration of the same data viewed from three different directions.
+  </figcaption>
+</figure>
+
+
+
+<h3>Summary and conclusions</h3>
+
+<p>Although constellation diagrams offer a simple method of approach to an objective ordination, with large numbers of species or plots they become very impractical. The technique is insensitive and only utilizes one parameter of the population structure - presence and absence.</p>
+
+<p>The continuum approach, although utilizing species abundance values, is only valid for single, major environmental gradients. Since there are usually many environmental parameters involved, it is not effective in many situations. Use of the common species themselves as both environmental "indicators' and axes, although introducing a multi-dimensional concept ordination, ignores the information carried by the other common but unused species in the population. PCA is a very flexible technique which objectively and with maximized efficiency utilizes all the correlations present within a population of plots or species, to construct ordination axes. These axes related sequentially to variation extracted. Plot ordinations are little affected by either data standardization or the spectrum of species abundance. Species ordinations conversely are very sensitive to these aspects of data structure. Species abundances overlayed on the plot ordination indicate specific trends in the ordination, and equally environmental measures can be used in a similar way.</p>
+
+<p>It is important to appreciate that PCA has strict limitations and is one model to which data can be fitted. Just as the simple models used above to develop an appreciation of the current multidimensional approaches in use contained a number of (loosely) defined properties, component analysis also has a series of rigid properties.</p>
+
+<p>One of these properties is rarely found in an ecological situation - orthogonal axes. Axes that are orthogonal simply have no correlation existing between them. Thus a north-south effect in Nigerian savanna is in effect correlated strongly with water availability. The rainfail gradient runs almost exactly N-S. The effect of using orthogonal axes in this type of situation is sometimes fairly marked.</p>
+
+<p>The environmental trend does not linearly follow the axis and it is usually more exact to delimit 'zones' of the ordination which relate to northern/low water availability rather than talk in terms of an axis which relates to a north-south effect. In addition species are rarely related exactly and linearly to one environmental parameter, nor are they distributed normally, and thus the mathematical model, principal component analysis, is only an approximation to the real world situation. Indeed over the last few years it has become increasingly apparent that the underlying assumptions of component analysis can often produce severe distortion of the resultant ordination, sometimes to an extent that ecological interpretation of the data set becomes impossible. This is discussed further in the next chapter.</p>
+
+
+       </details>
+
         <a class="back-to-top" href="#top">Back to top</a>
     </div>
 </main>
@@ -26,5 +2772,8 @@
     <p>&copy; 2026 Quantitative and Dynamic Plant Ecology</p>
 </footer>
 
+
 </body>
 </html>
+
+
