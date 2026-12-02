@@ -1,51 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Early Techniques - Nodum Model</title>
-  <style>
-    body {
-      font-family: "Times New Roman", Times, Georgia, serif;
-      line-height: 1.42;
-      color: #111;
-      background-color: #f9f8f4;
-      max-width: 680px;
-      margin: 40px auto;
-      padding: 24px;
-    }
-    h1 {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 1.55rem;
-      font-weight: bold;
-      margin-bottom: 1.1rem;
-    }
-    p {
-      margin: 0.9rem 0;
-      text-align: justify;
-    }
-    .intro {
-      text-align: left;
-    }
-    .indent {
-      text-indent: 1.5rem;
-    }
-    .diagram-container {
-      margin: 1.2rem 0;
-      text-align: center;
-    }
-    svg {
-      max-width: 100%;
-      height: auto;
-    }
-    .label {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 11px;
-      fill: #111;
-      text-anchor: middle;
-    }
-  </style>
+    <script src="https://jsdelivr.net" async></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 10: - Ordination Methods I </title>
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <style>
+        a.table-link {
+            color: #2f5d3a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a.table-link:hover {
+            color: #3d7349;
+            text-decoration: none;
+        }
+
+        details.section > summary {
+            font-size: 1.17em;
+            font-weight: bold;
+            color: #2f5d3a;
+            cursor: pointer;
+            margin: 1em 0 0.5em 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.section > summary::-webkit-details-marker {
+            display: none;
+        }
+        details.section > summary::after {
+            content: '▼';
+            font-size: 0.75em;
+            color: #2f5d3a;
+            transition: transform 0.2s;
+        }
+        details.section[open] > summary::after {
+            transform: rotate(180deg);
+        }
+        details.section > summary:hover {
+            color: #3d7349;
+        }
+
+        .abc-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .abc-list li {
+            margin-bottom: 0.6em;
+        }
+
+        /* Data table for aligned values */
+        .data-table {
+            margin: 15px 0;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .data-table td {
+            padding: 4px 10px;
+            text-align: center;
+        }
+
+        .data-table td.label {
+            text-align: left;
+            font-weight: bold;
+            padding-right: 15px;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #acd8af;
+        }
+
+        svg {
+            width: 100%;
+            max-width: 1000px;
+            display: block;
+            margin: auto;
+        }
+
+        .box {
+            fill: #fff;
+            stroke: #333;
+            stroke-width: 0.8;
+        }
+
+        .label {
+            font-size: 13px;
+            text-anchor: middle;
+        }
+
+        .arr {
+            stroke: #333;
+            stroke-width: 1;
+            fill: none;
+            marker-end: url(#arrow);
+        }
+    </style>
 </head>
+
+<body>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../Chapters.html">Chapters</a>
+    <a href="../Data.html">Data</a>
+    <a href="../Index-page.html">Index</a>
+</nav>
+
+<main>
+    <div class="chapter" id="chapter9">
+        <h2>Chapter 10: ORDINATION METHODS I</h2>
+
 <body>
   <article>
     <h1>Early Techniques</h1>
