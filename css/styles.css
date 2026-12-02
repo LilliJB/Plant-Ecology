@@ -437,3 +437,75 @@ tr:has(.brace[rowspan="4"]) .brace-svg { height: 104px; }
 .table-container td {
     white-space: nowrap;
 }
+
+/* General table styling */
+.table-container table {
+    border-collapse: collapse;
+    width: max-content;
+    min-width: 100%;
+}
+
+/* Group headings */
+.group-header th {
+    background-color: #344b3f;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    padding: 10px 12px;
+    border: 1px solid white;
+    white-space: nowrap;
+}
+
+/* Individual column headings */
+.column-header th {
+    background-color: #e8eee9;
+    color: #26382e;
+    text-align: center;
+    vertical-align: bottom;
+    padding: 8px;
+    border: 1px solid #c5cec7;
+}
+
+/* Rotate the scientific names */
+.column-header th span {
+    display: inline-block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    height: 150px;
+    text-align: left;
+    padding: 5px;
+}
+
+/* Keep stand and soil headings horizontal */
+.column-header th:nth-child(-n+2),
+.column-header th:nth-last-child(-n+3) {
+    vertical-align: middle;
+    white-space: normal;
+    min-width: 90px;
+}
+
+/* Separate the three major sections */
+.column-header th:nth-child(3),
+.column-header th:nth-child(20) {
+    border-left: 3px solid #344b3f;
+}
+
+/* Body cells */
+.table-container td {
+    padding: 7px 10px;
+    border: 1px solid #d5dcd7;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Alternating row shading */
+.table-container tbody tr:nth-child(even) {
+    background-color: #f2f5f2;
+}
+
+/* Subtle separation between groups in the body */
+.table-container tbody td:nth-child(3),
+.table-container tbody td:nth-child(20) {
+    border-left: 3px solid #aab8ad;
+}
