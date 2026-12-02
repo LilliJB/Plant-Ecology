@@ -509,3 +509,26 @@ tr:has(.brace[rowspan="4"]) .brace-svg { height: 104px; }
 .table-container tbody td:nth-child(20) {
     border-left: 3px solid #aab8ad;
 }
+
+/* Stand and soil headings: centred and allowed to wrap */
+.column-header th:nth-child(-n+2),
+.column-header th:nth-last-child(-n+3) {
+    writing-mode: horizontal-tb;
+    transform: none;
+    white-space: normal;
+    text-align: center;
+    vertical-align: middle;
+    height: 150px;
+    min-width: 90px;
+    max-width: 130px;
+    padding: 8px;
+    overflow-wrap: break-word;
+}
+
+/* Ensure the stand and soil headings aren't rotated */
+.column-header th:nth-child(-n+2) span,
+.column-header th:nth-last-child(-n+3) span {
+    writing-mode: horizontal-tb;
+    transform: none;
+    height: auto;
+}
