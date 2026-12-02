@@ -417,17 +417,20 @@ tr:has(.brace[rowspan="4"]) .brace-svg { height: 104px; }
     opacity: 1 !important;
 }
 
-/* 17. RESPONSIVE DATA TABLES */
+
+/* RESPONSIVE DATA TABLES */
 .table-container {
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
+    overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
 }
 
 .table-container table {
     width: max-content;
     min-width: 100%;
+    border-collapse: collapse;
 }
 
 .table-container th,
