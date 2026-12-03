@@ -1,23 +1,385 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="https://jsdelivr.net" async></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chapter 11 - Quantitative and Dynamic Plant Ecology</title>
+    <title>Chapter 11: - Ordination Methods II The Limitations of Component Analysis as an Ordination Technique </title>
     <link rel="stylesheet" href="../css/styles.css">
+
+    <style>
+        a.table-link {
+            color: #2f5d3a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a.table-link:hover {
+            color: #3d7349;
+            text-decoration: none;
+        }
+
+        details.section > summary {
+            font-size: 1.17em;
+            font-weight: bold;
+            color: #2f5d3a;
+            cursor: pointer;
+            margin: 1em 0 0.5em 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.section > summary::-webkit-details-marker {
+            display: none;
+        }
+        details.section > summary::after {
+            content: '▼';
+            font-size: 0.75em;
+            color: #2f5d3a;
+            transition: transform 0.2s;
+        }
+        details.section[open] > summary::after {
+            transform: rotate(180deg);
+        }
+        details.section > summary:hover {
+            color: #3d7349;
+        }
+
+        .abc-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .abc-list li {
+            margin-bottom: 0.6em;
+        }
+
+        /* Data table for aligned values */
+        .data-table {
+            margin: 15px 0;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .data-table td {
+            padding: 4px 10px;
+            text-align: center;
+        }
+
+        .data-table td.label {
+            text-align: left;
+            font-weight: bold;
+            padding-right: 15px;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #acd8af;
+        }
+
+        svg {
+            width: 100%;
+            max-width: 1000px;
+            display: block;
+            margin: auto;
+        }
+
+        .box {
+            fill: #fff;
+            stroke: #333;
+            stroke-width: 0.8;
+        }
+
+        .label {
+            font-size: 13px;
+            text-anchor: middle;
+        }
+
+        .arr {
+            stroke: #333;
+            stroke-width: 1;
+            fill: none;
+            marker-end: url(#arrow);
+        }
+    </style>
 </head>
+
 <body>
 
 <nav>
     <a href="../index.html">Home</a>
     <a href="../Chapters.html">Chapters</a>
     <a href="../Data.html">Data</a>
+    <a href="../Index-page.html">Index</a>
 </nav>
 
 <main>
     <div class="chapter" id="chapter11">
-        <h2>Chapter 11: DIGITAL COMPUTERS AND ECOLOGY</h2>
-        <p>The computer. Computer usage and flow diagrams. Data handling and display graphics.</p>
+        <h2>Chapter 11: ORDINATION METHODS II THE LIMITATIONS OF COMPONENT ANALYSIS AS AN ORDINATION TECHNIQUE </h2>
+
+<p>
+
+    <div class="chapter-section">
+        <details class="section">
+            <summary>The Braun-Blanquet school of plant sociology</summary>
+
+            <p>
+
+
+
+<p>In the previous chapter, it was emphasized that principal component analysis was only one of a number of mathematical models to which data could be fitted, and that equally it had a number of rigid data requirements as well as inappropriate mathematical properties. Its use of orthogonal axes for example, does constrain the interpretation of the resultant ordination and the axes cannot always be directly or simply related to ecological parameters. PCA, strictly speaking, also demands normally distributed data as well as complete linearity between species relationships.</p>
+
+<p>Normally distributed data are rarely found in biological systems and linear relationships are the exception rather than the rule. Greig-Smith (1983) for example has shown very elegantly how bell-shaped curves, or even their distributional tails are usually related in a markedly non-linear manner (<a class="table-link" href="#fig-11-1">Fig. 11.1</a>). In some isolated circumstances though and especially along short gradients, two non-linear species distributions can be related linearly (Fig. 11.1b). Accordingly an ordination derived using PCA will contain an unknown amount of distortion, arising from a number of sources (see below) but initially from forcing the non-linear data set into a model which is based entirely on linearity. As a result it is essential to consider the likely extent of non-linearity in a data set in terms of using PCA or an alternative analysis as an ordination method.</p>
+
+<figure class="figure-break" id="fig-11-1">
+    <img src="../images/Fig.11.1.jpg" alt="Different relationships between two species, X and Y, along a single environmental gradient">
+    <figcaption>
+        <strong>Fig. 11.1</strong> Different relationships between two species, X and Y, along a single environmental gradient. (<strong>a</strong>) Amount of species at different positions along the gradient, (<strong>b</strong>) amount of species Y plotted against species X for different positions along the gradient. Arrows indicate direction moving 'up' the gradient. (From Greig-Smith, 1983; courtesy of Blackwell Scientific Publication.)
+    </figcaption>
+</figure>
+
+
+
+<figure class="figure-break" id="fig-11-2">
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 15px;">
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.2a.jpg" alt="Hypothetical species abundance relationships along an environmental gradient, non-linear relationships">
+            <p><strong>(a)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.2b.jpg" alt="Hypothetical species abundance relationships along an environmental gradient, linear relationships">
+            <p><strong>(b)</strong></p>
+        </div>
+    </div>
+    <figcaption>
+        <strong>Fig. 11.2</strong> Hypothetical changes in the abundance of three species A, B and C growing along an environmental gradient. The relationships between the species are largely non-linear in (a) and linear in (b). Sample points along the gradient are marked (L).
+    </figcaption>
+</figure>
+
+
+<p>The interaction of non-linearity and ordination distortion is shown in <a class="table-link" href="#fig-11-2">Figs 11.2</a> and <a class="table-link" href="#fig-11-3">11.3</a>.</p>
+
+<p>The distribution of three species along an environmental gradient is represented both as bell-shaped curves and correspondingly, as linear and regular increases and decreases in a species abundance (<a class="table-link" href="#fig-11-2">Fig. 11.2</a>). The resultant three-dimensional ordination using species abundance as axes (<a class="table-link" href="#fig-11-3">Fig. 11.3</a>) shows clearly how the bell-shaped distribution of species A, B and C is reflected strongly as an arch-shaped configuration in the ordination. Conversely the linear species distribution is projected as a linear sequence (<a class="table-link" href="#fig-11-3">Fig. 11.3b</a>). However it is evident from the discussion in the previous chapter than variation along an environmental gradient when examined by the continuum approach consistently occurs as a sequence of bell-shaped curves (compare for example <a class="table-link" href="#fig-10-5">Figs 10.5</a>, <a class="table-link" href="#fig-10-6">10.6</a> and <a class="table-link" href="#fig-10-10">10.10</a>) rather than as the linear relationships expressed in <a class="table-link" href="#fig-11-2">Fig. 11.2b</a>. This widespread nature of bell-shaped species distributions with the concurrent distortion when PCA is used as an ordination technique, was first recognized by Swan (1970) and Noy-Meir and Austin (1970). Swan used simulated vegetational data along a supposed environmental gradient and showed that an ordination of samples from this simple sequence did not recover the linear data sequence, instead an arched distribution of sample points resulted. Noy-Meir and Austin (1970) using the same data set showed a considerable degree of distortion was present when PCA was used as the ordination procedure (<a class="table-link" href="#fig-11-4">Fig. 11.4</a>). Thus the sequence of samples A, B,... Y, Z taken from a simulated regulated environmental gradient becomes a three-dimensional curve when ordinated on the first three axes.</p>
+
+
+
+<figure class="figure-break" id="fig-11-3">
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 15px;">
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.3a.jpg" alt="Ordination in species space of the non-linear data">
+            <p><strong>(a)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.3b.jpg" alt="Ordination in species space of the linear data">
+            <p><strong>(b)</strong></p>
+        </div>
+    </div>
+    <figcaption>
+        <strong>Fig. 11.3</strong> Ordination in species space of the non-linear (a) and linear data (b) derived from the environmental gradient depicted in <a class="table-link" href="#fig-11-2">Fig. 11.2</a>.
+    </figcaption>
+</figure>
+
+
+
+<figure class="figure-break" id="fig-11-4">
+    <img src="../images/Fig.11.4.jpg" alt="Principal component ordination of Swan's model V data showing the first three axes">
+    <figcaption>
+        <strong>Fig. 11.4</strong> Principal component ordination of Swan's model V data showing the first three axes; the original linear sequence A, B, C. . . Y. Z becomes a complex three-dimensional curve. (From Noy-Meir and Austin, 1970; courtesy of <em>Ecology</em>.)
+    </figcaption>
+</figure>
+
+
+<p>Subsequently there has been extensive use of simulated data, particularly sequences of species whose species content was controlled in a defined way. Gauch and Whittaker (1972<em>a</em>) for example established a number of simulated coenoclines which were then examined by a range of ordination techniques providing information as to which particular set of properties affected the degree of distortion in subsequent ordinations. Some characteristic coenoclines together with their principal component ordinations are given in <a class="table-link" href="#fig-11-5">Fig. 11.5</a> and Gauch (1982) (see also Whittaker, 1967) summarizes their form particularly in terms of the amplitude and position of a peak. The major contribution to distortion however is in terms of the number of species occurring in a sample which is termed alpha diversity as well as the rate of species turnover (beta diversity) in addition to any non-linear relationships between species pairs. The rate of <em>species turnover</em> in coenocline data represents the rate of appearance and disappearance of species in relation to the length of the gradient. In <a class="table-link" href="#fig-11-5">Fig. 11.5</a> both alpha and beta diversity increase from coenocline \(\mathcal{A}\) to \(\mathcal{D}\) with a concurrent increase in the level of distortion evident in their respective principal component ordinations (<a class="table-link" href="#fig-11-5">Fig. 11.5b</a>). As a result, Gauch and Whittaker 1972) seriously question the level of interpretation possible of an ordination derived by PCA from a coenocline which has a high but natural level of both alpha and beta diversity. In contrast, Greig-Smith (1983) suggests that PCA may be quite satisfactory when applied to relatively homogeneous data sets where presumably only a short gradient is present and the data approximates to linearity. He also emphasizes that most ordinations are established to display the correlation between species and environmental factors as a basis for hypotheses about the ecological controlling factors. This requires that the <em>ordering</em> of stands in the ordination be the same as that of the coenocline, the <em>relationship</em> though does not have to be linear.</p>
+
+<figure class="figure-break" id="fig-11-5">
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 15px;">
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.5a.jpg" alt="Five simulated coenoclines produced by the program Coenocline Simulation">
+            <p><strong>(a)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.5b.jpg" alt="Principal components ordination of the samples from the simulated coenoclines">
+            <p><strong>(b)</strong></p>
+        </div>
+    </div>
+    <figcaption>
+        <strong>Fig. 11.5</strong>
+        <strong>(a)</strong> Five simulated coenoclines produced by the program Coenocline Simulation. C may serve as a standard which others are compared (and was produced using input parameters 1 = 52, J = 100, MTN = 260 JMX = 1609, Z = 6.0, STD = 0.3, AM = 1500, CL = 10 000, CO = 0.01, and ANL = 0). Alpha and beta diversities are doubled from A to B, B to C, and C to D; E differs from C in the introduction of sampling error (input parameter F = 0.227, producing a similarity of replicate samples ("interna association"") of 77%, as measured in units of percentage similarity).
+        <br>
+        <strong>(b)</strong> Principal components ordination of the samples from the simulated coenoclines. PC1 and PC2 are the first two axes of principal components analysis. The heavy broken line EXP gives the result to be expected if there were no distortion; A, B. C, and D show the increasingly complex distortion of the ordination as alpha and beta diversities increase. (From Gauch and Whittaker, 1972a, courtesy of <em>Ecology</em>.)
+    </figcaption>
+</figure>
+
+
+
+<p>The variance between these two viewpoints is very much a function of the use of simulated data to examine ordination methods and the presence of, or the minimization, of distortion. Particular emphasis throughout this approach over the last decade has been placed on long and marked environmental gradients. In real data sets from such situations with their usual degree of variability, it is impossible to allocate a specific reason to difficulties of ordination interpretation. The difficulties may indeed reflect analogous problems that have been identified using simulated data sets, but they may not. However Looney and Kershaw (1985a and b) have provided two field data sets which do allow interpretation of distortion to be made and we use them here to explore more fully and at the same time, to illustrate the extent of distortion when PCA is used as an ordination technique. In the next chapter this same data set is again used to show how more recent techniques can resolve the problem of distortion and thus clarify to a considerable extent the ecological interpretation of an ordination.</p>
+
+<figure class="figure-break" id="fig-11-6">
+    <img src="../images/Fig.11.6.jpg" alt="Raised-beach and salt marsh formation adjacent to East Pen Island in Hudson Bay, showing the locations of the sample sites">
+    <figcaption>
+        <strong>Fig. 11.6</strong> Raised-beach and salt marsh formation adjacent to East Pen Island in Hudson Bay, in response to coastal isostatic uplift, showing the locations of the sample sites. (From Pierce and Kershaw, 1976; courtesy of <em>Can. J. Bot.)</em>)
+    </figcaption>
+</figure>
+
+
+<div class="chapter-section">
+    <details class="section" id="salt-marsh-data-set">
+        <summary>The salt marsh data set</summary>
+
+
+
+<p>Kershaw (1976) has described an extensive salt marsh system on the coast of Hudson Bay. The marsh is developing in the lee of east Pen Island (<a class="table-link" href="#fig-11-6">Fig. 11.6</a>) in response to isostatic uplife of the region following the disappearance of a massive ice-cap centred over Hudson Bay during the last ice-age. Thus the weight of the ice-cap depressed the earth's crust, which is slightly elastic, and this deformation has slowly been corrected by a continuous but gradual uplift of the land surface following the end of the glacial period. This has resulted in an extensive sequence of beaches, laid down by onshore gales and currents, and left as the land surface returned towards its original undeformed position. These raised beaches are found over 200 km inland forming a natural age sequence with progressive distance from the coast. Their initiation is often as a discrete sand bar or island and East Pen Island represents one such formation currently only separated by a narrow channel of open water from the mainland. Similarly West Pen Island is now completely joined to the mainland whereas 250 years ago it was a completely separate entity (<a class="table-link" href="#fig-11-6">Fig. 11.6</a>). The protection from off-shore currents afforded by the incipient beach systems leads to extensive onshore silt deposition with the resultant widespread development of salt marshes along the whole of the southern coastline of Hudson Bay as well as on the western side of James Bay. All of these marshes are quite young and lack the secondary drainage developments and dissection so characteristic of many European salt marshes. The classical salt marsh linear successional sequence is thus very evident and has not been obscured at all by the development of drainage features, although there is a limited development of salt-pans in the lower marsh.</p>
+
+<p>The zonation of the marsh is given in <a class="table-link" href="#fig-11-7">Fig. 11.7</a> as a simple histogram of species abundance against elevation on the marsh from one of the 5 transects originally sampled (Kershaw, 1976). The linear sequence of the marsh profile with the complete absence of any drainage channels is clearly evident in the regular occurrence of species zonations. The lower marsh is dominated by <em>Puccinellia phyryganodes</em> and <em>Carex subspathacea</em> which are only inundated by onshore gales, indicated by strand lines in the mid-marsh. The general marsh is dominated by <em>Carex glareosa</em> and <em>Calamagrostis neglecta</em> which largely occur above any recent strand lines, and which form visually a very uniform zone. The fresh-water marsh at the top of the salt marsh sequence is extremely well-developed as a result of the extensive sub-surface drainage from the landward side above the surface of the permafrost. Thus there is a continuous layer of frozen ground at this latitude in Canada and accordingly in summer there is an exceptionally large input of lateral land drainage which emerges at the top of the salt marsh inducing an extensive fresh-water zone dominated by <em>Eriophorum russeolum</em> and <em>Carex aquatilis</em>. Immediately below the first raised-beach ridge there is conspicuous evidence of a shallow permafrost zone resulting from the late-lying snow pack, with an abundance of ice-cored moss hummocks. This represents the final well-defined zone of the salt marsh, dominated by a number of moss species but particularly by <em>Aulacomnium palustre</em> associated with a number of species of willow (<a class="table-link" href="#fig-11-7">Fig. 11.7</a>). The entire section of the vegetated marsh is approximately 1500 m long with a maximum rise in elevation of 3 m (Kershaw, 1976).</p>
+
+<figure class="figure-break" id="fig-11-7">
+    <img src="../images/Fig.11.7.jpg" alt="The zonation of common salt marsh species as a frequency histogram">
+    <figcaption>
+        <strong>Fig. 11.7</strong> The zonation of the common salt marsh species as a frequency histogram forming an almost linear sequence of species turnover along the marsh gradient. (From Kershaw, 1976; courtesy of <em>Can. J. Bot.</em>) (See also Appendix 7, p. 258.)
+    </figcaption>
+</figure>
+
+<p>The remarkable uniformity of the marsh and its regular species zonation is quite adequately described simply by a transect study with the accompanying histograms of percentage frequency values (<a class="table-link" href="#fig-11-7">Fig. 11.7</a>). However the transect study also represents an ideal but completely natural data set, analogous to the simulated coenoclines that have been previously extensively used to examine distortion induced by different ordination methods. It has a completely regular sequence of species running from quadrat 145 at the top of the marsh to quadrat 1 at the bottom, and although in ordinary circumstances an ordination method for displaying the data would be rather contrived and unnecessarily complex, certainly any distortion in the ordination would be immediately apparent. For our purposes here then, it represents a natural regular data sequence ideal for displaying distortion induced by different ordination methods, but quite representative of field conditions. The full data matrix is included as Appendix 7, p. 258.</p>
+
+<p>Prior to analysis the local frequency data, consisting of the number of sub-divisions of each quadrat occupied by a particular species (0-25), was edited to remove the 'rare' species (see discussion above, p. 201, and useful summary accounts in Gauch. 1982; Greig-Smith, 1983). The cut-off level used in the analysis here was &lt; 1%. The first two axes extracted by PCA, operating on a similarity matrix (Orloci, 1966; Austin and Orloci, 1966) are given in <a class="table-link" href="#fig-11-8">Fig. 11.8</a> overlayed with the approximate plot sequence in the ordination. The linear sequence on the marsh is distorted into an almost closed loop on axes 1 and 2. Examination of the salt marsh sequence (<a class="table-link" href="#fig-11-7">Fig. 11.7</a>) as well as the overlays of the abundance values of <em>Puccinellia phryganodes</em>, <em>Carex subspathacea</em>, <em>Calamagrostis neglecta</em>, and <em>Carex aquatilis</em> (<a class="table-link" href="#fig-11-9">Fig. 11.9</a>), shows that the top and bottom of the salt marsh zonation are completely distinct from the middle in terms of species composition. Effectively PCA transposes these two strong negative correlations, to a close juxtaposition (similarity) in the ordination. Although the sequence of plots ordinated between axes 1 and 2 is still readily interpretable any attempt to interpret a less simple but analogous field situation would be difficult. To interpret higher order-axes would be out of the question since the ordered sequence of quadrats is completely lost when a third axis is used in the ordination (see additional discussion below, p. 221).</p>
+
+<p>There has been considerable discussion over the last decade as to the relative merits of transformed or non-transformed data for use with PCA. Nov-Meir <em>et al.</em> (1975) summarize the range of possible standardizations and show indeed that the resultant ordination is to a greater or lesser extent dependent on the final method selected. However it is also emphasized that some of the species-standardizations result in a marked variance between the ordination actually achieved and a more normally-accepted ecological interpretation of a data set where 'rare' species are usually considered to carry little information. As a result Noy-Meir <em>et al.</em> (1975) recommend that site standardized abundance data, or non-standardized presence data should normally be used. Certainly in natural data, rather than very simple simulated data sets, ecological interpretation is little affected by centering or by standardization (Looney and Kershaw, 1985 a and b). Their data for the salt marsh are given in <a class="table-link" href="#fig-11-10">Fig. 11.10</a>. It strongly reflects the minimal changes of ecological interpretation achieved by either species-centering or by species-standardization, in even very simple field data. The quadrat-centered and standardized ordination only partially corrects the loop distortion and it is concluded that neither quadrat nor species based data transformations will consistently correct the severe distortion normally induced by PCA when used as an ordination technique. </p>
+
+
+
+<figure class="figure-break" id="fig-11-9">
+    <img src="../images/Fig.11.9.jpg" alt="Species presence overlays on the salt marsh PCA ordination">
+    <figcaption>
+        <strong>Fig. 11.9</strong> Overlays for species presence (*) on the salt marsh PCA ordination for <strong>(a)</strong> <em>Puccinellia phryganodes</em>; <strong>(b)</strong> <em>Carex subspathacea</em>; <strong>(c)</strong> <em>Calamagrostis neglecta</em>; <strong>(d)</strong> <em>Carex aquatilis</em>.
+    </figcaption>
+</figure>
+
+<figure class="figure-break" id="fig-11-10">
+    <img src="../images/Fig.11.10.jpg" alt="The effect of different centering and standardizing methods on the PCA ordination of salt marsh data">
+    <figcaption>
+        <strong>Fig. 11.10</strong> The effect on the PCA ordination of the salt marsh data of: <strong>(a)</strong> centering by species; <strong>(b)</strong> centering by stands; <strong>(c)</strong> centering and standardizing by species; <strong>(d)</strong> centering and standardizing by stands.
+    </figcaption>
+</figure>
+        </details>
+    </div>
+
+<div class="chapter-section">
+    <details class="section" id="raised-beach-data-set">
+        <summary>The raised-beach data set</summary>
+
+
+<p>Pierce and Kershaw (1976) described the colonization of young raised-beach ridges and the subsequent development of lichen-heath vegetation on the older parts of the ridges adjacent to the Hudson Bay salt marshes. This is used here as our first data set. The detailed morphology of the beach system together with the location of the sample plots has been presented above (<a class="table-link" href="#fig-11-6">Fig. 11.6</a>). The leading beach ridge has a fairly uniform morphology along its length and represents a continuous time sequence. Thus the development of a complete raised-beach system is a complex interplay between depositional and isostatic uplift processes. An initial sand bar forms a locus from which centrifugal accretion coupled to uplift extends the length of the ridge, but with additional ridges incremented sequentially over time by high energy waves during successive storms. As a result the leading ridge tip (\(\mathcal{A}1\) in <a class="table-link" href="#fig-11-6">Fig. 11.6</a>) is still being actively formed and colonized, and there is a resultant marked successional sequence back along the frontal ridge and this is shown diagrammatically in <a class="table-link" href="#fig-11-11">Fig. 11.11</a>. The sample plots (\(\mathcal{A}1\)-K) were located at regular intervals along the succession sequence. In addition however there is an identical but spatially compressed time sequence along the tips of each ridge running directly inland, and an additional set of plots (\(\mathcal{A}2\)-\(\mathcal{A}5\)) were also sampled on the end of each of these ridges (<a class="table-link" href="#fig-11-11">Fig. 11.11</a>).</p>
+
+<figure class="figure-break" id="fig-11-11">
+    <img src="../images/Fig.11.11.jpg" alt="Diagrammatic representation of the topographic features and age sequence controlling the vegetation on the raised-beach system">
+    <figcaption>
+        <strong>Fig. 11.11</strong> Diagrammatic representation of the topographic features and age sequence controlling the vegetation on the raised-beach system.
+    </figcaption>
+</figure>
+
+<p>The major edaphic changes during the successional sequence are a regular increase in elevation along the frontal ridge with corresponding increases of ridge height running inland, and a steady decline in the amount of bare ground. There is also a concurrent increase in the amount of surface peat accumulation (<a class="table-link" href="#fig-11-12">Fig. 11.12</a>).</p>
+
+<p>These edaphic changes both along the leading ridge as well as in the inland sequence are broadly reflected by the declining abundance of <em>Elymus arenarius</em>, the initial colonizer of coastal sand and shingle beach deposits around Hudson Bay, and a corresponding increase in the cover of <em>Dryas integrifolia</em>, one of the dominant species of mature lichen heaths, which are characteristic of the older beach ridges around Hudson Bay (Neal and Kershaw, 1973a and b; Kershaw and Rouse, 1973; Larson and Kershaw, 1974).</p>
+
+<p>However, in addition to the main age sequence, the ridge itself has a pronounced topographic profile which interacts markedly both with soil moisture as well as exposure and aspect (<a class="table-link" href="#fig-11-11">Fig. 11.11</a>). These topographic-vegetation relationships were visually evident in the field and the sampling design was stratified so that each major sample plot, \(\mathcal{A}1\)-K, and \(\mathcal{A}1\)-\(\mathcal{A}5\), was subdivided into a lower front, upper front. crestal, upper back, and lower back zone (see also discussion in Ch. 2, p. 29). The distribution throughout the successional sequence, and over the ridge profile, of a number of the more abundant indicator species is given in <a class="table-link" href="#fig-11-13">Fig. 11.13</a>. In addition to <em>Elymus arenarius</em> (<a class="table-link" href="#fig-11-13">Fig. 11.13</a>a) dominating the early phases of the succession, both <em>Hedysarum mackenzii</em> and <em>Saxifraga tricuspidata</em> (<a class="table-link" href="#fig-11-13">Fig. 11.13</a> b-c) occupy a crestal position and are very abundant in the early stages of colonisation along the frontal beach ridge. Similarly, they dominate the second ridge but decline rapidly further inland. <em>Dryas integrifolia</em> is a dominant species of the crestal zone of the older ridges together with <em>Alectoria ochroleuca</em> and a number of other lichen species (<a class="table-link" href="#fig-11-13">Fig. 11.13</a> d and f). In marked contrast <em>Salix reticulata</em> is dominant on the lower slopes of the beach ridge particularly in the later stages of succession (<a class="table-link" href="#fig-11-13">Fig. 11.13</a>e).</p>
+
+<p>Thus the second data set we use here (see also Appendix 8) has two clearly defined major sources of variation which can be identified. Alternatively they can also be expressed by a simple graphical presentation. Again the data set thus constitutes an ideal test for examining the efficiency and capabilities of different ordination methods, utilizing field data with a natural level of variability rather than a simulated data set as generally has been used previously (Austin and Noy-Meir, 1971; Gauch and Whittaker, 1976; Hill and Gauch, 1980; Gauch and Whittaker, 1981; Gauch <em>et al.</em>, 1981).</p>
+
+<figure class="figure-break" id="fig-11-12">
+    <img src="../images/Fig.11.12.jpg" alt="The major vegetational and edaphic characteristics of the successional sequence of the raised-beach">
+    <figcaption>
+        <strong>Fig. 11.12</strong> The major vegetational and edaphic characteristics of the successional sequence of the raised-beach. As the ridge becomes older the elevation increases. (a) The ground becomes increasingly covered by vegetation with a gradual accumulation of humus (b and c); and the percentage cover of <em>Elymus</em> decreases whilst that of <em>Dryas</em> increases (d and e). (From Pierce and Kershaw, 1976; courtesy of <em>Can.J. Bot.</em>)
+    </figcaption>
+</figure>
+
+<figure class="figure-break" id="fig-11-13">
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 15px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.13a.jpg" alt="Elymus arenarius percentage cover pattern">
+            <p><strong>(a)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.13b.jpg" alt="Saxifraga tricuspidata percentage cover pattern">
+            <p><strong>(b)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.13c.jpg" alt="Hedysarum mackenzii percentage cover pattern">
+            <p><strong>(c)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.13d.jpg" alt="Alectoria ochroleuca percentage cover pattern">
+            <p><strong>(d)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.13e.jpg" alt="Salix reticulata percentage cover pattern">
+            <p><strong>(e)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.13f.jpg" alt="Dryas integrifolia percentage cover pattern">
+            <p><strong>(f)</strong></p>
+        </div>
+    </div>
+    <figcaption>
+        <strong>Fig. 11.13</strong> The pattern of percentage cover in response to ridge topography and successional stage during the colonization of raised beaches. (a) <em>Elymus arenarius</em>; (b) <em>Saxifraga tricuspidata</em>; (c) <em>Hedysarum mackenzii</em>: (d) <em>Alectoria ochroleuca</em>; (e) <em>Salix reticulata</em>; (f) <em>Dryas integrifolia</em>. (See text.)
+    </figcaption>
+</figure>
+
+<p>Pierce and Kershaw (1976) used PCA to ordinate the primary samples at the plot level and showed a good correlation between the major successional sequence on the front ridge with the equivalent sequence running inland. This in turn closely matched the corresponding elevation data (<a class="table-link" href="#fig-11-14">Fig. 11.14</a>). However even at this basic plot level there is a pronounced arch to the ordination sequence. The full data set at the quadrat or at the transect level in fact was ordinated also using PCA but the information was so obscured by distortion that the analysis was abandoned. The full ordination of the transect data is however reproduced here (<a class="table-link" href="#fig-11-15">Fig. 11.15</a>), as percentage cover overlays on the plot ordination, for four species characteristic of both different phases of the succession as well as different locations on the ridge. Thus <em>Dryas integrifolia</em> and <em>Elymus arenarius</em> (<a class="table-link" href="#fig-11-15">Fig. 11.15</a>), indicative of the two ends of the major succession sequence, are generally loaded on Axis 1 but with an arch distortion. However, the ordination is far from the clear distribution that these two species actually have (compare <a class="table-link" href="#fig-11-12">Figs 11.12</a> and <a class="table-link" href="#fig-11-13">11.13</a> for example). Furthermore, the ordination when overlayed with <em>Hedysarum mackenzii</em>, an abundant species of the second phase of the succession of <em>Salix reticulata</em>, abundant on the lower slopes of the more mature sections of the ridge system (<a class="table-link" href="#fig-11-13">Fig. 11.13</a>), presents a completely obscure picture (<a class="table-link" href="#fig-11-15">Fig. 11.15</a>). In view of the distinct distribution of all of these species, readily displayed by even simple graphical methods, it was orginally disconcerting to apply PCA, a then widely accepted ordination technique, with such conspicuous lack of success.</p>
+
+<figure class="figure-break" id="fig-11-14">
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 15px;">
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.14a.jpg" alt="PCA ordination of sample plots A1-K and A1-A5">
+            <p><strong>(a)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.14b.jpg" alt="Overlay of relative elevations of the sample plots">
+            <p><strong>(b)</strong></p>
+        </div>
+    </div>
+    <figcaption>
+        <strong>Fig. 11.14</strong> (a) Ordination of sample plots A1-K and A1-A5 using PCA. The successional sequence along the front ridge as well as the inland sequence is ordinated well between Axes 1 and 2. (b) Overlay of the relative elevations of the sample plots again with both the ridge and inland sequences showing a close correspondence. (From Pierce and Kershaw, 1976; courtesy of <em>Can. J. Bot.</em>)
+    </figcaption>
+</figure>
+
+<figure class="figure-break" id="fig-11-15">
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 15px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.15a.jpg" alt="Elymus arenarius presence and absence overlay on the PCA ordination">
+            <p><strong>(a)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.15b.jpg" alt="Dryas integrifolia presence and absence overlay on the PCA ordination">
+            <p><strong>(b)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.15c.jpg" alt="Hedysarum mackenzii presence and absence overlay on the PCA ordination">
+            <p><strong>(c)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.11.15d.jpg" alt="Salix reticulata presence and absence overlay on the PCA ordination">
+            <p><strong>(d)</strong></p>
+        </div>
+    </div>
+    <figcaption>
+        <strong>Fig. 11.15</strong> Ordination using PCA of the individual topographic plots with the abundance values of (a) <em>Elymus arenarius</em>, (b) <em>Dryas integrifolia</em>, (c) <em>Hedysarum mackenzii</em>, and (d) <em>Salix reticulata</em>; overlayed as presence (+) or absence (o) values.
+    </figcaption>
+</figure>
+
+
+<div class="chapter-section">
+    <details class="section" id="chapter-11-discussion">
+        <summary>Discussion</summary>
+
+
+<p>Both data sets used here contain a continuous sequence of variation in response to a simple major gradient which approximates to linearity. Although it has been recommended that outliers should be deleted prior to an analysis, for an ordination to provide a satisfactory display of a data set, such an approach here would be indeed contrived although perhaps in the case of <em>Elymus arenarius</em> it could be justified. Certainly "arching is a widespread form of ordination distortion when PCA is used. Where a long sequence of species is involved the arching becomes extreme and interpretation of the third axis becomes tenuous indeed. When a second orthogonal set of variables is included as in the beach ridge data set (the ridge topography with its interaction with drainage, aspect, and exposure; environmental factors that are virtually independent of the age sequence) - the combined levels of distortion become excessive. It is in fact remarkable that the relatively simple salt marsh data set should be so poorly ordinated by PCA, especially when compared with the successful ordinations of the Nigerian data set, from a much larger geographical area (see <a class="table-link" href="#fig-10-18">Fig. 10.18</a>), or the lichen heath data, from the same raised-beach system (<a class="table-link" href="#fig-10-12">Fig. 10.12</a>). Certainly the beta diversity seems to be implicated but unfortunately this does not correlate necessarily with the size of the sampled area in question. Neither is it always apparent prior to an analysis particularly when the field personnel are inexperienced. As a result a modification of the ordination approach is desirable if not essential.</p>
+
+
+  </details>
+
+</div>
+
+       </details>
+
         <a class="back-to-top" href="#top">Back to top</a>
     </div>
 </main>
@@ -25,6 +387,7 @@
 <footer>
     <p>&copy; 2026 Quantitative and Dynamic Plant Ecology</p>
 </footer>
+
 
 </body>
 </html>
