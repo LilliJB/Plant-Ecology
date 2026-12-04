@@ -1,214 +1,945 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="https://jsdelivr.net" async></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chapter 12 - Quantitative and Dynamic Plant Ecology</title>
+    <title>Chapter 12 - Ordination Methods Ill Reciprocal Averaging, Detrended Correspondence Analysis and TWINSPAN
+</title>
     <link rel="stylesheet" href="../css/styles.css">
+
     <style>
-        #fig-10-1 {
-            max-width: 100%;
-            margin: 1.5rem 0;
-            overflow-x: auto; /* Safety fallback on tiny phone screens */
+        a.table-link {
+            color: #2f5d3a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a.table-link:hover {
+            color: #3d7349;
+            text-decoration: none;
         }
 
-        #fig-10-1 figcaption {
-            margin-bottom: 0.75rem;
-            font-size: 0.9rem;
-            line-height: 1.4;
+        details.section > summary {
+            font-size: 1.17em;
+            font-weight: bold;
+            color: #2f5d3a;
+            cursor: pointer;
+            margin: 1em 0 0.5em 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        details.section > summary::-webkit-details-marker {
+            display: none;
+        }
+        details.section > summary::after {
+            content: '▼';
+            font-size: 0.75em;
+            color: #2f5d3a;
+            transition: transform 0.2s;
+        }
+        details.section[open] > summary::after {
+            transform: rotate(180deg);
+        }
+        details.section > summary:hover {
+            color: #3d7349;
         }
 
-        #matrix-10-1 {
-            width: 100%;
-            table-layout: fixed;
+        .abc-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .abc-list li {
+            margin-bottom: 0.6em;
+        }
+
+        /* Data table for aligned values */
+        .data-table {
+            margin: 15px 0;
             border-collapse: collapse;
-            margin: 0;
+            font-size: 14px;
         }
-
-        #matrix-10-1 td {
-            border: 1px solid #999;
-            padding: 0;
+        .data-table td {
+            padding: 4px 10px;
             text-align: center;
-            vertical-align: middle;
-            aspect-ratio: 1 / 1;
-            font-size: clamp(6px, 0.75vw, 10px);
-            font-weight: bold;
-            line-height: 1;
-            letter-spacing: -0.5px;
-            overflow: hidden;
         }
 
-        #matrix-10-1 th {
-            border: none;
-            padding: 0 0 0 5px;
+        .data-table td.label {
             text-align: left;
-            vertical-align: middle;
-            font-weight: normal;
-            font-size: clamp(7px, 0.8vw, 11px);
-            line-height: 1;
-            white-space: nowrap;
-            overflow: visible; /* Lets upper-row names extend cleanly over empty space */
+            font-weight: bold;
+            padding-right: 15px;
         }
 
-        /* Subtle row highlight to make reading across the grid easier */
-        #matrix-10-1 tr:hover td {
-            background-color: #eef6ff;
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #acd8af;
         }
-        #matrix-10-1 tr:hover th {
-            font-weight: bold;
-            color: #0056b3;
+
+        svg {
+            width: 100%;
+            max-width: 1000px;
+            display: block;
+            margin: auto;
+        }
+
+        .box {
+            fill: #fff;
+            stroke: #333;
+            stroke-width: 0.8;
+        }
+
+        .label {
+            font-size: 13px;
+            text-anchor: middle;
+        }
+
+        .arr {
+            stroke: #333;
+            stroke-width: 1;
+            fill: none;
+            marker-end: url(#arrow);
         }
     </style>
 </head>
-<body id="top">
+
+<body>
 
 <nav>
     <a href="../index.html">Home</a>
     <a href="../Chapters.html">Chapters</a>
     <a href="../Data.html">Data</a>
+    <a href="../Index-page.html">Index</a>
 </nav>
 
 <main>
     <div class="chapter" id="chapter12">
-        <h2>Chapter 12: COMPUTER SIMULATION STUDIES</h2>
-        <p>General principles. General strategies. 1. Analog studies. 2. Digital strategies. Case studies. Discussion.</p>
+        <h2>Chapter 12: ORDINATION METHODS ILL RECIPROCAL AVERAGING, DETRENDED CORRESPONDENCE ANALYSIS AND TWINSPAN
+</h2>
+    
 
-        <figure class="figure-break" id="fig-10-1">
-            <figcaption><strong>Fig. 10.1</strong> Complete chi-square matrix for 99 <i>Juncus effusus</i> stands showing the positive and negative species relationships present. (From Agnew, 1961; courtesy of <em>J. Ecol.</em>)</figcaption>
-            <table id="matrix-10-1"></table>
-        </figure>
 
-        <script>
-          (function () {
-            const species = [
-              "<i>Angelica sylvestris</i>",
-              "<i>Agrostis stolonifera</i>",
-              "<i>A. tenuis</i>",
-              "<i>Anthoxanthum odoratum</i>",
-              "<i>Achillea ptarmica</i>",
-              "<i>Carex echinata</i>",
-              "<i>C. panicea</i>",
-              "<i>Carex</i> spp.",
-              "<i>Cirsium palustre</i>",
-              "<i>Deschampsia flexuosa</i>",
-              "<i>D. caespitosa</i>",
-              "<i>Epilobium palustre</i>",
-              "<i>Filipendula ulmaria</i>",
-              "<i>Festuca rubra</i>",
-              "<i>Galium hercynicum</i>",
-              "<i>G. uliginosum</i>",
-              "<i>Glyceria fluitans</i>",
-              "<i>Holcus mollis</i>",
-              "<i>H. lanatus</i>",
-              "<i>Hydrocotyle vulgaris</i>",
-              "<i>Juncus effusus</i> (cover values 4 and 5)",
-              "<i>J. acutiflorus</i>",
-              "<i>J. articulatus</i>",
-              "<i>Lolium perenne</i>",
-              "<i>Lotus uliginosus</i>",
-              "<i>Lychnis flos-cuculi</i>",
-              "<i>Mentha aquatica</i>",
-              "<i>Molinia caerulea</i>",
-              "<i>Potentilla erecta</i>",
-              "<i>P. palustris</i>",
-              "<i>Phleum pratense</i>",
-              "<i>Prunella vulgaris</i>",
-              "<i>Rumex acetosa</i>",
-              "<i>Ranunculus repens</i>",
-              "<i>R. flammula</i>",
-              "<i>Stellaria media</i>",
-              "<i>Succisa pratensis</i>",
-              "<i>Scutellaria minor</i>",
-              "<i>Senecio aquaticus</i>",
-              "<i>Trifolium repens</i>",
-              "<i>Viola palustris</i>",
-              "<i>Acrocladium cuspidatum</i>",
-              "<i>Aulacomnium palustre</i>",
-              "<i>Brachythecium rutabulum</i>",
-              "<i>Eurhynchium praelongum</i>",
-              "<i>Hylocomium splendens</i>",
-              "<i>Polytrichum commune</i>",
-              "<i>Pseudoscleropodium purum</i>",
-              "<i>Rhytidiadelphus squarrosus</i>",
-              "<i>Sphagnum palustre</i>",
-              "<i>Sphagnum recurvum</i>",
-              "<i>Sphagnum subsecundum</i>",
-              "<i>Lophocolea bidentata</i>"
-            ];
+<p>Although reciprocal averaging (RA) was originally developed by Hirschfeld (1935) and Fisher (1940), Hill (1973; 1974) as well as Gauch <em>et al.</em> (1977) then demonstrated its use as an ordination technique in plant ecology. Essentially it is also an eigen analysis and is thus related to PCA. Computational details are given by Hill (1973; 1979\), and are discussed in detail by Gauch (1982). As with PCA the axes extracted by RA have sequentially decreasing eigenvalues. Furthermore since the first axis maximizes the correlation between sample and species, both samples and species are ranked along the matrix diagonal. Gauch <em>et al.</em> (1977) have demonstrated very elegantly how a data matrix derived from a simulated coenocline with Gaussian species distributions, when arranged by its RA scores, recovers almost exactly the original coenocline data from the randomized data set (<a class="table-link" href="#fig-12-1">Fig. 12.1</a>). In contrast, the ordering achieved using PCA although revealing some of the structure of the coenocline is far from satisfactory (<a class="table-link" href="#fig-12-1">Fig. 12.1c</a>).</p>
 
-            // Non-empty cells stored as [rowIndex, colIndex, "value"] (0-indexed)
-            const values = [
-              [2, 1, "--"],
-              [6, 5, "+"],
-              [8, 3, "++"],
-              [11, 8, "+"],
-              [12, 0, "+"],
-              [13, 0, "+"], [13, 12, "+"],
-              [14, 9, "++"],
-              [15, 0, "+"], [15, 3, "++"], [15, 14, "-"],
-              [16, 5, "+"],
-              [19, 2, "+"], [19, 8, "++"], [19, 15, "++"],
-              [20, 11, "-"],
-              [21, 16, "++"], [21, 20, "--"],
-              [23, 20, "+"],
-              [24, 3, "++"], [24, 5, "+"], [24, 9, "++"], [24, 10, "-"], [24, 11, "++"], [24, 15, "--"], [24, 16, "++"], [24, 19, "++"],
-              [25, 16, "+"], [25, 24, "++"],
-              [26, 5, "++"], [26, 6, "+"], [26, 24, "++"],
-              [28, 27, "++"],
-              [29, 0, "+"], [29, 5, "+"], [29, 9, "++"], [29, 19, "+"], [29, 25, "++"], [29, 28, "++"],
-              [30, 3, "+"],
-              [31, 4, "+"],
-              [32, 31, "-"],
-              [33, 15, "++"], [33, 16, "++"], [33, 20, "+"], [33, 25, "+"], [33, 28, "--"], [33, 29, "--"],
-              [34, 20, "+"], [34, 24, "+"], [34, 33, "++"],
-              [35, 34, "+"],
-              [36, 0, "+"], [36, 5, "+"], [36, 15, "+"], [36, 27, "+"], [36, 29, "+"],
-              [37, 36, "++"],
-              [39, 12, "+"], [39, 23, "++"], [39, 29, "++"], [39, 30, "+"],
-              [40, 3, "+"], [40, 15, "+"], [40, 19, "+"], [40, 25, "++"], [40, 29, "+"], [40, 30, "++"],
-              [41, 36, "++"], [41, 40, "++"],
-              [42, 25, "++"], [42, 27, "++"], [42, 28, "+"], [42, 32, "+"],
-              [43, 41, "+"],
-              [46, 11, "++"], [46, 14, "+"],
-              [47, 17, "+"], [47, 18, "-"], [47, 46, "++"],
-              [48, 28, "++"], [48, 46, "++"], [48, 47, "++"],
-              [49, 47, "++"], [49, 48, "++"],
-              [50, 49, "+"],
-              [51, 39, "++"], [51, 46, "+"], [51, 49, "++"],
-              [52, 51, "++"]
-            ];
+<figure class="figure-break" id="fig-12-1">
+    <img src="../images/Fig.12.1.jpg" alt="Data matrix arranged randomly, by reciprocal averaging, and by principal components analysis">
+    <figcaption>
+        <strong>Fig. 12.1</strong> A primary data matrix of species-by-sample scores arranged at random (a), according to species and sample ordination values from reciprocal averaging (b), and values from centered, non-standardized principal components analysis (c). Note that RA arranges the matrix to concentrate higher values along the matrix diagonal. The data matrix is a simulated coenocline with Gaussian species distributions and a beta diversity of 5 HC having twenty species and twenty-four samples. Absence is indicated by a dash (-) and scores are rounded into ten equal classes marked '+ and '1' to '9'. (From Gauch <em>et al.</em>, 1977; courtesy of <em>The Journal of Ecology</em>.)
+    </figcaption>
+</figure>
 
-            const table = document.getElementById("matrix-10-1");
 
-            // 53 grid columns take 82%, and the 54th column (final label) gets 18%
-            const colgroup = document.createElement("colgroup");
-            for (let i = 0; i < species.length; i++) {
-              const col = document.createElement("col");
-              col.style.width = (82 / species.length) + "%";
-              colgroup.appendChild(col);
-            }
-            const lastCol = document.createElement("col");
-            lastCol.style.width = "18%";
-            colgroup.appendChild(lastCol);
-            table.appendChild(colgroup);
+<p>Gauch <em>et al.</em> (1977), and Gauch (1982) have concluded that in most cases RA is superior to PCA and although some arch-distortion is always present, the marked involutions sometimes induced by PCA are absent, and as a result interpretation at the ecological level is considerably more straightforward. The most serious problem associated with arch distortion however is that the extent of arching may exceed the eigenvalue of a secondary environmental gradient. Put more simply, the arch may be interpreted by the analysis as an additional set of ecological variations and as a result primary and secondary environmental gradients may be ordinated on axes 1 and 3 or 2 and 3, rather than on 1 and 2. With more complex data sets the relevant axes which are ecologically meaningfull may in fact be contained amongst even higher dimensions and it becomes difficult to distinguish mathematical artifacts from ecological meaning. An additional problem with RA, and direct consequence of the arch-distortion, is the compression of samples at the two ends of the first axis which should correspond to a simple linear coenocline. This is illustrated in <a class="table-link" href="#fig-12-2">Fig. 12.2</a> where compression of the first axis ends coupled to the arch distortion, produces a marked degree of non-uniformity when the samples are ordinated along axis 1. As a result, RA can induce an uncontrolled degree of apparent sample dissimilarity along each axis.</p>
 
-            // Map coordinates for O(1) lookup
-            const lookup = new Map(values.map(([r, c, val]) => [`${r},${c}`, val]));
-            const tbody = table.createTBody();
+<p>The extent of these problems is very clearly illustrated in our two test data sets from the Pen Island salt marsh and raised-beach systems.</p>
 
-            species.forEach((name, r) => {
-              const tr = tbody.insertRow();
-              for (let c = 0; c <= r; c++) {
-                const td = tr.insertCell();
-                const val = lookup.get(`${r},${c}`);
-                if (val) td.textContent = val;
-              }
-              const th = document.createElement("th");
-              th.innerHTML = name;
-              tr.appendChild(th);
-            });
-          })();
-        </script>
+<figure class="figure-break" id="fig-12-2">
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 15px;">
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.2a.jpg" alt="Reciprocal averaging ordination using axes 1 and 2, showing arch distortion">
+            <p><strong>(a)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.2b.jpg" alt="Reciprocal averaging ordination using axis 1, showing compression at both ends">
+            <p><strong>(b)</strong></p>
+        </div>
+    </div>
+    <figcaption>
+        <strong>Fig. 12.2</strong> Ordination of 18 regularly spaced samples using reciprocal averaging, The arch distortion is clearly evident in the ordination using axes 1 and 2 (a), whilst the compression of the two ends is quite marked in the ordination simply using axis 1 (b). (from Gauch, 1982; courtesy of Cambridge University Press.)
+    </figcaption>
+</figure>
+
+
+<div class="chapter-section">
+   <details class="section" id="Ordination-of-the-salt-marsh-and-raised-beach-data-using-reciprocal-averaging">
+    <summary>Ordination of the salt marsh and raised-beach data using reciprocal averaging    </summary>
+
+
+
+<p>The full analysis of the salt marsh data using RA for the first three axes is given in <a class="table-link" href="#fig-12-3">Fig. 12.3</a>. Although the sample sequence 1 to 145 is recovered very well and displayed along axis 1, the arch distortion is quite marked. Furthermore, the compression of samples ranges from extreme at the bottom end of the marsh with an apparent 'stretching' at the top of the marsh. However, and rather more significantly, there is evidence of an increasing degree of distortion of this arch leading to a complete involution of the sequence when displayed between axes 2 and 3. Although the sequence of eigen-values (0.7730, 0.6260, 0.4669) does suggest that the major part of the sample variance is related to axis 2, it also points to potential interpretative problems when several higher order axes are essential for more complex data sets. Our simple but natural field data set thus points to some inherent problems in ordinations using RA, especially when the full data set is used, without any subjective editing. The actual salt marsh quadrat sequence however is recovered very effectively.</p>
+
+<figure class="figure-break" id="fig-12-3">
+    <img src="../images/Fig.12.3.jpg" alt="Plot ordination using reciprocal averaging of the salt marsh data set">
+    <figcaption>
+        <strong>Fig. 12.3</strong> Plot ordination using reciprocal averaging of the salt marsh data set. The arch is heavily distorted into a convolution when a third axis is used and the compression of sample points as the lower end of the marsh contrast with an apparent 'stretching' of the sample points at the top of the marsh.
+    </figcaption>
+</figure>
+
+<p>The RA ordination of the raised-beach data set however does provide a considerable improvement over the corresponding analysis using PCA. The overlays of <em>Elymus arenarius</em>, <em>Hedysarum mackenzii</em>, <em>Salix reticulata</em> and <em>Dryas integrifolia</em> are given in <a class="table-link" href="#fig-12-4">Figs 12.4</a> and <a class="table-link" href="#fig-12-5">12.5</a> and are summarized in <a class="table-link" href="#fig-12-6">Fig. 12.6</a>. The major succession sequence is largely correlated with the first axis with <em>Elymus arenarius</em> having low and <em>Dryas integrifolia</em> high loadings on axis 1. The ordination on axes 1 and 3 reflects again the arch distortion, the true ordination of the secondary (topographic) ecological gradients being contained between axes 2 and 3. Thus the crestal samples dominated by <em>Dryas integrifolia</em> in the older and <em>Hedysarum mackenzi</em> in the younger parts of the ridge system, together with the plots sampled on the lower slopes dominated by <em>Salix reticulata</em> on the old and <em>Elymus arenarius</em> on the young ridge sections, are very clearly ordinated.</p>
+
+<figure class="figure-break" id="fig-12-4">
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 15px;">
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.4a.jpg" alt="Reciprocal averaging ordination with Elymus arenarius presence and absence overlay">
+            <p><strong>(a)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.4b.jpg" alt="Reciprocal averaging ordination with Dryas integrifolia presence and absence overlay">
+            <p><strong>(b)</strong></p>
+        </div>
+    </div>
+    <figcaption>
+        <strong>Fig. 12.4</strong> Ordination of the beach ridge data set using reciprocal averaging with presence (•) and absence (o) overlayed for <strong>(a)</strong> <em>Elymus arenarius</em> and <strong>(b)</strong> <em>Dryas integrifolia</em>.
+    </figcaption>
+</figure>
+
+<p>It is concluded that both the salt marsh and the beach ridge data support the findings of Gauch <em>et al.</em> (1977) which were subsequently amplified by Gauch (1982), pointing to a number of problems still inherent in RA as an ordination technique, although at the same time it does provide a method that is a considerable improvement on PCA. Thus, although when the salt marsh data were ordinated using PCA the results were severely distorted, the actual linear sequence was still reasonably clear. The corresponding ordination using RA however contained considerably less distortion and was as a result much more clear cut. In contrast, the beach-ridge data containing a single major successional sequence together with an orthogonal secondary topographic sequence was very poorly ordinated by PCA but very clearly using RA. Thus RA provided a much more reliable method of displaying the ecological information in the ridge data as well as recovering fairly exactly actual sample sequences in the linear gradient of the salt marsh. Although some residual distortion is still present, more seriously it is impossible to predict which particular axis pair or pairs carry meaningful ecological information.</p>
+
+<figure class="figure-break" id="fig-12-5">
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 15px;">
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.5a.jpg" alt="Reciprocal averaging ordination with Hedysarum mackenzii presence and absence overlay">
+            <p><strong>(a)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.5b.jpg" alt="Reciprocal averaging ordination with Salix reticulata presence and absence overlay">
+            <p><strong>(b)</strong></p>
+        </div>
+    </div>
+    <figcaption>
+        <strong>Fig. 12.5</strong> Ordination of the beach ridge data set using reciprocal averaging with presence +) and absence (o) overlayed for <strong>(a)</strong> <em>Hedysarum mackenzii</em> and <strong>(b)</strong> <em>Salix reticulata</em>.
+    </figcaption>
+</figure>
+
+</div>
+<div class="chapter-section">
+    <details class="section" id="Detrended-correspondence-analysis">
+        <summary>Detrended correspondence analysis</summary>
+
+
+<p>In complex and extensive data sets it is usually difficult enough to interpret the axes of an ordination in terms of environmental criteria without the added difficulty of first identifying which specific axes actually carry the meaningful information, The disadvantage of arching and the potential postponement of real ecological relationships to undefinable higher order axes, is accordingly quite a serious problem. Similarly, the inability of RA to preserve and recover ecological distance between adjacent pairs of closely similar quadrats in quite specific parts of an ordination, but not in others, also seriously detracts from its use in unknown ecological situations. Hill and Gauch (1980), Gauch (1982) have examined these problems and have proposed an alternative analysis, detrended correspondence analysis (DCA), which eliminates the arch effect by adjusting loadings on the second axis to a zero mean value within predefined segments of axis 1(<a class="table-link" href="#fig-12-7">Fig. 12.7</a>).</p>
+
+<p>Although the actual method of computation is rather more complex than <a class="table-link" href="#fig-12-7">Fig. 12.7</a> might suggest, the details do not concern us here, but can be obtained from Hill (1979a) and Hill and Gauch (1980).</p>
+
+<figure class="figure-break" id="fig-12-6">
+    <img src="../images/Fig.12.6.jpg" alt="Summary of the plot ordination of the raised beach data set using reciprocal averaging">
+    <figcaption>
+        <strong>Fig. 12.6</strong> Summary of the plot ordination of the raised beach data set using reciprocal averaging.
+    </figcaption>
+</figure>
+
+<figure class="figure-break" id="fig-12-7">
+  <svg viewBox="0 0 560 280" style="max-width: 650px; background: #fff; border: 1px solid #ccc; padding: 10px;">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#222"/>
+      </marker>
+    </defs>
+
+    <!-- Y-axis label & upward arrow -->
+    <text x="28" y="125" transform="rotate(-90 28 125)" text-anchor="middle" font-size="13" fill="#222">
+      Trial vector for Axis 2
+    </text>
+    <line x1="28" y1="55" x2="28" y2="25" stroke="#222" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+    <!-- Main plot frame (5 equal segments across Axis 1) -->
+    <rect x="65" y="15" width="465" height="215" fill="none" stroke="#222" stroke-width="1.2"/>
+
+    <!-- Vertical segment dividers -->
+    <line x1="158" y1="15" x2="158" y2="230" stroke="#222" stroke-width="1"/>
+    <line x1="251" y1="15" x2="251" y2="230" stroke="#222" stroke-width="1"/>
+    <line x1="344" y1="15" x2="344" y2="230" stroke="#222" stroke-width="1"/>
+    <line x1="437" y1="15" x2="437" y2="230" stroke="#222" stroke-width="1"/>
+
+    <!-- Horizontal baseline (segment mean = 0) -->
+    <line x1="65" y1="175" x2="530" y2="175" stroke="#222" stroke-width="1.1"/>
+
+    <!-- Initial trial positions (×) -->
+    <g font-size="13" text-anchor="middle" dominant-baseline="central" fill="#222">
+      <!-- Segment 1 -->
+      <text x="86" y="140">×</text>
+      <text x="93" y="118">×</text>
+      <text x="110" y="96">×</text>
+      <text x="112" y="118">×</text>
+      <text x="135" y="118">×</text>
+      <!-- Segment 2 -->
+      <text x="168" y="118">×</text>
+      <text x="182" y="62">×</text>
+      <text x="206" y="45">×</text>
+      <text x="228" y="62">×</text>
+      <!-- Segment 3 -->
+      <text x="276" y="62">×</text>
+      <text x="302" y="45">×</text>
+      <text x="323" y="28">×</text>
+      <text x="325" y="62">×</text>
+      <!-- Segment 4 -->
+      <text x="366" y="45">×</text>
+      <text x="392" y="62">×</text>
+      <text x="415" y="82">×</text>
+      <!-- Segment 5 -->
+      <text x="459" y="96">×</text>
+      <text x="482" y="96">×</text>
+      <text x="482" y="138">×</text>
+      <text x="506" y="118">×</text>
+    </g>
+
+    <!-- Adjusted positions (●) -->
+    <g fill="#222">
+      <!-- Segment 1 -->
+      <circle cx="86" cy="196" r="3.5"/>
+      <circle cx="93" cy="175" r="3.5"/>
+      <circle cx="110" cy="156" r="3.5"/>
+      <circle cx="112" cy="175" r="3.5"/>
+      <circle cx="135" cy="175" r="3.5"/>
+      <!-- Segment 2 -->
+      <circle cx="168" cy="222" r="3.5"/>
+      <circle cx="182" cy="166" r="3.5"/>
+      <circle cx="206" cy="147" r="3.5"/>
+      <circle cx="228" cy="166" r="3.5"/>
+      <!-- Segment 3 -->
+      <circle cx="276" cy="189" r="3.5"/>
+      <circle cx="302" cy="170" r="3.5"/>
+      <circle cx="323" cy="151" r="3.5"/>
+      <circle cx="325" cy="189" r="3.5"/>
+      <!-- Segment 4 -->
+      <circle cx="366" cy="156" r="3.5"/>
+      <circle cx="392" cy="175" r="3.5"/>
+      <circle cx="415" cy="196" r="3.5"/>
+      <!-- Segment 5 -->
+      <circle cx="459" cy="160" r="3.5"/>
+      <circle cx="482" cy="160" r="3.5"/>
+      <circle cx="482" cy="200" r="3.5"/>
+      <circle cx="506" cy="180" r="3.5"/>
+    </g>
+
+    <!-- X-axis label & rightward arrow -->
+    <text x="275" y="255" text-anchor="middle" font-size="13" fill="#222">Axis 1</text>
+    <line x1="298" y1="251" x2="338" y2="251" stroke="#222" stroke-width="1.2" marker-end="url(#arrow)"/>
+  </svg>
+
+  <figcaption>
+    <strong>Fig. 12.7</strong> Method of detrending used in detrended correspondence analysis. &times; = initial trial positions on second axis; &#9679; = adjusted positions on second axis. (From Hill and Gauch, 1980; courtesy of <em>Vegetatio</em>.)
+  </figcaption>
+</figure>
+
+
+
+<p>The results of the DCA analysis of the salt marsh data using the Fortran program provided by Hill (1979a, DECORANA) are given in <a class="table-link" href="#fig-12-8">Fig. 12.8</a>. The ordination is displayed on axes 1 and 2 and has been overlayed with the occurrences of <em>Puccinellia phryganodes</em>, <em>Carex subspathacea</em>, <em>Calamagrostis neglecta</em>, and <em>Carex aquatilis</em>. The arch distortion has very effectively been removed, the linear sequence efficiently recovered, but of particular interest the ordination also now clearly separates the salt pan quadrats of the lower marsh dominated by <em>Senecio congestus</em> and <em>Hippurus vulgaris</em> (<a class="table-link" href="#fig-12-9">Fig. 12.9</a>) as a distinct group. The initial topographic variation in the lower marsh develops in response to the mechanical action of pack-ice at high tide during the early summer. Under strong tidal action pieces of ice regularly scour the mud surface of the tidal flats creating shallow depressions or conversely 'bulldozing' mud into small mounds with the leading edge of the ice. The slight mounds are rapidly colonized by <em>Puccinellia phyryganodes</em> whilst the incipient pans are finally vegetated higher in the marsh by a number of characteristic species, notably <em>Senecio congestus</em> and <em>Hippurus vulgaris</em>. All the previous data analyses simply identify these species as typical plants of the lower marsh without any indication of their very specific ecology. It is indicative of the powerful attributes of DCA that the analysis does ordinate these plots on a separate axis (see Looney and Kershaw, 1985, for further discussion and the classification of the data by TWINSPAN. Also see below and <a class="table-link" href="#fig-12-10">Fig. 12.10</a>).</p>
+
+<figure class="figure-break" id="fig-12-8">
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 15px;">
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.8a.jpg" alt="Salt marsh DCA ordination with Puccinellia phryganodes presence and absence overlay">
+            <p><strong>(a)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.8b.jpg" alt="Salt marsh DCA ordination with Carex subspathacea presence and absence overlay">
+            <p><strong>(b)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.8c.jpg" alt="Salt marsh DCA ordination with Calamagrostis neglecta presence and absence overlay">
+            <p><strong>(c)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.8d.jpg" alt="Salt marsh DCA ordination with Carex aquatilis presence and absence overlay">
+            <p><strong>(d)</strong></p>
+        </div>
+    </div>
+    <figcaption>
+        <strong>Fig. 12.8</strong> Ordination of the salt marsh data set using detrended correspondence analysis with overlays of presence (•) and absence (o) data for <strong>(a)</strong> <em>Puccinellia phryganodes</em>; <strong>(b)</strong> <em>Carex subspathacea</em>; <strong>(c)</strong> <em>Calamagrostis neglecta</em>; and <strong>(d)</strong> <em>Carex aquatilis</em>.
+    </figcaption>
+</figure>
+
+<p>The corresponding DCA analysis of the raised-beach data set is equally satisfactory (see <a class="table-link" href="#fig-12-11">Fig. 12.11</a>). The primary variance reflecting the age sequence of the beachridge system is ordinated almost linearly along axis 1, with the secondary variance due to the topographic ridge profile appearing correctly on axis 2. It is particularly satisfying to see that the full successional sequence is effectively displayed, including the quadrats dominated almost exclusively by <em>Elymus arenarius</em> which are floristically very distinct from the remaining quadrats. Thus Gauch (1982) has emphasized how both 'outliers' and 'noise' in a data set can limit the success of an ordination and equivalent comments have been made above in relation to component analysis (p. 200). It is perhaps reasonable to reject from a data set rare species which contribute largely to noise, the common species carrying the ecological information. However, in some situations, 'outliers' in a mathematical sense can be an integral part of the data set, as in our example here, and it is unfortunate if the quadrats in question are isolated from the remainder of the data. It is encouraging that DCA seems to be sufficiently robust for the <em>Elymus</em> plots in the ridge data to be satisfactorily incorporated in the ordination of the complete data set. It remains to be seen after more extensive use of DCA whether this conclusion is substantiated. DCA also ordinates both the age and topographic sequences very satisfactorily on the first two axes, eliminating the difficulty experienced with RA, in determining which axis pairs carry the required ecological information rather than its distortion.</p>
+
+<figure class="figure-break" id="fig-12-9">
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 15px;">
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.9a.jpg" alt="Salt marsh DCA ordination with Senecio congestus presence and absence overlay">
+            <p><strong>(a)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.9b.jpg" alt="Salt marsh DCA ordination with Hippurus vulgaris presence and absence overlay">
+            <p><strong>(b)</strong></p>
+        </div>
+    </div>
+    <figcaption>
+        <strong>Fig. 12.9</strong> Ordination of the salt marsh data set using detrended correspondence analysis with overlays of presence (») and absence (o) data for <strong>(a)</strong> <em>Senecio congestus</em>; and <strong>(b)</strong> <em>Hippurus vulgaris</em>.
+    </figcaption>
+</figure>
+
+
+<figure class="figure-break" id="fig-12-10">
+    <img src="../images/Fig.12.10.jpg" alt="Ordination of the salt marsh data set using detrended correspondence analysis with TWINSPAN groupings overlaid">
+    <figcaption>
+        <strong>Fig. 12.10</strong> Ordination of the salt marsh data set using detrended correspondence analysis with TWINSPAN Groupings A-J overlayed (see <a class="table-link" href="#table-12-1">Table 12.1</a>).
+    </figcaption>
+</figure>
+
+<figure class="figure-break" id="fig-12-11">
+    <img src="../images/Fig.12.11.jpg" alt="Ordination of the raised-beach data set using detrended correspondence analysis with TWINSPAN groupings overlaid">
+    <figcaption>
+        <strong>Fig. 12.11</strong> Ordination of the raised-beach data set using detrended correspondence analysis with TWINSPAN groupings A-G overlayed (see <a class="table-link" href="#table-12-2">Table 12.2</a>).
+    </figcaption>
+</figure>
+
+</div>
+<div class="chapter-section">
+    <details class="section" id="TWINSPAN-two-way-indicator-species-analysis">
+        <summary>TWINSPAN - two-way indicator species analysis
+</summary>
+
+
+
+<p>The use of <em>polythetic</em> divisive methods, however appropriate ecologically in their use of several species to delimit groupings, rapidly become impractical as a result of the excessive computing levels involved. Similar difficulties are equally inherent in some of the clustering methods that have been used where similarities <em>between</em> quadrats are emphasized. However, it is with these latter methods where the two apparently distinct approaches of classification on the one hand, contrasting with 'rigid' alternative, ordination, finally merge together. There has been considerable discussion over the last decade as to the most appropriate analysis in a specific situation, classification or ordination (see discussions for example in Greig-Smith (1980; 1983). Gauch (1982) very pungently focuses on the problem and emphasizes however useful classification units are, variation in vegetation is most usually, if not always, continuous. As a result, rather arbitrary divisions are imposed on essentially continuous data. In essence, however, an ordination displays also the samples contained in each plant association and this is quite evident in <a class="table-link" href="#fig-10-12">Figs 10.12</a> and <a class="table-link" href="#fig-10-18">10.18</a> above (p. 202) where intermediates were largely eliminated during the sampling. Thus with the current conclusion that classification and ordination methods are quite compatible techniques we concur with Gauch (1982) that there is little to be gained in the use of complex polythetic agglomerative techniques except perhaps in special circumstances. Rather, we recommend either a direct Braun Blanquet phytosociological approach using computer assistance, for example TABORD (Maarel <em>et al.</em>, 1978; Maarel, 1982), or perhaps more constructively, ordination using DCA coupled to the ingenious approach Two-way Indicator Species Analysis (TWINSPAN), which delimits associations very successfully (Hill, 1979<em>b</em>).</p>
+
+<p>TWINSPAN essentially recognises the power and efficiency of RA for establishing the major variation in a data set and utilises such an analysis to divide the data into two groups. Each of these two groups is then re-analysed and further divisions subsequently made in the same way. Recognition of the final levels of subdivision inevitably rest on the decision of the investigator. Hill has also recognized that a single species may in fact display quite different but very characteristic information at different abundance levels in a number of plant associations. As a result Hill (1979b) introduces the term 'pseudospecies' where a species at different levels of abundance is designated as having <em>differential indicator values</em>. This information is utilized in TWINSPAN and as a result very effectively overcomes the problem that species abundances as well as the <em>specific composition</em> of an association is important. The reader is referred to Hill (1979<em>b</em>) and Gauch (1982) for a more detailed discussion of the actual method</p>
+
+<p>The analysis of the salt marsh data set (Appendix 7) using TWINSPAN is given in <a class="table-link" href="#table-12-1">Table 12.1</a> in the form of the actual (slightly modified) computer print-out. The numbers in the body of the table represent the pseudospecies, scaled at levels 0 (blank), 3, 4 and 5 which are thus equivalent to 0, 5, 10 and 20% frequency respectively. At the bottom of the table, the hierarchical divisions are based each time on RA, and are denoted by contrasted 0-1 groupings. Thus the primary split is between quadrats 74 and 41, numbered vertically along the top of the table, which essentially divides the lower marsh (low numbers) dominated by <em>Puccinellia phryganodes</em> from the middle and upper (fresh water) marsh (high numbers). Sequential division within the two primary groups are similarly indicated by blocks of 0s or 1s in successive lines at the bottom of the table. The divisions have been continued for 6 successive levels, the standard outer limits recommended for most data sets (Hill 1979b). However the final decision as to where to halt division or conversely what constitutes an ecologically meaningful level of sub-groupings, is usually entirely a subjective decision despite a number of attempts to develop objective tests. Numerous rules for halting hierarchical classification have been proposed (Popma <em>et al.</em>, 1983; Hill, 1979<em>b</em>; Gauch and Whittaker, 1981; Gates and Hansell, 1983) but in the final analysis the decision rests with the field observer as to what does or does not constitute ecological 'sense'. However, if the associations are then re-examined in the context of the corresponding DCA ordination, it becomes fairly straightforward to eliminate the doubtful groupings. Thus in the salt marsh data set, 10 plant associations (\(\mathcal{A}\)-\(\mathcal{J}\)) initially are recognized which also correlate with some topographic feature or position on the marsh. Furthermore when these 10 associations are then superimposed on the DCA ordination <em>the clarity of the groupings is essentially maintained</em>. The ordination showing the TWINSPAN groupings is given in <a class="table-link" href="#fig-12-10">Fig. 12.10</a> and <em>objectively substantiates</em> the reasonable nature of these groupings derived by the first 2, 3 or 4 hierarchical divisions. Thus the lower marsh salt pans are quite distinct entities and readily identified by the presence of <em>Hippurus</em>, <em>Triglochin</em> and/or <em>Senecio</em> (Association \(\mathcal{A}\)). Associations \(\mathcal{B}\) and \(\mathcal{C}\), or the lower salt marsh, with discontinuous and continuous plant cover respectively are also clear cut and call for little comment. Association \(\mathcal{D}\) however forms a distinct grouping which is particularly evident in DCA ordination, but which had previously been entirely overlooked both in the original discussion of the salt marsh data (Kershaw, 1976) as well as by the PCA and RA ordinations. These quadrats occur on the slight mounds left on the salt marsh by ice scour with <em>Festuca</em> and <em>Potentilla</em> present as characteristic species. Associations \(\mathcal{F}\) and \(\mathcal{E}\) represent the general middle marsh containing old salt pans (\(\mathcal{E}\)) with <em>Hippurus</em>, and notably <em>Carex glareosa</em> interspersed through the <em>Calamagrositis</em>, <em>Stellaria</em>, <em>Carex subspathacea</em> association (\(\mathcal{F}\)). \(\mathcal{G}\)-\(\mathcal{I}\) forms the fresh-water marsh groupings where the permafrost melt-water emerges below the first beach ridge and which are dominated sequentially by <em>Carex aquatilis</em> and <em>Saxifraga</em> (1): <em>Carex diandra</em>, <em>Calamagrostis</em> and <em>Eriophorum</em> (\(\mathcal{H}\)); and <em>Carex glareosum</em>, <em>Eriophorum</em>, <em>Calamagrostis</em> (\(\mathcal{G}\)). The final association \(\mathcal{J}\) is indicative of the moss/permafrost hummocks immediately below the raised beach and characterized by <em>Salix</em> and <em>Aulacomnium</em>.</p>
+
+<style>
+  #table-12-1 {
+    max-width: 100%;
+    margin: 1.5rem 0;
+  }
+
+  #table-12-1 figcaption {
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  #table-12-1 .table-container {
+    max-width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border-top: 2px solid #222;
+    border-bottom: 2px solid #222;
+    padding: 6px;
+  }
+
+  #twinspan-12-1 {
+    border-collapse: collapse;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    line-height: 1.15;
+    color: #111;
+    background: #fff;
+  }
+
+  #twinspan-12-1 th,
+  #twinspan-12-1 td {
+    padding: 1px 1.5px;
+    text-align: center;
+    border: none;
+    color: #111 !important;
+  }
+
+  /* Left-aligned 8-letter species abbreviation column */
+  #twinspan-12-1 td.sp-code,
+  #twinspan-12-1 th.sp-code {
+    text-align: left;
+    padding-right: 12px;
+    white-space: nowrap;
+    font-weight: normal;
+  }
+
+  /* Association letters (J -> A) */
+  #twinspan-12-1 tr.assoc-row th {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    padding-bottom: 6px;
+  }
+
+  /* Vertical stand numbers */
+  #twinspan-12-1 tr.stand-header th {
+    font-weight: normal;
+    padding: 0 1px;
+  }
+  #twinspan-12-1 tr.stand-header.last-digit th {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #999;
+  }
+
+  /* Group spacing between species blocks */
+  #twinspan-12-1 tr.block-gap td {
+    padding-top: 8px;
+  }
+
+  /* Bottom TWINSPAN binary classification rows */
+  #twinspan-12-1 tr.binary-row:first-of-type td {
+    padding-top: 8px;
+    border-top: 1px solid #999;
+  }
+
+  /* Vertical column hover guide */
+  #twinspan-12-1 td.col-hover,
+  #twinspan-12-1 th.col-hover {
+    background-color: #dfeee1 !important;
+  }
+</style>
+
+<figure class="figure-break" id="table-12-1">
+  <figcaption>
+    <strong>Table 12.1.</strong> The plant associations A&ndash;J delimited by TWINSPAN (see text). Species abbreviations are listed in Appendix 7.2.
+  </figcaption>
+
+  <div class="table-container">
+    <table id="twinspan-12-1"></table>
+  </div>
+</figure>
+
+<script>
+  (function () {
+    // 1. Association letters aligned above their respective stand clusters (104 columns)
+    const assocRow =
+      "J   I       H           G               F               E       D     C           B               A     ";
+
+    // 2. Three-digit stand numbers read vertically (top digit, middle digit, bottom digit)
+    const standDigits = [
+      "           1111 111111 1111111111111111                                  1111 1111111111111111           ",
+      "4444 43334 2212313302222223333 010001011111 990001889999908866667777 889967777888977 4444 233244233444 22   11   1111112222223333 555563455555666",
+      "1234 57890 45824956301367890123 825690734567 79024168901345135024780168 476892579012234 1569 7016488289037 032376968134578124593467 5678152024913356"
+    ];
+
+    // 3. Species rows: [ "GENU SPEC", "exact 104-char string with spaces for empty cells", isNewBlock ]
+    const speciesRows = [
+      // Top half - Block 1
+      ["PALU SQUA", " 545 55 4                                                                                               ", true],
+      ["SALI CORD", " 445                                                                                                    ", false],
+
+      // Top half - Block 2
+      ["SALI CAND", " 5554 5  3                                                                                              ", true],
+      ["POTE PALU", " 53  5                           4 5                                                                    ", false],
+
+      // Top half - Block 3
+      ["CARE AQUA", " 5553 55455    45   553  5 555                                                                          ", true],
+      ["CARE RARI", " 4    555                  5                                                                            ", false],
+
+      // Top half - Block 4
+      ["AULA PALU", " 4 55     55                                                                                            ", true],
+      ["RANU PALA", "      5            4                                                                                    ", false],
+
+      // Top half - Block 5
+      ["SAXI HIRC", " 5 4 45555  4 5355      4                3                                                              ", true],
+      ["SCOR SCOR", "     555 3 45555545  55    5 4     55 5     5                                                           ", false],
+      ["CARE DIAN", "         45  3534354555  53 54535  4 3343 4                                                             ", false],
+      ["ERIO RUSS", "   5    5335 5553555555555555555 355455455555 3 455        33         5                                 ", false],
+      ["CALL GIGA", "        55554  55545535555555555 3355 5554   5         5                                                ", false],
+      ["DREP FLUI", "     3       5              3 53     4                                                                  ", false],
+
+      // Top half - Block 6
+      ["ARCT FULV", "   3      43 555 55 553     5     5 5555        5   5 3        553      55                              ", true],
+      ["CARE SALI", "          5 55                    553                                                                   ", false],
+      ["ERIO ANGU", "          3                 5     343                                                                   ", false],
+      ["RANU GMEL", "                                     3                                                                  ", false],
+      ["UTRI INTE", "                               3   4 33                                                                 ", false],
+      ["PEDI SP  ", "              3  5 53 553        55554                                                                  ", false],
+
+      // Top half - Block 7
+      ["DREP UNCI", "                           45        5     3 3                                                          ", true],
+      ["CARD PRAT", "          555555 5555555555555 555555555555 555555455555535555      4 35                                ", false],
+      ["CALA NEGL", " 3     33 555555 5555555555555 555555555555 555555555555555454  45 5355 3  3 55                         ", false],
+      ["EPIL PALU", " 3        443433335555445555 3   43 354 33 555545554 355 53555555 5  3 5 43 55                          ", false],
+      ["DREP REVO", "                                        5     3                  5    4    4                            ", false],
+      ["DREP ADUN", "                            5      3 3 44 3                                                             ", false],
+
+      // Bottom half - Block 8
+      ["STEL CRAS", "      33  3455 5455555544 33 53553553355 555355555555 555555555555 5 353555555 3 5                      ", true],
+      ["CAMP STEL", "                                      5  54 3 4  345    5535                                            ", false],
+      ["CICU VIRO", "                              3     3433                                                                ", false],
+      ["GALI SR  ", "                         3         355 5    5533                                                        ", false],
+      ["CARE GLAR", "                          4 3 3553555 3  3 5554 55 55     5555555555555                               55", false],
+      ["ATRI GLAB", "                          55 3      555 555555553     53 54                     4  3 3                  ", false],
+      ["DUPO FISH", "                                     3   5555533  555555555555  3  55 55554355   5               434    55", false],
+      ["MNIU CINC", "                                         4  3  3      3                          5                      ", false],
+      ["BRYU PSEU", "  3 33  4335     5     3     5            55 4   333 3 55 5  3            353                           ", false],
+      ["DREP EXAM", "                             5        5555 55 44555555353 555 55555555555554 555                        ", false],
+      ["CARE SUBS", "           55 5 53 5353533 5555455 355 555555555555 555555555555 545554 55555   5555 555555555555      55555 55555555533 53", false],
+      ["FEST RUBR", "                                             5    55555555      5 3     5555 454                        ", false],
+      ["HIPP VULG", "                                                             3 5 5 3553355                        3 535555555", false],
+      ["PUCC PHRY", "                                                                        5555 555555555555 55333344555555555555555 5555555555 554", false],
+      ["MNIU PUNC", "           5                                              3             5544                            ", false],
+      ["STEL HUMI", "                                                    553                 555  555455535355 3              ", false],
+      ["POTE EGED", "                                                     5                  455  5                          ", false],
+      ["TRIG PALU", "                               4 3        33  33               34           534555               55535 355355 545", false],
+      ["RANU HYPE", "                                                                                                   3    ", false],
+      ["SENE CONG", "                                     5                         3533                              553553 33455 555", false]
+    ];
+
+   // 4. Bottom TWINSPAN binary classification rows
+    const binaryRows = [
+      "0000 00000 0000000000000000000 000000000000 000000000000000000000000 000000000000000 1111 1111111111111 11   11   1111111111111111 111111111111111",
+      "0000 00000 1111111111111111111 111111111111 111111111111111111111111 111111111111111 0000 0000000000000 11   11   1111111111111111 111111111111111",
+      "0000 11111 0000000000000000000 000000000000 111111111111111111111111 111111111111111 0000 0000000000000 11   11   1111111111111111 000000000000111",
+      "     01111 0000000000000000000 111111111111 000000000000000000000000 111111111111111 0000 1111111111111 00000000000000000000011111 000000111100011",
+      "           0000001111111111111 000000000011 000000000000000001111111 000011111111111      0001111111111 001111111 0011111111111111   00111000111  ",
+      "           0011100011111111111 001111000011 000000111111111100111111   0000000000011        00011111111 0000011111111111111                       "
+    ];
+
+    // Normalize all rows to the exact width of the binary classification rows
+    const totalCols = binaryRows[0].length;
+    const pad = str => str.padEnd(totalCols, " ");
+
+    const table = document.getElementById("twinspan-12-1");
+    const thead = table.createTHead();
+
+    // Render association letters (J -> A)
+    const trAssoc = thead.insertRow();
+    trAssoc.className = "assoc-row";
+    trAssoc.appendChild(document.createElement("th")).className = "sp-code";
+    for (const ch of pad(assocRow)) {
+      const th = document.createElement("th");
+      th.textContent = ch === " " ? "" : ch;
+      trAssoc.appendChild(th);
+    }
+
+    // Render 3-row vertical stand headers
+    standDigits.forEach((rowStr, rIdx) => {
+      const tr = thead.insertRow();
+      tr.className = "stand-header" + (rIdx === 2 ? " last-digit" : "");
+      tr.appendChild(document.createElement("th")).className = "sp-code";
+      for (const ch of pad(rowStr)) {
+        const th = document.createElement("th");
+        th.textContent = ch === " " ? "" : ch;
+        tr.appendChild(th);
+      }
+    });
+
+    const tbody = table.createTBody();
+
+    // Render species rows
+    speciesRows.forEach(([abbr, values, isNewBlock]) => {
+      const tr = tbody.insertRow();
+      if (isNewBlock) tr.className = "block-gap";
+      const tdCode = tr.insertCell();
+      tdCode.className = "sp-code";
+      tdCode.textContent = abbr;
+
+      for (const ch of pad(values)) {
+        const td = tr.insertCell();
+        td.textContent = ch === " " ? "" : ch;
+      }
+    });
+
+    // Render bottom binary dichotomy rows
+    binaryRows.forEach(binStr => {
+      const tr = tbody.insertRow();
+      tr.className = "binary-row";
+      const tdBlank = tr.insertCell();
+      tdBlank.className = "sp-code";
+
+      for (const ch of pad(binStr)) {
+        const td = tr.insertCell();
+        td.textContent = ch === " " ? "" : ch;
+      }
+    });
+
+    // Interactive column hover guide to trace any stand vertically
+    table.addEventListener("mouseover", e => {
+      const cell = e.target.closest("td, th");
+      if (!cell || cell.cellIndex === 0) return;
+      const col = cell.cellIndex;
+      table.querySelectorAll("tr").forEach(r => r.cells[col]?.classList.add("col-hover"));
+    });
+    table.addEventListener("mouseout", e => {
+      const cell = e.target.closest("td, th");
+      if (!cell || cell.cellIndex === 0) return;
+      const col = cell.cellIndex;
+      table.querySelectorAll("tr").forEach(r => r.cells[col]?.classList.remove("col-hover"));
+    });
+  })();
+</script>
+
+
+
+
+
+
+
+
+
+<p>The analysis of the raised beach data set by TWINSPAN with the corresponding overlay on the DCA ordination of the groupings is equally successful (<a class="table-link" href="#table-12-2">Table 12.2</a>, <a class="table-link" href="#fig-12-11">Fig. 12.11</a>). Seven groupings are evident in the first three levels of the hierarchy and these groupings also remain reasonably distinct when overlayed on the ordination, despite the fairly continuous nature of the vegetational succession and the original sampling design. It is important to recognize here that TWINSPAN and DCA provide two independent but complementary analyses each of which substantiates the other. It also emphasizes the complementary nature of ordination and classification and how indeed they can be very successfully merged together.</p>
+
+
+
+<style>
+  #table-12-2 {
+    max-width: 100%;
+    margin: 1.5rem 0;
+  }
+
+  #table-12-2 figcaption {
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  #table-12-2 .table-container {
+    max-width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border-top: 2px solid #222;
+    border-bottom: 2px solid #222;
+    padding: 6px;
+  }
+
+  #twinspan-12-2 {
+    border-collapse: collapse;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    line-height: 1.15;
+    color: #111;
+    background: #fff;
+  }
+
+  #twinspan-12-2 th,
+  #twinspan-12-2 td {
+    padding: 1px 1.5px;
+    text-align: center;
+    border: none;
+    color: #111 !important;
+  }
+
+  #twinspan-12-2 td.sp-code,
+  #twinspan-12-2 th.sp-code {
+    text-align: left;
+    padding-right: 12px;
+    white-space: nowrap;
+    font-weight: normal;
+  }
+
+  #twinspan-12-2 tr.stand-header th {
+    font-weight: normal;
+    padding: 0 1px;
+  }
+
+  #twinspan-12-2 tr.stand-header.last-header th {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #999;
+  }
+
+  #twinspan-12-2 tr.binary-row.first-binary td {
+    padding-top: 8px;
+    border-top: 1px solid #999;
+  }
+
+  #twinspan-12-2 tr.assoc-row td {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    padding-top: 6px;
+  }
+
+  /* Vertical column hover guide */
+  #twinspan-12-2 td.col-hover,
+  #twinspan-12-2 th.col-hover {
+    background-color: #dfeee1 !important;
+  }
+</style>
+
+<figure class="figure-break" id="table-12-2">
+  <figcaption>
+    <strong>Table 12.2</strong> The plant associations in the raised beach data set delineated by TWINSPAN. Species names are listed in Appendix 8.2.
+  </figcaption>
+
+  <div class="table-container">
+    <table id="twinspan-12-2"></table>
+  </div>
+</figure>
+
+<script>
+  (function () {
+    // 1. Top 6-row alphanumeric stand codes read vertically (86 columns)
+    const standHeaders = [
+      "5667 3 1112211244556677 7226667712 5611156634451  553444452333 22 3453334   2  ",
+      "616165 1561579005050505 2344893482 9323482794940 79377273827348889 0111266 34612",
+      "   A   AAAAAAAA          AA   AA    AAA    AA AA      A                    AA AA",
+      "HIJK2C 33455444DEFGHIJK K55IJJKK45 HI333HIJDEFG2 22GHDEFEFGBCCD2BB BEGCCDF 11B11",
+      "LLLLLL LLLLDULLLLLLLLLL UCUUCUCUCU UCUCUCUUUUUUL UUCUUUCCUUCUCCCU LLLLULL CULLU",
+      "FFFFFB FBFFBBBBBBBBBBBB PRBBRRBRRF BRPRBBRFFBBBB FBRPFFFPRFFRBRRB BFFFFFF RBFFF"
+    ];
+
+    // 2. Species rows: [ "GENU SPEC", "exact 86-char string with spaces for empty cells" ]
+    const speciesRows = [
+      ["BART ALPI", "11111 2221211111111 1 11   1111 1  1                      1111 11 21"],
+      ["DRYA INTE", "   11 1212 12111111111 45445454 4 321223413322                      "],
+      ["ALEC OCHR", "  1 1  1311  1 1241 2554555454 24 1121   1  1                       "],
+      ["CORN DIVE", "      1 1114 11111551 1555453545 3311111   1 1 111 1                "],
+      ["CARE AQUA", "3232   11132 2132 1   1                                             "],
+      ["EMPE NIGR", "   2 3213223432332323  31 1 232      1 1   1   1                    "],
+      ["VACC ULIG", "431 1 3131312122312444 1  212  1                                    "],
+      ["ARCT RUBR", "1 1 33 3412243242433111 1222122213 2 33342224221 11          2      "],
+      ["CARE CAPI", " 1  1  12111 1 11 11 2  1    111 1  11                              "],
+      ["PEDI SP  ", "   1  111111 11 1 111 1   1111  1    1                              "],
+      ["RHOD LAPP", "  1   21111 1122212234 1 12 2 31 1                                  "],
+      ["SALI RETI", "555544 5354432533434223 421212 212 3 22314123123   1        223     "],
+      ["TOFI SP  ", "122111 3221211121213222 1 1 1 2 1 2 1 1                     111     "],
+      ["PANA SP  ", "112211 1331 11212  2114 111 11 211 11111 12111 1                 11 "],
+      ["EQUI VARI", "212244 2444424542435434 3 21 1 1 2 11 2    113            1  1 4    "],
+      ["JUNC SP  ", "1   21 221112               12   1    1 11                   2 11   "],
+      ["POLY VIVI", "11  21 111111111111         1    1      1                   1       "],
+      ["AULA PALU", "555442 211122 122 22 11 11 2 1 3 1 11 112 12 11    2 1       214    "],
+      ["MEES TRIQ", "2141  13311112 2122      1 11 1 11 11 11  111     1   1     1  1    "],
+      ["TOME SP  ", "145521 425551 3112 4113 2     4   11      1   11   11 11 1 1 1      "],
+      ["CETR NIVA", "111232 2515455355554453 5334544455 5555535511252 2135111113111   2  "],
+      ["CLAD GRAC", "    3  111212222111 111 1111111122 21213111 1132 1111    111     2  "],
+      ["OCHR UPSA", " 1    11111111211 1111  2111111111 111111111    1 1 1               "],
+      ["STER ALPI", "33222  13 23211  1     4 1 111 1  1 1 21    1  12                   "],
+      ["DIC2 SP  ", "  1     1  21     13111  111 1 212     1      11                    "],
+      ["CETR I-E ", "1  213 4 344433411111 1  111 1 1 34 3 33241341342 22442 3 21 111 1     1"],
+      ["CETR I-P ", "211122 5554455355555453 5334544455 5555545555555 5355455245 112 1 3 1 11"],
+      ["DIC1 SP  ", "11 1 1 1 1  1 2  313423 1 2 3 21  11 11 1 11 1 21   111     111 2 1  "],
+      ["DITR FLEX", "1  1  1    1111 212 11111  11 111 11 11 1 11 11 11  111  321     1  "],
+      ["CARE SP  ", "11 121 11111 1311111111 1  111     11111 121    21111     1 1 11 11 1"],
+      ["CLAD SP  ", "1  11 1   11 1111111111  11111111  11   22121   11 11 2       2 2   1"],
+      ["SALI CORD", "2 1134 1111222212241 1 111  2121  1332  31445 35331      241   35 4 2"],
+      ["CLAD PYXI", "  113 11 1        11 1211111 11 1222111 21213 322 111241 1 121  3 3 1"],
+      ["PELT CANI", "  111111 11111 11 1      11   1         1         1111    1    113  1"],
+      ["BRYU SP  ", "3312 2 1 1     21113221 1  11111 11     11   11   2       2 11 3552 41"],
+      ["SALI CALL", "    3    1 1  1111      121     52  3333211   22 2 221    2  423 1 1 "],
+      ["SHEP CANA", "22              21      1 1 11 11 2 1 2224531   1 2233  1    2      "],
+      ["CETR CUCU", " 1  1  1 1121111121231 3334334443 443325321 13  12441 1112 1  1     "],
+      ["ASTR ALPI", "1  1    1               12111 1111 111112121111 1111121112 3133111 2121111"],
+      ["EPIL ANGU", "    1   1                          1 11  2212 1  121111 11   1 121 1"],
+      ["HEDY MACK", "   11         1         1111112 11 2213132212214 23322332142243321 4  1"],
+      ["OXYT HUDS", "   1                    1     11 1 11   111 1     1 21 11 1221 32   "],
+      ["SAXI TRIC", "      1     1  1 111  1       21 13 313    22 4333131 1 3 3544 1    "],
+      ["POA  GLAU", " 1  11 11111  11 11           11  11   1 2 11  111 1 21113121211   12111"],
+      ["CIRR SP  ", " 11 41       1 11             11     1   11 1 1211 1 11411312 1 3 11"],
+      ["HYLO SP  ", "   221               1        1   1   12  1 1  1 21 2  3 1 413      "],
+      ["FEST RUBR", "  1                     1  1              111111  1    211 33121    1"],
+      ["ANEM PARV", "                                          11 1    2  22313   1   1 1 1"],
+      ["TARA SP  ", "                                          11 1    1 11321111 1   1 11 "],
+      ["ARTE BORE", "                                 1        11      11 11111 121223 1 "],
+      ["FEST BRAC", " 1  1       1  111 1        1 11  21  111 22221 22322145553324142 111 "],
+      ["POA  ALPI", "   112                                1 1 1   22111 311213321421212 1113333 1"],
+      ["TORT RURA", "                                             2 45       5   555 1     12"],
+      ["ACHI MILL", " 11   1    1                  1 1  11 111 11111 1121111122321213 1113111  1"],
+      ["DRAB SP  ", "  11                                     11       11  1 111 1 11  1111 11"],
+      ["AREN SP  ", "       1     1                                       2 11 11  1    2 154"],
+      ["ELYM AREN", "      1     11                  1   2 1111111 12 22212233224424131 2244144 55413"],
+      ["STEL CRAS", "1 11    1  1    1               1        11 11 11 11111111111221122 1112111 22 1"]
+    ];
+
+    // 3. Bottom TWINSPAN binary classification rows
+    const binaryRows = [
+      "000000 0000000000000000 0000000000 0000000000000 00000000000000000 0000000 11111",
+      "000000 0000000000000000 0000000000 0000000000000 11111111111111111 1111111 00011",
+      "000000 0000000000000000 1111111111 1111111111111 00000000000000000 1111111      ",
+      "000000 1111111111111111 0000000000 1111111111111 00000000000011111 0001111      ",
+      "000011 0000000000000111 0000000111 0000000011111 00000111110000111              ",
+      "       0000011111111    0111111    0001111100001 000111                         "
+    ];
+
+    // 4. Bottom Association letters (G -> A)
+    const assocRow =
+      "  G            F            E            D               C            B      A  ";
+
+    const totalCols = standHeaders[0].length;
+    const pad = str => str.padEnd(totalCols, " ");
+
+    const table = document.getElementById("twinspan-12-2");
+    const thead = table.createTHead();
+
+    // Render 6-row vertical stand headers
+    standHeaders.forEach((rowStr, rIdx) => {
+      const tr = thead.insertRow();
+      tr.className = "stand-header" + (rIdx === standHeaders.length - 1 ? " last-header" : "");
+      tr.appendChild(document.createElement("th")).className = "sp-code";
+      for (const ch of pad(rowStr)) {
+        const th = document.createElement("th");
+        th.textContent = ch === " " ? "" : ch;
+        tr.appendChild(th);
+      }
+    });
+
+    const tbody = table.createTBody();
+
+    // Render all 58 species rows
+    speciesRows.forEach(([abbr, values]) => {
+      const tr = tbody.insertRow();
+      const tdCode = tr.insertCell();
+      tdCode.className = "sp-code";
+      tdCode.textContent = abbr;
+
+      for (const ch of pad(values)) {
+        const td = tr.insertCell();
+        td.textContent = ch === " " ? "" : ch;
+      }
+    });
+    // Render bottom binary dichotomy rows
+    binaryRows.forEach((binStr, idx) => {
+      const tr = tbody.insertRow();
+      tr.className = "binary-row" + (idx === 0 ? " first-binary" : "");
+      tr.appendChild(document.createElement("td")).className = "sp-code";
+
+      for (const ch of pad(binStr)) {
+        const td = tr.insertCell();
+        td.textContent = ch === " " ? "" : ch;
+      }
+    });
+
+    // Render bottom Association letters (G -> A)
+    const trAssoc = tbody.insertRow();
+    trAssoc.className = "assoc-row";
+    trAssoc.appendChild(document.createElement("td")).className = "sp-code";
+    for (const ch of pad(assocRow)) {
+      const td = trAssoc.insertCell();
+      td.textContent = ch === " " ? "" : ch;
+    }
+
+    // Interactive column hover guide
+    table.addEventListener("mouseover", e => {
+      const cell = e.target.closest("td, th");
+      if (!cell || cell.cellIndex === 0) return;
+      const col = cell.cellIndex;
+      table.querySelectorAll("tr").forEach(r => r.cells[col]?.classList.add("col-hover"));
+    });
+    table.addEventListener("mouseout", e => {
+      const cell = e.target.closest("td, th");
+      if (!cell || cell.cellIndex === 0) return;
+      const col = cell.cellIndex;
+      table.querySelectorAll("tr").forEach(r => r.cells[col]?.classList.remove("col-hover"));
+    });
+  })();
+</script>
+
+
+
+<p>Ecological interpretation of both DCA ordinations or TWINSPAN hierarchies demands information on the distribution of environmental parameters or a fairly detailed knowledge of the ecology of at least some of the species located in characteristic segments of the ordination. Person (1981) has pointed out that there is often a lack of information on environmental variables, particularly where the ordination is largely used to generate hypotheses or dimensionality reduction (Dale, 1975). He does however use very effectively the scaled values provided by Ellenberg (1979) for six major environmental factors; light, temperature (derived from latitudinal and altitudinal ranges); soil moisture, soil pH and Ca*+ content; and nitrogen (as combined nitrate and ammonia). The RA ordination on axes 1 and 4 of Person's data taken from a wooded-meadow area in S. Sweden, is given in <a class="table-link" href="#fig-12-12">Fig. 12.12</a>.</p>
+
+<p>Within each plot the nine quadrats form fairly distinet groupings and show a more or less continuous sequence of variation. For each quadrat a characteristic indicator value was developed from the cover value of each species coupled to Ellenberg's indicator values for the range of environmental factors he examined. These characteristic indicator values for 4 factors are overlaid on the ordination in <a class="table-link" href="#fig-12-13">Fig. 12.13</a> in standard fashion. Although the visual correlation is quite good this can be readily quantified by a correlation coefficient calculated between the loading on an axis and the level of the indicator value. Scatter diagrams for light and moisture for this data (<a class="table-link" href="#fig-12-14">Fig. 12.14</a>) show clearly the usefulness of this approach enabling the rigorous identification of ordination axes when adequate environmental data are available. This is true for either scaled quadrat values or equally for plot mean or median values.</p>
+
+<figure class="figure-break" id="fig-12-13">
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 15px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.13a.jpg" alt="Light indicator values overlaid on the ordination">
+            <p><strong>(a)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.13b.jpg" alt="Moisture indicator values overlaid on the ordination">
+            <p><strong>(b)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.13c.jpg" alt="pH indicator values overlaid on the ordination">
+            <p><strong>(c)</strong></p>
+        </div>
+        <div style="flex: 1; min-width: 0;">
+            <img src="../images/Fig.12.13d.jpg" alt="Nitrogen indicator values overlaid on the ordination">
+            <p><strong>(d)</strong></p>
+        </div>
+    </div>
+    <figcaption>
+        <strong>Fig. 12.13</strong> Overlay of the characteristic indicator values for: <strong>(a)</strong> light, <strong>(b)</strong> moisture, <strong>(c)</strong> pH, and <strong>(d)</strong> nitrogen on the ordination given in <a class="table-link" href="#fig-12-12">Fig. 12.12</a>. (From Person, 1981: courtesy of <em>J. Ecol.</em>)
+    </figcaption>
+</figure>
+
+<figure class="figure-break" id="fig-12-14">
+    <img src="../images/Fig.12.14.jpg" alt="Relationship between position on RA ordination axis 1 and characteristic indicator values for light and moisture">
+    <figcaption>
+        <strong>Fig. 12.14</strong> The relation between position on RA ordination axis 1 and characteristic indicator value for light (0) and for moisture (x) for all quadrats. The linear regression between RA axis 1 score (y) and moisture CIV (x) is y = -29.7x + 184; r* = 0.85. (From Person, 1981; courtesy of <em>J. Ecol.</em>)
+    </figcaption>
+</figure>
+
+<p>We conclude that plant ecology has at last achieved a level of numerical sufficiency with DCA, TWINSPAN or TABORD providing extremely powerful and effective methods for organizing even large data sets. Future developments may 'fine tune' these methods but it seems evident that the use of these techniques to organize field data has now greater ecological merit than the development of a plethora of analagous techniques.</p>
+
+
+  </details>
+
+</div>
+
+       </details>
 
         <a class="back-to-top" href="#top">Back to top</a>
     </div>
@@ -217,6 +948,7 @@
 <footer>
     <p>&copy; 2026 Quantitative and Dynamic Plant Ecology</p>
 </footer>
+
 
 </body>
 </html>
