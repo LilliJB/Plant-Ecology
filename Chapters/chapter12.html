@@ -180,11 +180,11 @@
 
             const table = document.getElementById("matrix-10-1");
 
-            // Define explicit column widths so 52 data columns take 82% and the final label column gets 18%
+            // 53 grid columns take 82%, and the 54th column (final label) gets 18%
             const colgroup = document.createElement("colgroup");
-            for (let i = 0; i < species.length - 1; i++) {
+            for (let i = 0; i < species.length; i++) {
               const col = document.createElement("col");
-              col.style.width = (82 / (species.length - 1)) + "%";
+              col.style.width = (82 / species.length) + "%";
               colgroup.appendChild(col);
             }
             const lastCol = document.createElement("col");
@@ -198,7 +198,7 @@
 
             species.forEach((name, r) => {
               const tr = tbody.insertRow();
-              for (let c = 0; c < r; c++) {
+              for (let c = 0; c <= r; c++) {
                 const td = tr.insertCell();
                 const val = lookup.get(`${r},${c}`);
                 if (val) td.textContent = val;
