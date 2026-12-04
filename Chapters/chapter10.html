@@ -4,10 +4,17 @@
     <script src="https://jsdelivr.net" async></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chapter 10: - Ordination Methods I </title>
+    <title>Chapter 10: - Ordination Methods I</title>
     <link rel="stylesheet" href="../css/styles.css">
 
     <style>
+        /* Page & Chapter 10 General Styles */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #acd8af;
+        }
+
         a.table-link {
             color: #2f5d3a;
             text-decoration: none;
@@ -63,42 +70,89 @@
             padding: 4px 10px;
             text-align: center;
         }
-
         .data-table td.label {
             text-align: left;
             font-weight: bold;
             padding-right: 15px;
         }
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #acd8af;
-        }
-
+        /* SVG Diagrams */
         svg {
             width: 100%;
             max-width: 1000px;
             display: block;
             margin: auto;
         }
-
         .box {
             fill: #fff;
             stroke: #333;
             stroke-width: 0.8;
         }
-
         .label {
             font-size: 13px;
             text-anchor: middle;
         }
-
         .arr {
             stroke: #333;
             stroke-width: 1;
             fill: none;
             marker-end: url(#arrow);
+        }
+
+        /* Fig. 10.1 Chi-Square Matrix Styles */
+        #fig-10-1 {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            overflow-x: auto; /* Safety fallback on tiny phone screens */
+        }
+
+        #fig-10-1 figcaption {
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        #matrix-10-1 {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            margin: 0;
+            background: #fff; /* Keeps matrix squares crisp against the #acd8af page background */
+        }
+
+        #matrix-10-1 td {
+            border: 1px solid #999;
+            padding: 0;
+            text-align: center;
+            vertical-align: middle;
+            aspect-ratio: 1 / 1;
+            font-size: clamp(6px, 0.75vw, 10px);
+            font-weight: bold;
+            line-height: 1;
+            letter-spacing: -0.5px;
+            overflow: hidden;
+        }
+
+        #matrix-10-1 th {
+            border: none;
+            padding: 0 0 0 5px;
+            text-align: left;
+            vertical-align: middle;
+            font-weight: normal;
+            font-size: clamp(7px, 0.8vw, 11px);
+            line-height: 1;
+            white-space: nowrap;
+            overflow: visible;
+            background: #acd8af; /* Matches page background so labels blend cleanly outside the grid */
+        }
+
+        /* Subtle row highlight matching your green page palette */
+        #matrix-10-1 tr:hover td {
+            background-color: #e3f1e5;
+        }
+        #matrix-10-1 tr:hover th {
+            font-weight: bold;
+            color: #2f5d3a;
         }
     </style>
 </head>
@@ -254,1605 +308,143 @@
     </figure>
 
     <p>The code concludes the SVG diagram and is followed by text discussing conceptual models of species/plots, spatial configurations, and Agnew's (1961) examination of <em>Juncus effusus</em> communities in North Wales.</p>
+       <figure class="figure-break" id="fig-10-1">
+            <figcaption><strong>Fig. 10.1</strong> Complete chi-square matrix for 99 <i>Juncus effusus</i> stands showing the positive and negative species relationships present. (From Agnew, 1961; courtesy of <em>J. Ecol.</em>)</figcaption>
+            <table id="matrix-10-1"></table>
+        </figure>
 
-<figure class="figure-break" id="fig-10-1">
-  <figcaption><strong>Fig. 10.1</strong> Complete chi-square matrix for 99 <i>Juncus effusus</i> stands showing the positive and negative species relationships present. (From Agnew, 1961; courtesy of <em>J. Ecol.</em>)</figcaption>
-  <table>
-    <tbody>
-      <!-- Row 1 -->
-      <tr>
-        <th><i>Angelica sylvestris</i></th>
-      </tr>
-      <!-- Row 2 -->
-      <tr>
-        <td></td>
-        <th><i>Agrostis stolonifera</i></th>
-      </tr>
-      <!-- Row 3 -->
-      <tr>
-        <td></td>
-        <td>--</td>
-        <th><i>A. tenuis</i></th>
-      </tr>
-      <!-- Row 4 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Anthoxanthum odoratum</i></th>
-      </tr>
-      <!-- Row 5 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Achillea ptarmica</i></th>
-      </tr>
-      <!-- Row 6 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Carex echinata</i></th>
-      </tr>
-      <!-- Row 7 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <th><i>C. panicea</i></th>
-      </tr>
-      <!-- Row 8 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Carex</i> spp.</th>
-      </tr>
-      <!-- Row 9 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Cirsium palustre</i></th>
-      </tr>
-      <!-- Row 10 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Deschampsia flexuosa</i></th>
-      </tr>
-      <!-- Row 11 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>D. caespitosa</i></th>
-      </tr>
-      <!-- Row 12 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <th><i>Epilobium palustre</i></th>
-      </tr>
-      <!-- Row 13 -->
-      <tr>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Filipendula ulmaria</i></th>
-      </tr>
-      <!-- Row 14 -->
-      <tr>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <th><i>Festuca rubra</i></th>
-      </tr>
-      <!-- Row 15 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Galium hercynicum</i></th>
-      </tr>
-      <!-- Row 16 -->
-      <tr>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>-</td>
-        <th><i>G. uliginosum</i></th>
-      </tr>
-      <!-- Row 17 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Glyceria fluitans</i></th>
-      </tr>
-      <!-- Row 18 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Holcus mollis</i></th>
-      </tr>
-      <!-- Row 19 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>H. lanatus</i></th>
-      </tr>
-      <!-- Row 20 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Hydrocotyle vulgaris</i></th>
-      </tr>
-      <!-- Row 21 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>-</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Juncus effusus</i> (cover values 4 and 5)</th>
-      </tr>
-      <!-- Row 22 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>--</td>
-        <th><i>J. acutiflorus</i></th>
-      </tr>
-      <!-- Row 23 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>J. articulatus</i></th>
-      </tr>
-      <!-- Row 24 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <th><i>Lolium perenne</i></th>
-      </tr>
-      <!-- Row 25 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td>-</td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>--</td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Lotus uliginosus</i></th>
-      </tr>
-      <!-- Row 26 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <th><i>Lychnis flos-cuculi</i></th>
-      </tr>
-      <!-- Row 27 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <th><i>Mentha aquatica</i></th>
-      </tr>
-      <!-- Row 28 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Molinia caerulea</i></th>
-      </tr>
-     <!-- Row 29 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <th><i>Potentilla erecta</i></th>
-      </tr>
-      <!-- Row 30 -->
-      <tr>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <th><i>P. palustris</i></th>
-      </tr>
-      <!-- Row 31 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Phleum pratense</i></th>
-      </tr>
-      <!-- Row 32 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Prunella vulgaris</i></th>
-      </tr>
-      <!-- Row 33 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>-</td>
-        <th><i>Rumex acetosa</i></th>
-      </tr>
-      <!-- Row 34 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td>--</td>
-        <td>--</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Ranunculus repens</i></th>
-      </tr>
-      <!-- Row 35 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <th><i>R. flammula</i></th>
-      </tr>
-      <!-- Row 36 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <th><i>Stellaria media</i></th>
-      </tr>
-      <!-- Row 37 -->
-      <tr>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Succisa pratensis</i></th>
-      </tr>
-      <!-- Row 38 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <th><i>Scutellaria minor</i></th>
-      </tr>
-      <!-- Row 39 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Senecio aquaticus</i></th>
-      </tr>
-      <!-- Row 40 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Trifolium repens</i></th>
-      </tr>
-      <!-- Row 41 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Viola palustris</i></th>
-      </tr>
-      <!-- Row 42 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <th><i>Acrocladium cuspidatum</i></th>
-      </tr>
-     <!-- Row 43 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td>++</td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Aulacomnium palustre</i></th>
-      </tr>
-      <!-- Row 44 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <th><i>Brachythecium rutabulum</i></th>
-      </tr>
-      <!-- Row 45 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Eurhynchium praelongum</i></th>
-      </tr>
-      <!-- Row 46 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Hylocomium splendens</i></th>
-      </tr>
-      <!-- Row 47 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <th><i>Polytrichum commune</i></th>
-      </tr>
-      <!-- Row 48 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td>-</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <th><i>Pseudoscleropodium purum</i></th>
-      </tr>
-      <!-- Row 49 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td>++</td>
-        <th><i>Rhytidiadelphus squarrosus</i></th>
-      </tr>
-      <!-- Row 50 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td>++</td>
-        <th><i>Sphagnum palustre</i></th>
-      </tr>
-      <!-- Row 51 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <th><i>Sphagnum recurvum</i></th>
-      </tr>
-      <!-- Row 52 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>+</td>
-        <td></td>
-        <td></td>
-        <td>++</td>
-        <td></td>
-        <th><i>Sphagnum subsecundum</i></th>
-      </tr>
-     <!-- Row 53 -->
-      <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-       <td></td>
-        <td>++</td>
-        <th><i>Lophocolea bidentata</i></th>
-      </tr>
-    </tbody>
-  </table>
-</figure>
+        <script>
+          (function () {
+            const species = [
+              "<i>Angelica sylvestris</i>",
+              "<i>Agrostis stolonifera</i>",
+              "<i>A. tenuis</i>",
+              "<i>Anthoxanthum odoratum</i>",
+              "<i>Achillea ptarmica</i>",
+              "<i>Carex echinata</i>",
+              "<i>C. panicea</i>",
+              "<i>Carex</i> spp.",
+              "<i>Cirsium palustre</i>",
+              "<i>Deschampsia flexuosa</i>",
+              "<i>D. caespitosa</i>",
+              "<i>Epilobium palustre</i>",
+              "<i>Filipendula ulmaria</i>",
+              "<i>Festuca rubra</i>",
+              "<i>Galium hercynicum</i>",
+              "<i>G. uliginosum</i>",
+              "<i>Glyceria fluitans</i>",
+              "<i>Holcus mollis</i>",
+              "<i>H. lanatus</i>",
+              "<i>Hydrocotyle vulgaris</i>",
+              "<i>Juncus effusus</i> (cover values 4 and 5)",
+              "<i>J. acutiflorus</i>",
+              "<i>J. articulatus</i>",
+              "<i>Lolium perenne</i>",
+              "<i>Lotus uliginosus</i>",
+              "<i>Lychnis flos-cuculi</i>",
+              "<i>Mentha aquatica</i>",
+              "<i>Molinia caerulea</i>",
+              "<i>Potentilla erecta</i>",
+              "<i>P. palustris</i>",
+              "<i>Phleum pratense</i>",
+              "<i>Prunella vulgaris</i>",
+              "<i>Rumex acetosa</i>",
+              "<i>Ranunculus repens</i>",
+              "<i>R. flammula</i>",
+              "<i>Stellaria media</i>",
+              "<i>Succisa pratensis</i>",
+              "<i>Scutellaria minor</i>",
+              "<i>Senecio aquaticus</i>",
+              "<i>Trifolium repens</i>",
+              "<i>Viola palustris</i>",
+              "<i>Acrocladium cuspidatum</i>",
+              "<i>Aulacomnium palustre</i>",
+              "<i>Brachythecium rutabulum</i>",
+              "<i>Eurhynchium praelongum</i>",
+              "<i>Hylocomium splendens</i>",
+              "<i>Polytrichum commune</i>",
+              "<i>Pseudoscleropodium purum</i>",
+              "<i>Rhytidiadelphus squarrosus</i>",
+              "<i>Sphagnum palustre</i>",
+              "<i>Sphagnum recurvum</i>",
+              "<i>Sphagnum subsecundum</i>",
+              "<i>Lophocolea bidentata</i>"
+            ];
 
+            // Non-empty cells stored as [rowIndex, colIndex, "value"] (0-indexed)
+            const values = [
+              [2, 1, "--"],
+              [6, 5, "+"],
+              [8, 3, "++"],
+              [11, 8, "+"],
+              [12, 0, "+"],
+              [13, 0, "+"], [13, 12, "+"],
+              [14, 9, "++"],
+              [15, 0, "+"], [15, 3, "++"], [15, 14, "-"],
+              [16, 5, "+"],
+              [19, 2, "+"], [19, 8, "++"], [19, 15, "++"],
+              [20, 11, "-"],
+              [21, 16, "++"], [21, 20, "--"],
+              [23, 20, "+"],
+              [24, 3, "++"], [24, 5, "+"], [24, 9, "++"], [24, 10, "-"], [24, 11, "++"], [24, 15, "--"], [24, 16, "++"], [24, 19, "++"],
+              [25, 16, "+"], [25, 24, "++"],
+              [26, 5, "++"], [26, 6, "+"], [26, 24, "++"],
+              [28, 27, "++"],
+              [29, 0, "+"], [29, 5, "+"], [29, 9, "++"], [29, 19, "+"], [29, 25, "++"], [29, 28, "++"],
+              [30, 3, "+"],
+              [31, 4, "+"],
+              [32, 31, "-"],
+              [33, 15, "++"], [33, 16, "++"], [33, 20, "+"], [33, 25, "+"], [33, 28, "--"], [33, 29, "--"],
+              [34, 20, "+"], [34, 24, "+"], [34, 33, "++"],
+              [35, 34, "+"],
+              [36, 0, "+"], [36, 5, "+"], [36, 15, "+"], [36, 27, "+"], [36, 29, "+"],
+              [37, 36, "++"],
+              [39, 12, "+"], [39, 23, "++"], [39, 29, "++"], [39, 30, "+"],
+              [40, 3, "+"], [40, 15, "+"], [40, 19, "+"], [40, 25, "++"], [40, 29, "+"], [40, 30, "++"],
+              [41, 36, "++"], [41, 40, "++"],
+              [42, 25, "++"], [42, 27, "++"], [42, 28, "+"], [42, 32, "+"],
+              [43, 41, "+"],
+              [46, 11, "++"], [46, 14, "+"],
+              [47, 17, "+"], [47, 18, "-"], [47, 46, "++"],
+              [48, 28, "++"], [48, 46, "++"], [48, 47, "++"],
+              [49, 47, "++"], [49, 48, "++"],
+              [50, 49, "+"],
+              [51, 39, "++"], [51, 46, "+"], [51, 49, "++"],
+              [52, 51, "++"]
+            ];
+
+
+          const table = document.getElementById("matrix-10-1");
+
+            // 53 grid columns take 82%, and the 54th column (final label) gets 18%
+            const colgroup = document.createElement("colgroup");
+            for (let i = 0; i < species.length; i++) {
+              const col = document.createElement("col");
+              col.style.width = (82 / species.length) + "%";
+              colgroup.appendChild(col);
+            }
+            const lastCol = document.createElement("col");
+            lastCol.style.width = "18%";
+            colgroup.appendChild(lastCol);
+            table.appendChild(colgroup);
+
+            // Map coordinates for O(1) lookup
+            const lookup = new Map(values.map(([r, c, val]) => [`${r},${c}`, val]));
+            const tbody = table.createTBody();
+
+            species.forEach((name, r) => {
+              const tr = tbody.insertRow();
+              for (let c = 0; c <= r; c++) {
+                const td = tr.insertCell();
+                const val = lookup.get(`${r},${c}`);
+                if (val) td.textContent = val;
+              }
+              const th = document.createElement("th");
+              th.innerHTML = name;
+              tr.appendChild(th);
+            });
+          })();
+        </script>
 
 
 
@@ -2326,239 +918,235 @@
 <p>The assignment of the climax adaptation number is necessarily partly subjective and can be criticized on these grounds. However, considerable use is made of the relative importance values of each species within each leading dominant group. Data obtained from limestone grassland in Yorkshire are given below (<a class="table-link" href="#table-10-4">Tables 10.4</a>, <a class="table-link" href="#table-10-5">10.5</a> and <a class="table-link" href="#table-10-6">10.6</a>) to illustrate the point. The data were obtained from a number of sites, frequency and cover repetition (p. 13) being recorded for each species and used jointly as a measure of the importance value. The limestone area is very variable, the soils ranging from pockets of acidic boulder clay to dark soils immediately overlying limestone rock with a pH above 7.0. The grass cover reflects this wide range of pH, varying from <em>Nardus stricta</em> dominated areas to almost pure stands of <em>Sesleria caerulea</em>. The importance value calculated from the relative frequency and relative cover of each species, shows <em>Festuca rubra</em>, <em>Agrostis tenuis</em>, <em>Nardus stricta</em> and <em>Sesleria caerulea</em> to be the leading dominants in the area. The data are accordingly split into these four groups and importance values calculated for each species (<a class="table-link" href="#table-10-4">Table 10.4</a>).</p>
 
 
+<style>
+  #table-10-3 .table-container {
+    max-width: 100%;
+    overflow-x: auto;
+    margin-top: 10px;
+  }
+
+  #table-10-3 table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+    font-size: clamp(9px, 0.85vw, 12px);
+    background: #fff;
+  }
+
+  #table-10-3 th,
+  #table-10-3 td {
+    border: 1px solid #ccc;
+    padding: 3px 4px;
+  }
+
+  #table-10-3 thead th {
+    background: #f4f7f4;
+    text-align: center;
+    vertical-align: bottom;
+  }
+
+  /* Vertical species headers so all 22 columns fit cleanly on screen */
+  #table-10-3 tr.column-header th.species-col {
+    height: 120px;
+    padding: 4px 2px;
+    white-space: nowrap;
+  }
+
+  #table-10-3 tr.column-header th.species-col span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    display: inline-block;
+  }
+
+  #table-10-3 td.stand-col {
+    text-align: left;
+  }
+
+  /* Group divider lines every 5 rows */
+  #table-10-3 tr.group-end td {
+    border-bottom: 2px solid #333;
+  }
+
+  #table-10-3 tbody tr:hover td {
+    background-color: #e3f1e5;
+  }
+</style>
+
 <figure class="figure-break" id="table-10-3">
   <figcaption>
-    <strong>Table 10.3</strong>  Original data for importance values of seventeen species   and for three soil characters. (From Brown and Curtis, 1952; courtesy of <em>Ecol. Monog.</em>)
+    <strong>Table 10.3</strong> Original data for importance values of seventeen species and for three soil characters. (From Brown and Curtis, 1952; courtesy of <em>Ecol. Monog.</em>)
   </figcaption>
 
-<div class="table-container">
-  <table style="border-collapse: collapse; margin-top: 10px; text-align: right; font-size: 0.85em;">
-<thead>
-    <tr class="group-header">
-        <th colspan="2">Stand information</th>
-        <th colspan="17">Tree species composition</th>
-        <th colspan="3">Soil characteristics</th>
-    </tr>
-
-    <tr class="column-header">
-<th>Stand<br>Number</th>
-<th>Continuum<br>Index</th>
-
-        <th><span><em>Pinus banksiana</em></span></th>
-        <th><span><em>Quercus ellipsoidalis</em></span></th>
-        <th><span><em>Populus tremuloides</em></span></th>
-        <th><span><em>Populus grandidentata</em></span></th>
-        <th><span><em>Pinus resinosa</em></span></th>
-        <th><span><em>Quercus alba</em></span></th>
-        <th><span><em>Pinus strobus</em></span></th>
-        <th><span><em>Betula papyrifera</em></span></th>
-        <th><span><em>Acer rubrum</em></span></th>
-        <th><span><em>Quercus rubra</em></span></th>
-        <th><span><em>Abies balsamea</em></span></th>
-        <th><span><em>Betula lutea</em></span></th>
-        <th><span><em>Tsuga canadensis</em></span></th>
-        <th><span><em>Ulmus americana</em></span></th>
-        <th><span><em>Tilia americana</em></span></th>
-        <th><span><em>Ostrya virginiana</em></span></th>
-        <th><span><em>Acer saccharum</em></span></th>
-
-<th>Calcium in A1 layer<br>(100's lb. per acre)</th>
-<th>pH of A1 layer</th>
-<th>WRC of A1 layer</th>
-    </tr>
-</thead>
-
-    <tbody>
-      <!-- Group 1 -->
-      <tr>
-        <td style="padding: 4px; text-align: left;">084</td><td style="padding: 4px; text-align: left;">356</td><td><strong>272</strong></td><td>4</td><td>9</td><td></td><td>12</td><td></td><td></td><td></td><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>4.3</td><td>5.1</td><td>77</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">066</td><td style="padding: 4px; text-align: left;">375</td><td><strong>237</strong></td><td>46</td><td></td><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>5.3</td><td>4.9</td><td>36</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">068</td><td style="padding: 4px; text-align: left;">467</td><td><strong>164</strong></td><td>117</td><td></td><td></td><td></td><td>5</td><td></td><td>15</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>2.9</td><td>4.9</td><td>54</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">098</td><td style="padding: 4px; text-align: left;">560</td><td><strong>157</strong></td><td>95</td><td>14</td><td>7</td><td></td><td>16</td><td></td><td>14</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>2.1</td><td>4.6</td><td>164</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #333;">
-        <td style="padding: 4px; text-align: left;">055</td><td style="padding: 4px; text-align: left;">594</td><td><strong>178</strong></td><td></td><td>30</td><td></td><td>46</td><td></td><td>39</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1.4</td><td>4.5</td><td>102</td>
-      </tr>
-
-      <!-- Group 2 -->
-      <tr>
-        <td style="padding: 4px; text-align: left;">049</td><td style="padding: 4px; text-align: left;">664</td><td><strong>122</strong></td><td><strong>100</strong></td><td></td><td></td><td></td><td></td><td>6</td><td></td><td>11</td><td></td><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td><td>2.9</td><td>4.0</td><td>118</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">082</td><td style="padding: 4px; text-align: left;">721</td><td><strong>181</strong></td><td></td><td></td><td></td><td></td><td></td><td>59</td><td>4</td><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1.1</td><td>4.6</td><td>99</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">067</td><td style="padding: 4px; text-align: left;">749</td><td><strong>100</strong></td><td>62</td><td>9</td><td>8</td><td>7</td><td><strong>101</strong></td><td></td><td></td><td></td><td></td><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td>2.9</td><td>4.7</td><td>54</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">113</td><td style="padding: 4px; text-align: left;">848</td><td>10</td><td></td><td><strong>68</strong></td><td></td><td></td><td><strong>204</strong></td><td>14</td><td></td><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>6.4</td><td>4.3</td><td>148</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #333;">
-        <td style="padding: 4px; text-align: left;">064</td><td style="padding: 4px; text-align: left;">868</td><td></td><td></td><td><strong>194</strong></td><td>24</td><td>7</td><td></td><td>34</td><td>16</td><td>14</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>-</td><td>-</td><td>-</td>
-      </tr>
-
-      <!-- Group 3 -->
-      <tr>
-        <td style="padding: 4px; text-align: left;">039</td><td style="padding: 4px; text-align: left;">934</td><td></td><td><strong>132</strong></td><td></td><td></td><td></td><td><strong>107</strong></td><td></td><td>4</td><td>3</td><td>22</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>2.1</td><td>4.7</td><td>60</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">115</td><td style="padding: 4px; text-align: left;">964</td><td></td><td></td><td>6</td><td>4</td><td><strong>268</strong></td><td></td><td></td><td>16</td><td></td><td></td><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td>7.2</td><td>5.4</td><td>110</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">150</td><td style="padding: 4px; text-align: left;">984</td><td></td><td></td><td>54</td><td><strong>162</strong></td><td>5</td><td></td><td></td><td>30</td><td>35</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>-</td><td>-</td><td>-</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">053</td><td style="padding: 4px; text-align: left;">991</td><td></td><td></td><td><strong>63</strong></td><td></td><td><strong>159</strong></td><td></td><td>74</td><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>-</td><td>4.3</td><td>-</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #333;">
-        <td style="padding: 4px; text-align: left;">140</td><td style="padding: 4px; text-align: left;">1082</td><td></td><td></td><td><strong>62</strong></td><td></td><td>116</td><td></td><td><strong>121</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3.6</td><td>5.1</td><td>281</td>
-      </tr>
-
-      <!-- Group 4 -->
-      <tr>
-        <td style="padding: 4px; text-align: left;">044</td><td style="padding: 4px; text-align: left;">1107</td><td></td><td></td><td>8</td><td>4</td><td>20</td><td><strong>153</strong></td><td>11</td><td>82</td><td></td><td>18</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3.6</td><td>5.2</td><td>400</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">141</td><td style="padding: 4px; text-align: left;">1168</td><td>7</td><td>4</td><td>31</td><td>33</td><td>65</td><td></td><td><strong>145</strong></td><td>3</td><td>7</td><td></td><td></td><td></td><td>3</td><td></td><td></td><td></td><td></td><td>0.7</td><td>4.5</td><td>269</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">132</td><td style="padding: 4px; text-align: left;">1209</td><td></td><td></td><td>5</td><td></td><td><strong>138</strong></td><td></td><td><strong>157</strong></td><td></td><td></td><td></td><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td>-</td><td>-</td><td>-</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">059</td><td style="padding: 4px; text-align: left;">1290</td><td></td><td></td><td>4</td><td></td><td>96</td><td></td><td><strong>186</strong></td><td>7</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>4.3</td><td>5.7</td><td>43</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #333;">
-        <td style="padding: 4px; text-align: left;">070</td><td style="padding: 4px; text-align: left;">1363</td><td></td><td>32</td><td>16</td><td></td><td></td><td><strong>109</strong></td><td>46</td><td></td><td><strong>84</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>-</td><td>-</td><td>-</td>
-      </tr>
-
-      <!-- Group 5 -->
-      <tr>
-        <td style="padding: 4px; text-align: left;">050</td><td style="padding: 4px; text-align: left;">1403</td><td></td><td>3</td><td></td><td></td><td>3</td><td>41</td><td><strong>243</strong></td><td>10</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>7.1</td><td>4.9</td><td>49</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">089</td><td style="padding: 4px; text-align: left;">1436</td><td></td><td></td><td></td><td></td><td></td><td>41</td><td><strong>238</strong></td><td>5</td><td>10</td><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0.7</td><td>5.2</td><td>126</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">107</td><td style="padding: 4px; text-align: left;">1508</td><td></td><td></td><td>15</td><td></td><td></td><td>38</td><td><strong>180</strong></td><td>3</td><td>15</td><td><strong>40</strong></td><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td>6.4</td><td>5.2</td><td>106</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">106</td><td style="padding: 4px; text-align: left;">1518</td><td></td><td></td><td></td><td>12</td><td>18</td><td>51</td><td>42</td><td>21</td><td><strong>54</strong></td><td><strong>84</strong></td><td></td><td></td><td></td><td></td><td></td><td>12</td><td></td><td>8.6</td><td>5.5</td><td>180</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #333;">
-        <td style="padding: 4px; text-align: left;">090</td><td style="padding: 4px; text-align: left;">1573</td><td></td><td></td><td></td><td></td><td>12</td><td>15</td><td>11</td><td><strong>166</strong></td><td></td><td>39</td><td>13</td><td>3</td><td>3</td><td>16</td><td></td><td>3</td><td></td><td>3.2</td><td>5.5</td><td>65</td>
-      </tr>
-
-      <!-- Group 6 -->
-      <tr>
-        <td style="padding: 4px; text-align: left;">105</td><td style="padding: 4px; text-align: left;">1582</td><td></td><td></td><td>17</td><td></td><td></td><td>9</td><td><strong>158</strong></td><td>3</td><td>9</td><td><strong>82</strong></td><td></td><td></td><td></td><td></td><td>3</td><td>6</td><td></td><td>8.6</td><td>5.0</td><td>225</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">043</td><td style="padding: 4px; text-align: left;">1640</td><td></td><td></td><td></td><td>5</td><td>7</td><td>39</td><td><strong>121</strong></td><td>4</td><td><strong>65</strong></td><td>22</td><td></td><td></td><td></td><td>3</td><td></td><td>3</td><td>3</td><td>5.4</td><td>4.9</td><td>89</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">147</td><td style="padding: 4px; text-align: left;">1750</td><td></td><td></td><td>10</td><td>22</td><td>3</td><td></td><td>4</td><td><strong>52</strong></td><td>20</td><td><strong>143</strong></td><td></td><td></td><td>10</td><td>20</td><td>3</td><td>3</td><td>3</td><td>7.9</td><td>5.4</td><td>279</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">153</td><td style="padding: 4px; text-align: left;">1807</td><td></td><td></td><td></td><td>10</td><td></td><td></td><td>56</td><td><strong>96</strong></td><td>12</td><td>6</td><td><strong>47</strong></td><td>16</td><td>7</td><td></td><td></td><td></td><td>57</td><td>5.4</td><td>5.2</td><td>268</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #333;">
-        <td style="padding: 4px; text-align: left;">086</td><td style="padding: 4px; text-align: left;">1888</td><td></td><td></td><td></td><td></td><td></td><td>61</td><td>54</td><td></td><td>4</td><td></td><td></td><td>11</td><td><strong>158</strong></td><td></td><td></td><td></td><td></td><td>0.7</td><td>4.4</td><td>192</td>
-      </tr>
-
-      <!-- Group 7 -->
-      <tr>
-        <td style="padding: 4px; text-align: left;">102</td><td style="padding: 4px; text-align: left;">1950</td><td></td><td>4</td><td></td><td></td><td>4</td><td></td><td>10</td><td>13</td><td>20</td><td>26</td><td><strong>141</strong></td><td></td><td>3</td><td></td><td>19</td><td>7</td><td>35</td><td>2.7</td><td>4.9</td><td>91</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">095</td><td style="padding: 4px; text-align: left;">1966</td><td></td><td></td><td></td><td></td><td>12</td><td></td><td><strong>106</strong></td><td></td><td><strong>58</strong></td><td></td><td></td><td>19</td><td>84</td><td></td><td></td><td></td><td>21</td><td>1.1</td><td>5.3</td><td>67</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">101</td><td style="padding: 4px; text-align: left;">2060</td><td></td><td></td><td></td><td></td><td></td><td>11</td><td></td><td>3</td><td>9</td><td><strong>124</strong></td><td></td><td></td><td></td><td>3</td><td>17</td><td>6</td><td><strong>89</strong></td><td>12.5</td><td>5.5</td><td>180</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">119</td><td style="padding: 4px; text-align: left;">2173</td><td></td><td></td><td>17</td><td></td><td></td><td></td><td>5</td><td></td><td></td><td></td><td><strong>29</strong></td><td>7</td><td>49</td><td></td><td></td><td></td><td>73</td><td>35.7</td><td>6.1</td><td>373</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #333;">
-        <td style="padding: 4px; text-align: left;">139</td><td style="padding: 4px; text-align: left;">2215</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>11</td><td>41</td><td>3</td><td>6</td><td>12</td><td><strong>176</strong></td><td>4</td><td></td><td></td><td>32</td><td>4.6</td><td>4.6</td><td>270</td>
-      </tr>
-
-      <!-- Group 8 -->
-      <tr>
-        <td style="padding: 4px; text-align: left;">138</td><td style="padding: 4px; text-align: left;">2234</td><td></td><td></td><td></td><td>10</td><td></td><td>11</td><td>12</td><td></td><td>11</td><td></td><td>3</td><td><strong>81</strong></td><td><strong>111</strong></td><td></td><td></td><td></td><td>15</td><td>2.1</td><td>3.7</td><td>409</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">104</td><td style="padding: 4px; text-align: left;">2287</td><td></td><td>7</td><td></td><td></td><td></td><td></td><td>8</td><td></td><td>19</td><td><strong>59</strong></td><td>15</td><td>15</td><td></td><td>17</td><td>20</td><td>12</td><td><strong>102</strong></td><td>16.0</td><td>4.5</td><td>269</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">116</td><td style="padding: 4px; text-align: left;">2314</td><td></td><td></td><td></td><td><strong>28</strong></td><td></td><td></td><td></td><td><strong>29</strong></td><td>24</td><td>32</td><td>8</td><td></td><td></td><td></td><td></td><td>11</td><td><strong>161</strong></td><td>7.2</td><td>5.2</td><td>200</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">111</td><td style="padding: 4px; text-align: left;">2366</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>11</td><td>32</td><td>5</td><td></td><td>52</td><td><strong>157</strong></td><td></td><td>4</td><td>3</td><td>33</td><td>8.6</td><td>5.0</td><td>223</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #333;">
-        <td style="padding: 4px; text-align: left;">063</td><td style="padding: 4px; text-align: left;">2379</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>13</td><td>6</td><td></td><td></td><td>60</td><td><strong>206</strong></td><td></td><td></td><td></td><td>15</td><td>-</td><td>-</td><td>-</td>
-      </tr>
-
-      <!-- Group 9 -->
-      <tr>
-        <td style="padding: 4px; text-align: left;">136</td><td style="padding: 4px; text-align: left;">2404</td><td></td><td></td><td></td><td></td><td></td><td></td><td>15</td><td></td><td>12</td><td></td><td><strong>25</strong></td><td><strong>72</strong></td><td><strong>145</strong></td><td></td><td></td><td>3</td><td>33</td><td>5.4</td><td>4.6</td><td>400</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">085</td><td style="padding: 4px; text-align: left;">2430</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>12</td><td></td><td></td><td></td><td>15</td><td><strong>198</strong></td><td></td><td></td><td>9</td><td>24</td><td>14.3</td><td>5.5</td><td>258</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">062</td><td style="padding: 4px; text-align: left;">2464</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><strong>28</strong></td><td></td><td></td><td><strong>66</strong></td><td><strong>182</strong></td><td></td><td>16</td><td></td><td>31</td><td>7.1</td><td>5.6</td><td>210</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">134</td><td style="padding: 4px; text-align: left;">2502</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>7</td><td><strong>84</strong></td><td>87</td><td></td><td>8</td><td></td><td><strong>82</strong></td><td>4.3</td><td>4.4</td><td>335</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #333;">
-        <td style="padding: 4px; text-align: left;">118</td><td style="padding: 4px; text-align: left;">2520</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>7</td><td>29</td><td><strong>160</strong></td><td></td><td>19</td><td>11</td><td>66</td><td>12.9</td><td>5.0</td><td>497</td>
-      </tr>
-
-      <!-- Group 10 -->
-      <tr>
-        <td style="padding: 4px; text-align: left;">125</td><td style="padding: 4px; text-align: left;">2553</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>58</td><td><strong>106</strong></td><td>25</td><td><strong>34</strong></td><td>4</td><td>73</td><td>3.6</td><td>5.4</td><td>398</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">034</td><td style="padding: 4px; text-align: left;">2591</td><td></td><td></td><td></td><td></td><td></td><td></td><td>10</td><td>35</td><td>5</td><td>8</td><td>8</td><td>27</td><td></td><td></td><td>13</td><td><strong>23</strong></td><td><strong>115</strong></td><td>45.7</td><td>5.6</td><td>365</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">121</td><td style="padding: 4px; text-align: left;">2617</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3</td><td>35</td><td>69</td><td></td><td><strong>49</strong></td><td>8</td><td><strong>111</strong></td><td>28.6</td><td>5.4</td><td>131</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">103</td><td style="padding: 4px; text-align: left;">2636</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>8</td><td></td><td><strong>80</strong></td><td><strong>30</strong></td><td>6</td><td><strong>128</strong></td><td>42.8</td><td>5.5</td><td>305</td>
-      </tr>
-      <tr style="border-bottom: 1px solid #333;">
-        <td style="padding: 4px; text-align: left;">135</td><td style="padding: 4px; text-align: left;">2711</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>4</td><td>22</td><td>86</td><td>3</td><td>19</td><td>18</td><td><strong>149</strong></td><td>42.9</td><td>6.9</td><td>119</td>
-      </tr>
-
-      <!-- Group 11 -->
-      <tr>
-        <td style="padding: 4px; text-align: left;">080</td><td style="padding: 4px; text-align: left;">2747</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>40</td><td>34</td><td>11</td><td>22</td><td>21</td><td><strong>162</strong></td><td>6.4</td><td>4.8</td><td>158</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">094</td><td style="padding: 4px; text-align: left;">2780</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>17</td><td>13</td><td>8</td><td><strong>44</strong></td><td>13</td><td><strong>183</strong></td><td>23.6</td><td>5.3</td><td>129</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">076</td><td style="padding: 4px; text-align: left;">2852</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3</td><td></td><td>3</td><td>23</td><td>18</td><td><strong>204</strong></td><td>51.0</td><td>5.6</td><td>137</td>
-      </tr>
-      <tr>
-        <td style="padding: 4px; text-align: left;">033</td><td style="padding: 4px; text-align: left;">2867</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>3</td><td>12</td><td></td><td><strong>32</strong></td><td>16</td><td>10</td><td><strong>226</strong></td><td>10.7</td><td>5.7</td><td>526</td>
-      </tr>
-      <tr style="border-bottom: 2px solid #333;">
-        <td style="padding: 4px; text-align: left;">114</td><td style="padding: 4px; text-align: left;">2938</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>6</td><td></td><td></td><td></td><td></td><td>8</td><td></td><td>7</td><td><strong>268</strong></td><td>10.0</td><td>5.0</td><td>157</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+  <div class="table-container">
+    <table id="data-table-10-3">
+      <thead>
+        <tr class="group-header">
+          <th colspan="2">Stand information</th>
+          <th colspan="17">Tree species composition</th>
+          <th colspan="3">Soil characteristics</th>
+        </tr>
+        <tr class="column-header">
+          <th>Stand<br>Number</th>
+          <th>Continuum<br>Index</th>
+          <th class="species-col"><span><em>Pinus banksiana</em></span></th>
+          <th class="species-col"><span><em>Quercus ellipsoidalis</em></span></th>
+          <th class="species-col"><span><em>Populus tremuloides</em></span></th>
+          <th class="species-col"><span><em>Populus grandidentata</em></span></th>
+          <th class="species-col"><span><em>Pinus resinosa</em></span></th>
+          <th class="species-col"><span><em>Quercus alba</em></span></th>
+          <th class="species-col"><span><em>Pinus strobus</em></span></th>
+          <th class="species-col"><span><em>Betula papyrifera</em></span></th>
+          <th class="species-col"><span><em>Acer rubrum</em></span></th>
+          <th class="species-col"><span><em>Quercus rubra</em></span></th>
+          <th class="species-col"><span><em>Abies balsamea</em></span></th>
+          <th class="species-col"><span><em>Betula lutea</em></span></th>
+          <th class="species-col"><span><em>Tsuga canadensis</em></span></th>
+          <th class="species-col"><span><em>Ulmus americana</em></span></th>
+          <th class="species-col"><span><em>Tilia americana</em></span></th>
+          <th class="species-col"><span><em>Ostrya virginiana</em></span></th>
+          <th class="species-col"><span><em>Acer saccharum</em></span></th>
+          <th>Calcium in A<sub>1</sub> layer<br>(100's lb. per acre)</th>
+          <th>pH of A<sub>1</sub> layer</th>
+          <th>WRC of A<sub>1</sub> layer</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
 </figure>
+
+<script>
+  (function () {
+    // Species columns 0–16 match the 17 species headers left-to-right:
+    // 0: P. banksiana, 1: Q. ellipsoidalis, 2: P. tremuloides, 3: P. grandidentata,
+    // 4: P. resinosa, 5: Q. alba, 6: P. strobus, 7: B. papyrifera, 8: A. rubrum,
+    // 9: Q. rubra, 10: A. balsamea, 11: B. lutea, 12: T. canadensis,
+    // 13: U. americana, 14: T. americana, 15: O. virginiana, 16: A. saccharum
+
+    // Format: [standNum, continuumIndex, { colIdx: value or [value, true] for bold }, [Ca, pH, WRC]]
+    const stands = [
+      // Group 1 (Left page, block 1)
+      ["084", "356", { 0:, 1: 4, 2: 9, 4: 12, 8: 4 }, ["4.3", "5.1", "77"]],
+      ["066", "375", { 0:, 1: 46, 3: 6 }, ["5.3", "4.9", "36"]],
+      ["068", "467", { 0:, 1:, 5: 5, 7: 15 }, ["2.9", "4.9", "54"]],
+      ["098", "560", { 0:, 1:, 2: 14, 3: 7, 5: 16, 7: 14 }, ["2.1", "4.6", "164"]],
+      ["055", "594", { 0:, 2: 30, 4: 46, 6: 39 }, ["1.4", "4.5", "102"]],
+
+      // Group 2 (Left page, block 2)
+      ["049", "664", { 0:, 1:, 6: 6, 8: 11, 10: 4 }, ["2.9", "4.0", "118"]],
+      ["082", "721", { 0:, 6: 59, 7: 4, 8: 4 }, ["1.1", "4.6", "99"]],
+      ["067", "749", { 0:, 1: 62, 2: 9, 3: 8, 4: 7, 5:, 10: 5 }, ["2.9", "4.7", "54"]],
+      ["113", "848", { 0: 10, 2:, 5:, 6: 14, 8: 4 }, ["6.4", "4.3", "148"]],
+      ["064", "868", { 2:, 3: 24, 4: 7, 6: 34, 7: 16, 8: 14 }, ["-", "-", "-"]],
+
+      // Group 3 (Left page, block 3)
+      ["039", "934", { 1:, 5:, 7: 4, 8: 3, 9: 22 }, ["2.1", "4.7", "60"]],
+      ["115", "964", { 2: 6, 3: 4, 4:, 6: 16, 10: 3 }, ["7.2", "5.4", "110"]],
+      ["150", "984", { 2: 54, 3:, 4: 5, 7:, 8: 35 }, ["-", "-", "-"]],
+      ["053", "991", { 2:, 4:, 6: 74, 7: 4 }, ["-", "4.3", "-"]],
+      ["140", "1082", { 2:, 4: 116, 6: [121, 1] }, ["3.6", "5.1", "281"]],
+
+      // Group 4 (Left page, block 4)
+      ["044", "1107", { 2: 8, 3: 4, 4: 20, 5:, 6: 11, 7: 82, 9: 18 }, ["3.6", "5.2", "400"]],
+      ["141", "1168", { 0: 7, 1: 4, 2: 31, 3:, 4: 65, 6: 145, 7: 3, 8: 7, 12: 3 }, ["0.7", "4.5", "269"]],
+      ["132", "1209", { 3: 5, 4: 138, 6: 157 }, ["-", "-", "-"]],
+      ["059", "1290", { 1: 5, 2: 4, 4: 96, 6:, 7: 7, 10: 3 }, ["-", "-", "-"]],
+      ["070", "1363", { 1: 32, 2: 16, 5:, 6: 46, 8: [84, 1] }, ["4.3", "5.7", "43"]],
+
+      // Group 5 (Right page, block 1)
+      ["050", "1403", { 1: 3, 4: 41, 6:, 7: 10 }, ["7.1", "4.9", "49"]],
+      ["089", "1436", { 3: 3, 4: 41, 6:, 7: 5, 8: 10 }, ["0.7", "5.2", "126"]],
+      ["107", "1508", { 2: 15, 4: 38, 6: 42, 7: 21, 8:, 9: 4, 10: [40, 1] }, ["6.4", "5.2", "106"]],
+      ["106", "1518", { 2: 12, 3: 18, 4: 51, 6: 15, 8: 15, 9:, 10: 3, 16: 3 }, ["8.6", "5.5", "185"]],
+      ["090", "1573", { 3: 12, 4: 15, 5: 11, 6: 166, 8: 39, 9: 13, 10: 3, 11: 3, 12: 16, 15: 3, 16: 12 }, ["3.2", "5.5", "65"]],
+
+      // Group 6 (Right page, block 2)
+      ["105", "1582", { 2: 17, 4: 9, 5: 62, 6: 158, 7: 3, 8: 9, 9: 82, 14: 3, 16: 6 }, ["8.6", "5.0", "225"]],
+      ["043", "1640", { 3: 5, 4: 39, 6: 121, 7: 7, 8:, 9: 22, 14: 6, 15: 3, 16: 3 }, ["5.4", "4.9", "89"]],
+      ["147", "1750", { 3: 7, 4: 22, 6: 4, 7: 52, 8: 20, 9:, 11: 10, 14: 3, 15: 3, 16: 9 }, ["5.4", "5.2", "272"]],
+      ["153", "1807", { 2: 10, 3: 10, 4: 3, 6: 56, 7:, 8: 6, 9: 47, 10:, 12: 7, 13: 20, 16: 57 }, ["2.1", "5.3", "288"]],
+      ["088", "1886", { 4: 61, 6: 54, 7: 12, 8: 4, 11: 11, 12: 158 }, ["0.4", "4.0", "192"]],
+
+      // Group 7 (Right page, block 3)
+      ["102", "1950", { 6: 10, 7: 13, 8: 20, 9:, 11: 3, 13: 19, 15: 7, 16: 35 }, ["2.7", "4.9", "91"]],
+      ["095", "1966", { 3: 4, 6: 106, 8:, 9: 3, 11: 19, 12: 84, 14: 17, 16: 21 }, ["1.2", "5.3", "67"]],
+      ["101", "2061", { 3: 12, 5: 11, 8: 9, 9: 124, 13: 3, 15: 6, 16: 88 }, ["12.5", "5.9", "193"]],
+      ["119", "2173", { 2: 17, 7: 3, 10:, 11: 7, 12: 49, 14: 3, 16: 73 }, ["3.5", "5.7", "373"]],
+      ["139", "2215", { 7: 11, 8: 41, 11: 12, 12:, 13: 4, 16: 11 }, ["3.2", "4.6", "270"]],
+
+      // Group 8 (Right page, block 4)
+      ["138", "2234", { 1: 10, 6: 12, 8: 11, 11: 3, 12:, 13: 111, 16: 15 }, ["2.1", "3.7", "409"]],
+      ["104", "2287", { 1: 7, 5: 11, 6: 8, 8: 19, 9: 59, 11: 15, 13: 17, 14: 20, 15: 12, 16: 102 }, ["16.0", "4.5", "289"]],
+      ["116", "2314", { 3:, 7:, 8: 24, 9: 33, 10: 8, 15: 12, 16: 161 }, ["7.2", "5.7", "309"]],
+      ["111", "2366", { 7: 11, 8: 32, 9: 5, 11: 52, 12: 157, 14: 4, 15: 3, 16: 33 }, ["8.6", "5.0", "223"]],
+      ["063", "2379", { 7: 13, 8: 6, 11: 60, 12:, 15: 15 }, ["-", "-", "-"]],
+
+      // Group 9 (Right page, block 5)
+      ["136", "2404", { 8: 12, 10:, 11:, 12: 145, 15: 3, 16: 33 }, ["5.4", "4.6", "400"]],
+      ["085", "2430", { 6: 15, 7: 12, 11: 15, 12:, 15: 9, 16: 24 }, ["14.3", "5.5", "258"]],
+      ["062", "2464", { 11:, 12:, 14: 16, 16: 14 }, ["7.1", "4.6", "346"]],
+      ["134", "2502", { 8: 28, 10: 7, 11:, 12: 160, 14: 8, 16: 13 }, ["5.7", "4.8", "336"]],
+      ["118", "2520", { 10: 7, 11: 29, 12: 160, 14: 19, 15: 11, 16: 66 }, ["12.9", "5.0", "497"]],
+
+      // Group 10 (Right page, block 6)
+      ["125", "2553", { 11: 58, 12: 106, 13: 25, 14:, 15: 4, 16: 73 }, ["3.6", "5.4", "398"]],
+      ["034", "2591", { 6: 10, 7: 35, 8: 5, 9: 8, 10: 8, 11: 8, 12: 27, 14: 13, 15:, 16: 115 }, ["45.7", "5.6", "365"]],
+      ["121", "2617", { 8: 4, 11: 35, 12: 69, 14:, 15: 8, 16: 111 }, ["28.6", "5.4", "131"]],
+      ["103", "2636", { 11: 8, 12: 36, 14:, 15: 6, 16: 144 }, ["42.8", "5.5", "305"]],
+      ["135", "2711", { 10: 4, 11: 22, 12: 86, 13: 3, 14:, 15:, 16: 149 }, ["42.9", "6.9", "119"]],
+
+      // Group 11 (Right page, block 7)
+      ["080", "2747", { 12: 40, 13: 34, 14: 11, 15: 22, 16: [162, 1] }, ["6.4", "4.8", "158"]],
+      ["094", "2780", { 12: 17, 13: 13, 14: 8, 15:, 16: [183, 1] }, ["23.6", "5.3", "126"]],
+      ["076", "2817", { 12: 3, 13: 3, 14:, 15: 8, 16: [184, 1] }, ["51.0", "7.6", "137"]],
+      ["133", "2852", { 12: 12, 14:, 15: 16, 16: [220, 1] }, ["10.7", "5.7", "526"]],
+      ["114", "2938", { 9: 3, 11: 6, 14: 8, 15: 7, 16: [268, 1] }, ["10.0", "5.0", "157"]]
+    ];
+
+    const tbody = document.querySelector("#data-table-10-3 tbody");
+
+    stands.forEach(([standNum, ci, speciesMap, soil], idx) => {
+      const tr = tbody.insertRow();
+    const tbody = document.querySelector("#data-table-10-3 tbody");
+
+    stands.forEach(([standNum, ci, speciesMap, soil], idx) => {
+      const tr = tbody.insertRow();
+      // Add heavy bottom border after every 5th stand (except the final row)
+      if ((idx + 1) % 5 === 0 && idx < stands.length - 1) {
+        tr.classList.add("group-end");
+      }
+
+      // Stand Number & Continuum Index
+      const tdNum = tr.insertCell();
+      tdNum.className = "stand-col";
+      tdNum.textContent = standNum;
+
+      const tdCi = tr.insertCell();
+      tdCi.className = "stand-col";
+      tdCi.textContent = ci;
+
+      // 17 Tree Species columns
+      for (let c = 0; c < 17; c++) {
+        const td = tr.insertCell();
+        const entry = speciesMap[c];
+        if (entry !== undefined) {
+          if (Array.isArray(entry)) {
+            td.innerHTML = `<strong>${entry[0]}</strong>`;
+          } else {
+            td.textContent = entry;
+          }
+        }
+      }
+
+      // 3 Soil columns
+      soil.forEach(val => {
+        const td = tr.insertCell();
+        td.textContent = val;
+      });
+    });
+  })();
+</script>
+
 
 
 
