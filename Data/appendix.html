@@ -324,6 +324,52 @@
     color: #2f5d3a;
     flex-shrink: 0;
 }
+/* Collapsible Section Styling */
+details.appendix-section > summary {
+    list-style: none; /* Hides default arrow in Firefox */
+    cursor: pointer;
+    position: relative;
+    padding-left: 28px; /* Space for the arrow */
+    user-select: none;
+}
+
+/* Hides default arrow in Chrome, Safari, Edge */
+details.appendix-section > summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Custom Arrow */
+details.appendix-section > summary::before {
+    content: "▶";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    font-size: 16px;
+    color: #2f5d3a;
+    transition: transform 0.2s ease;
+}
+
+/* Rotate arrow when open */
+details.appendix-section[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+/* Subtle hover feedback so users know it's clickable */
+details.appendix-section > summary:hover h2 {
+    color: #1e3f26;
+    text-decoration: underline;
+}
+
+/* Divider line between header and opened content */
+details.appendix-section[open] > summary {
+    border-bottom: 1px solid #dce5de;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+details.appendix-section[open] > summary .appendix-subtitle {
+    margin-bottom: 0;
+}
 
 
 </style>
