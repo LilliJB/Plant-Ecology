@@ -255,20 +255,24 @@
 }
 /* Appendix 7.1 Fixed-Column TWINSPAN/DECORANA Data Table */
 .twinspan-table {
-    width: auto; /* Prevents stretching across the full container */
+    width: auto;
     border-collapse: collapse;
     table-layout: fixed;
     font-family: monospace, sans-serif;
     font-size: 13px;
-    line-height: 1.25;
+    line-height: 1.2;
     margin: 15px 0;
+    border: none; /* Overrides any outer table border */
 }
 .twinspan-table td {
-    padding: 1px 0; /* Tight vertical spacing, 0 horizontal padding so character grid controls spacing */
+    padding: 1px 0;
+    border-top: none;
+    border-left: none;
+    border-right: none; /* Removes all vertical lines between data cells */
     border-bottom: 1px solid #e6ede8;
     white-space: pre;
     text-align: right;
-    width: 8ch; /* Exact 8-character slot per data pair */
+    width: 7ch; /* Tighter horizontal spacing between pairs */
 }
 /* Distinct styling for the first column (Quadrat number) */
 .twinspan-table td:first-child {
@@ -276,17 +280,18 @@
     color: #2f5d3a;
     font-weight: 700;
     text-align: right;
-    border-right: 2px solid #9ab5a0;
+    border-right: 2px solid #9ab5a0; /* Keeps only the main divider after the quadrat column */
     width: 3ch;
-    padding-right: 1.5ch; /* Keeps quadrat number tidy inside its shaded box */
+    padding-right: 1.2ch;
 }
-/* Adds the wider gap between the quadrat column and the first species pair */
+/* Controlled gap between the quadrat column and the first species pair */
 .twinspan-table td:nth-child(2) {
-    width: 10ch;
+    width: 8.5ch;
 }
 .twinspan-table tbody tr:hover {
     background-color: #eef5f0;
 }
+
 /* 3-Column Alphabetical Species Directory for Appendix 7.2 */
 .species-directory {
     display: grid;
