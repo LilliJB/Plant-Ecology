@@ -18,6 +18,131 @@
     <div class="chapter" id="chapter12">
         <h2>Chapter 12: COMPUTER SIMULATION STUDIES</h2>
         <p>General principles. General strategies. 1. Analog studies. 2. Digital strategies. Case studies. Discussion.</p>
+
+<figure class="figure-break" id="fig-10-1">
+  <figcaption><strong>Fig. 10.1</strong> Complete chi-square matrix for 99 <i>Juncus effusus</i> stands showing the positive and negative species relationships present. (From Agnew, 1961; courtesy of <em>J. Ecol.</em>)</figcaption>
+  <table id="matrix-10-1"></table>
+</figure>
+
+<script>
+  (function () {
+    const species = [
+      "<i>Angelica sylvestris</i>",
+      "<i>Agrostis stolonifera</i>",
+      "<i>A. tenuis</i>",
+      "<i>Anthoxanthum odoratum</i>",
+      "<i>Achillea ptarmica</i>",
+      "<i>Carex echinata</i>",
+      "<i>C. panicea</i>",
+      "<i>Carex</i> spp.",
+      "<i>Cirsium palustre</i>",
+      "<i>Deschampsia flexuosa</i>",
+      "<i>D. caespitosa</i>",
+      "<i>Epilobium palustre</i>",
+      "<i>Filipendula ulmaria</i>",
+      "<i>Festuca rubra</i>",
+      "<i>Galium hercynicum</i>",
+      "<i>G. uliginosum</i>",
+      "<i>Glyceria fluitans</i>",
+      "<i>Holcus mollis</i>",
+      "<i>H. lanatus</i>",
+      "<i>Hydrocotyle vulgaris</i>",
+      "<i>Juncus effusus</i> (cover values 4 and 5)",
+      "<i>J. acutiflorus</i>",
+      "<i>J. articulatus</i>",
+      "<i>Lolium perenne</i>",
+      "<i>Lotus uliginosus</i>",
+      "<i>Lychnis flos-cuculi</i>",
+      "<i>Mentha aquatica</i>",
+      "<i>Molinia caerulea</i>",
+      "<i>Potentilla erecta</i>",
+      "<i>P. palustris</i>",
+      "<i>Phleum pratense</i>",
+      "<i>Prunella vulgaris</i>",
+      "<i>Rumex acetosa</i>",
+      "<i>Ranunculus repens</i>",
+      "<i>R. flammula</i>",
+      "<i>Stellaria media</i>",
+      "<i>Succisa pratensis</i>",
+      "<i>Scutellaria minor</i>",
+      "<i>Senecio aquaticus</i>",
+      "<i>Trifolium repens</i>",
+      "<i>Viola palustris</i>",
+      "<i>Acrocladium cuspidatum</i>",
+      "<i>Aulacomnium palustre</i>",
+      "<i>Brachythecium rutabulum</i>",
+      "<i>Eurhynchium praelongum</i>",
+      "<i>Hylocomium splendens</i>",
+      "<i>Polytrichum commune</i>",
+      "<i>Pseudoscleropodium purum</i>",
+      "<i>Rhytidiadelphus squarrosus</i>",
+      "<i>Sphagnum palustre</i>",
+      "<i>Sphagnum recurvum</i>",
+      "<i>Sphagnum subsecundum</i>",
+      "<i>Lophocolea bidentata</i>"
+    ];
+
+    // Non-empty cells stored as [rowIndex, colIndex, "value"] (0-indexed)
+    const values = [
+      [2, 1, "--"],
+      [6, 5, "+"],
+      [8, 3, "++"],
+      [11, 8, "+"],
+      [12, 0, "+"],
+      [13, 0, "+"], [13, 12, "+"],
+      [14, 9, "++"],
+      [15, 0, "+"], [15, 3, "++"], [15, 14, "-"],
+      [16, 5, "+"],
+      [19, 2, "+"], [19, 8, "++"], [19, 15, "++"],
+      [20, 11, "-"],
+      [21, 16, "++"], [21, 20, "--"],
+      [23, 20, "+"],
+      [24, 3, "++"], [24, 5, "+"], [24, 9, "++"], [24, 10, "-"], [24, 11, "++"], [24, 15, "--"], [24, 16, "++"], [24, 19, "++"],
+      [25, 16, "+"], [25, 24, "++"],
+      [26, 5, "++"], [26, 6, "+"], [26, 24, "++"],
+      [28, 27, "++"],
+      [29, 0, "+"], [29, 5, "+"], [29, 9, "++"], [29, 19, "+"], [29, 25, "++"], [29, 28, "++"],
+      [30, 3, "+"],
+      [31, 4, "+"],
+      [32, 31, "-"],
+      [33, 15, "++"], [33, 16, "++"], [33, 20, "+"], [33, 25, "+"], [33, 28, "--"], [33, 29, "--"],
+      [34, 20, "+"], [34, 24, "+"], [34, 33, "++"],
+      [35, 34, "+"],
+      [36, 0, "+"], [36, 5, "+"], [36, 15, "+"], [36, 27, "+"], [36, 29, "+"],
+      [37, 36, "++"],
+      [39, 12, "+"], [39, 23, "++"], [39, 29, "++"], [39, 30, "+"],
+      [40, 3, "+"], [40, 15, "+"], [40, 19, "+"], [40, 25, "++"], [40, 29, "+"], [40, 30, "++"],
+      [41, 36, "++"], [41, 40, "++"],
+      [42, 25, "++"], [42, 27, "++"], [42, 28, "+"], [42, 32, "+"],
+      [43, 41, "+"],
+      [46, 11, "++"], [46, 14, "+"],
+      [47, 17, "+"], [47, 18, "-"], [47, 46, "++"],
+      [48, 28, "++"], [48, 46, "++"], [48, 47, "++"],
+      [49, 47, "++"], [49, 48, "++"],
+      [50, 49, "+"],
+      [51, 39, "++"], [51, 46, "+"], [51, 49, "++"],
+      [52, 51, "++"]
+    ];
+
+    // Map coordinates for O(1) lookup
+    const lookup = new Map(values.map(([r, c, val]) => [`${r},${c}`, val]));
+    const tbody = document.getElementById("matrix-10-1").createTBody();
+
+    species.forEach((name, r) => {
+      const tr = tbody.insertRow();
+      for (let c = 0; c < r; c++) {
+        const td = tr.insertCell();
+        const val = lookup.get(`${r},${c}`);
+        if (val) td.textContent = val;
+      }
+      const th = document.createElement("th");
+      th.innerHTML = name;
+      tr.appendChild(th);
+    });
+  })();
+</script>
+
+        
         <a class="back-to-top" href="#top">Back to top</a>
     </div>
 </main>
