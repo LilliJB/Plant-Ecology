@@ -375,6 +375,48 @@ details.appendix-section > summary .appendix-subtitle {
     margin-bottom: 0;
 }
 
+    /* Collapsible Section Styling */
+details.section > summary {
+    list-style: none;
+    cursor: pointer;
+    position: relative;
+    padding-left: 28px;
+    user-select: none;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2f5d3a;
+}
+
+details.section > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.section > summary::before {
+    content: "▶";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    font-size: 16px;
+    color: #2f5d3a;
+    transition: transform 0.2s ease;
+}
+
+details.section[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+details.section > summary:hover {
+    color: #1e3f26;
+    text-decoration: underline;
+}
+
+details.section[open] > summary {
+    border-bottom: 1px solid #dce5de;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+
 </style>
 </head>
 <body>
@@ -395,7 +437,7 @@ details.appendix-section > summary .appendix-subtitle {
     <section id="appendix-1" class="appendix-section">
   <details class="section">
     <summary>Appendix 1*</summary>
-        <p class="appendix-subtitle">Distribution of <em>t</em> — Summary of critical values by degrees of freedom (<em>n</em>) and probability level.</p>
+        <p>Distribution of <em>t</em> — Summary of critical values by degrees of freedom (<em>n</em>) and probability level.</p>
 
         <div class="table-container">
             <table class="ecology-table">
