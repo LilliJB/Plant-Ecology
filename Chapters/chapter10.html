@@ -169,6 +169,8 @@
         #table-10-3 .table-container {
             max-width: 100%;
             overflow-x: auto;
+            border-top: 2px solid #222;
+            border-bottom: 2px solid #222;
         }
 
         #table-10-3 table {
@@ -182,7 +184,7 @@
 
         #table-10-3 th,
         #table-10-3 td {
-            border: 1px solid #ccc;
+            border: 1px solid #d5d9d5;
             padding: 4px;
             color: #222 !important;
         }
@@ -196,12 +198,19 @@
         #table-10-3 tr.group-header th {
             vertical-align: middle;
             padding: 6px 4px;
+            border-bottom: 1px solid #666;
+        }
+
+        #table-10-3 tr.column-header th {
+            border-bottom: 1.5px solid #333;
         }
 
         #table-10-3 tr.column-header th.species-col {
             height: 125px;
             padding: 4px 2px;
             white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.15s;
         }
 
         #table-10-3 tr.column-header th.species-col span {
@@ -210,19 +219,50 @@
             display: inline-block;
         }
 
+        /* Alternating grey and white rows */
+        #table-10-3 tbody tr:nth-child(odd) td {
+            background-color: #ffffff;
+        }
+        #table-10-3 tbody tr:nth-child(even) td {
+            background-color: #f2f4f2;
+        }
+
         /* Automatic left-alignment for Stand Number & Continuum Index */
         #table-10-3 tbody td:nth-child(1),
         #table-10-3 tbody td:nth-child(2) {
             text-align: left;
         }
 
-        /* Automatic dark border every 5 stands */
-        #table-10-3 tbody tr:nth-child(5n):not(:last-child) {
+        /* Larger horizontal line grouping every 5 stands */
+        #table-10-3 tbody tr:nth-child(5n):not(:last-child) td {
             border-bottom: 2px solid #333;
         }
 
-        #table-10-3 tbody tr:hover td {
-            background-color: #e3f1e5;
+        /* Thin vertical lines preserving original species groupings across the whole table */
+        #table-10-3 tr.group-header th:nth-child(1),
+        #table-10-3 tr.group-header th:nth-child(2),
+        #table-10-3 tr.column-header th:nth-child(2),
+        #table-10-3 tr.column-header th:nth-child(6),
+        #table-10-3 tr.column-header th:nth-child(10),
+        #table-10-3 tr.column-header th:nth-child(14),
+        #table-10-3 tr.column-header th:nth-child(19),
+        #table-10-3 tbody td:nth-child(2),
+        #table-10-3 tbody td:nth-child(6),
+        #table-10-3 tbody td:nth-child(10),
+        #table-10-3 tbody td:nth-child(14),
+        #table-10-3 tbody td:nth-child(19) {
+            border-right: 1px solid #555;
+        }
+
+        /* Vertical highlight when hovering or clicking a tree species */
+        #table-10-3 th.col-hover,
+        #table-10-3 tbody td.col-hover {
+            background-color: #dfeee1 !important;
+        }
+
+        #table-10-3 th.col-selected,
+        #table-10-3 tbody td.col-selected {
+            background-color: #c5e3c9 !important;
         }
     </style>
 </head>
@@ -989,68 +1029,6 @@
 <p>The assignment of the climax adaptation number is necessarily partly subjective and can be criticized on these grounds. However, considerable use is made of the relative importance values of each species within each leading dominant group. Data obtained from limestone grassland in Yorkshire are given below (<a class="table-link" href="#table-10-4">Tables 10.4</a>, <a class="table-link" href="#table-10-5">10.5</a> and <a class="table-link" href="#table-10-6">10.6</a>) to illustrate the point. The data were obtained from a number of sites, frequency and cover repetition (p. 13) being recorded for each species and used jointly as a measure of the importance value. The limestone area is very variable, the soils ranging from pockets of acidic boulder clay to dark soils immediately overlying limestone rock with a pH above 7.0. The grass cover reflects this wide range of pH, varying from <em>Nardus stricta</em> dominated areas to almost pure stands of <em>Sesleria caerulea</em>. The importance value calculated from the relative frequency and relative cover of each species, shows <em>Festuca rubra</em>, <em>Agrostis tenuis</em>, <em>Nardus stricta</em> and <em>Sesleria caerulea</em> to be the leading dominants in the area. The data are accordingly split into these four groups and importance values calculated for each species (<a class="table-link" href="#table-10-4">Table 10.4</a>).</p>
 
 
-<style>
-  #table-10-3 .table-container {
-    max-width: 100%;
-    overflow-x: auto;
-    margin-top: 10px;
-  }
-
-  #table-10-3 table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: right;
-    font-size: 0.85em;
-    background: #fff;
-    color: #222;
-  }
-
-  #table-10-3 th,
-  #table-10-3 td {
-    border: 1px solid #ccc;
-    padding: 4px;
-    color: #222 !important;
-  }
-
-  #table-10-3 thead th {
-    background: #f4f7f4;
-    text-align: center;
-    vertical-align: bottom;
-  }
-
-  #table-10-3 tr.group-header th {
-    vertical-align: middle;
-    padding: 6px 4px;
-  }
-
-  #table-10-3 tr.column-header th.species-col {
-    height: 125px;
-    padding: 4px 2px;
-    white-space: nowrap;
-  }
-
-  #table-10-3 tr.column-header th.species-col span {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    display: inline-block;
-  }
-
-  /* Automatic left-alignment for Stand Number & Continuum Index */
-  #table-10-3 tbody td:nth-child(1),
-  #table-10-3 tbody td:nth-child(2) {
-    text-align: left;
-  }
-
-  /* Automatic dark border every 5 stands */
-  #table-10-3 tbody tr:nth-child(5n):not(:last-child) {
-    border-bottom: 2px solid #333;
-  }
-
-  #table-10-3 tbody tr:hover td {
-    background-color: #e3f1e5;
-  }
-</style>
-
 <figure class="figure-break" id="table-10-3">
   <figcaption>
     <strong>Table 10.3</strong> Original data for importance values of seventeen species and for three soil characters. (From Brown and Curtis, 1952; courtesy of <em>Ecol. Monog.</em>)
@@ -1090,7 +1068,6 @@
         </tr>
       </thead>
       <tbody>
-<tbody>
         <!-- Group 1 -->
         <tr><td>084</td><td>356</td><td><strong>272</strong></td><td>4</td><td>9</td><td></td><td>12</td><td colspan="3"></td><td>4</td><td colspan="8"></td><td>4.3</td><td>5.1</td><td>77</td></tr>
         <tr><td>066</td><td>375</td><td><strong>237</strong></td><td>46</td><td></td><td>6</td><td colspan="13"></td><td>5.3</td><td>4.9</td><td>36</td></tr>
@@ -1138,7 +1115,7 @@
         <tr><td>095</td><td>1966</td><td colspan="3"></td><td>4</td><td colspan="2"></td><td>106</td><td></td><td><strong>58</strong></td><td>3</td><td></td><td>19</td><td>84</td><td colspan="3"></td><td>21</td><td>1.2</td><td>5.3</td><td>67</td></tr>
         <tr><td>101</td><td>2061</td><td colspan="3"></td><td>12</td><td></td><td>11</td><td colspan="2"></td><td>9</td><td><strong>124</strong></td><td colspan="3"></td><td>3</td><td>17</td><td>6</td><td>89</td><td>12.5</td><td>5.9</td><td>193</td></tr>
         <tr><td>119</td><td>2173</td><td colspan="2"></td><td>17</td><td colspan="4"></td><td>3</td><td colspan="2"></td><td><strong>29</strong></td><td>7</td><td>49</td><td></td><td>3</td><td></td><td>73</td><td>3.5</td><td>5.7</td><td>373</td></tr>
-        <tr><td>139</td><td>2215</td><td colspan="7"></td><td>11</td><td>41</td><td></td><td>6</td><td>12</td><td><strong>176</strong></td><td>4</td><td colspan="2"></td><td>11</td><td>3.2</td><td>4.6</td><td>270</td></tr>
+                  <tr><td>139</td><td>2215</td><td colspan="7"></td><td>11</td><td>41</td><td></td><td>6</td><td>12</td><td><strong>176</strong></td><td>4</td><td colspan="2"></td><td>11</td><td>3.2</td><td>4.6</td><td>270</td></tr>
 
         <!-- Group 8 -->
         <tr><td>138</td><td>2234</td><td colspan="6"></td><td>12</td><td></td><td>11</td><td></td><td>3</td><td><strong>81</strong></td><td>111</td><td colspan="3"></td><td>15</td><td>2.1</td><td>3.7</td><td>409</td></tr>
@@ -1146,6 +1123,7 @@
         <tr><td>116</td><td>2314</td><td></td><td>7</td><td colspan="2"></td><td><strong>28</strong></td><td colspan="3"></td><td><strong>29</strong></td><td>24</td><td>33</td><td>8</td><td colspan="3"></td><td>11</td><td>161</td><td>7.2</td><td>5.7</td><td>309</td></tr>
         <tr><td>111</td><td>2366</td><td colspan="7"></td><td>11</td><td>32</td><td>5</td><td></td><td>52</td><td>157</td><td></td><td>4</td><td>3</td><td>33</td><td>8.6</td><td>5.0</td><td>223</td></tr>
         <tr><td>063</td><td>2379</td><td colspan="7"></td><td>13</td><td>6</td><td colspan="2"></td><td>60</td><td><strong>206</strong></td><td colspan="2"></td><td>15</td><td></td><td>-</td><td>-</td><td>-</td></tr>
+
         <!-- Group 9 -->
         <tr><td>136</td><td>2404</td><td colspan="8"></td><td>12</td><td></td><td><strong>25</strong></td><td><strong>72</strong></td><td>145</td><td colspan="2"></td><td>3</td><td>33</td><td>5.4</td><td>4.6</td><td>400</td></tr>
         <tr><td>085</td><td>2430</td><td colspan="6"></td><td>15</td><td>12</td><td colspan="3"></td><td>15</td><td><strong>198</strong></td><td colspan="2"></td><td>9</td><td>24</td><td>14.3</td><td>5.5</td><td>258</td></tr>
@@ -1170,6 +1148,52 @@
     </table>
   </div>
 </figure>
+
+<script>
+  (function () {
+    const table = document.querySelector("#table-10-3 table");
+    if (!table) return;
+
+    // Expand colspan cells in tbody so every row has 22 aligned columns
+    table.querySelectorAll("tbody tr").forEach(tr => {
+      Array.from(tr.cells).forEach(td => {
+        const span = parseInt(td.getAttribute("colspan"), 10);
+        if (span > 1) {
+          td.removeAttribute("colspan");
+          for (let i = 1; i < span; i++) {
+            tr.insertBefore(document.createElement("td"), td.nextSibling);
+          }
+        }
+      });
+    });
+
+    const headers = table.querySelectorAll("tr.column-header th");
+    const rows = table.querySelectorAll("tbody tr");
+    let selectedCol = null;
+
+    function toggleCol(colIdx, cls, add) {
+      if (colIdx < 2 || colIdx > 18) return;
+      headers[colIdx].classList.toggle(cls, add);
+      rows.forEach(tr => tr.cells[colIdx]?.classList.toggle(cls, add));
+    }
+
+    function bindColEvents(el, idx) {
+      if (idx < 2 || idx > 18) return;
+      el.style.cursor = "pointer";
+      el.addEventListener("mouseenter", () => toggleCol(idx, "col-hover", true));
+      el.addEventListener("mouseleave", () => toggleCol(idx, "col-hover", false));
+      el.addEventListener("click", () => {
+        if (selectedCol !== null) toggleCol(selectedCol, "col-selected", false);
+        selectedCol = selectedCol === idx ? null : idx;
+        if (selectedCol !== null) toggleCol(selectedCol, "col-selected", true);
+      });
+    }
+
+    headers.forEach((th, idx) => bindColEvents(th, idx));
+    rows.forEach(tr => Array.from(tr.cells).forEach((td, idx) => bindColEvents(td, idx)));
+  })();
+</script>
+
 
 
 
