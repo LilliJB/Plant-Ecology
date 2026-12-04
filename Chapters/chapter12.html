@@ -421,84 +421,80 @@
 
 <script>
   (function () {
-    // 0-indexed column boundaries separating the 10 associations (J -> A):
-    // J (0-3) | I (5-9) | H (11-29) | G (31-42) | F (44-67) | E (69-83) | D (85-88) | C (90-102) | B (104-123) | A (125-139)
-    const groupEnds = new Set([4, 10, 30, 43, 68, 84, 89, 103, 124]);
-
-    // 1. Association letters (J -> A)
+    // 1. Association letters aligned above their stand clusters (J -> A)
     const assocRow =
       " J     I           H                G                  F                     E         D        C              B                A       ";
 
-    // 2. Three-digit stand numbers read vertically (140 columns)
+    // 2. Three-digit stand numbers read vertically (144 columns)
     const standDigits = [
       "            1111 111111 1111111111111111                                  1111                        1111111111111111                ",
       "4444 43334 2212313302222223333 010001011111 990001889999908866667777 889967777888977 4444 233244233444 22   11   1111112222223333 555563455555666",
       "1234 57890 45824956301367890123 825690734567 79024168901345135024780168 476892579012234 1569 7016488289037 032376968134578124593467 5678152024913356"
     ];
 
-    // 3. Species rows: [ "GENU SPEC", "140-char value string", isNewHorizontalGroup ]
+    // 3. Species rows: [ "GENU SPEC", "144-char value string", isNewHorizontalGroup ]
     const speciesRows = [
       // Group 1
-      ["PALU SQUA", " 545 55 4                                                                                                                                   ", true],
-      ["SALI CORD", " 445                                                                                                                                        ", false],
+      ["PALU SQUA", " 545 55 4                                                                                                                                       ", true],
+      ["SALI CORD", " 445                                                                                                                                            ", false],
 
       // Group 2
-      ["SALI CAND", " 5554 5  3                                                                                                                                  ", true],
-      ["POTE PALU", " 53  5                           4 5                                                                                                        ", false],
+      ["SALI CAND", " 5554 5  3                                                                                                                                      ", true],
+      ["POTE PALU", " 53  5                           4 5                                                                                                            ", false],
 
       // Group 3
-      ["CARE AQUA", " 5553 55455    45   553  5 555                                                                                                              ", true],
-      ["CARE RARI", " 4    555                  5                                                                                                                ", false],
+      ["CARE AQUA", " 5553 55455    45   553  5 555                                                                                                                  ", true],
+      ["CARE RARI", " 4    555                  5                                                                                                                    ", false],
 
       // Group 4
-      ["AULA PALU", " 4 55     55                                                                                                                                ", true],
-      ["RANU PALA", "      5            4                                                                                                                        ", false],
+      ["AULA PALU", " 4 55     55                                                                                                                                    ", true],
+      ["RANU PALA", "      5            4                                                                                                                            ", false],
 
       // Group 5
-      ["SAXI HIRC", " 5 4 45555  4 5355      4                3                                                                                                  ", true],
-      ["SCOR SCOR", "     555 3 45555545  55    5 4     55 5     5                                                                                               ", false],
-      ["CARE DIAN", "         45  3534354555  53 54535  4 3343 4                                                                                                 ", false],
-      ["ERIO RUSS", "   5    5335 5553555555555555555 355455455555 3 455        33         5                                                                     ", false],
-      ["CALL GIGA", "        55554  55545535555555555 3355 5554   5         5                                                                                    ", false],
-      ["DREP FLUI", "     3       5              3 53     4                                                                                                      ", false],
+      ["SAXI HIRC", " 5 4 45555  4 5355      4                3                                                                                                      ", true],
+      ["SCOR SCOR", "     555 3 45555545  55    5 4     55 5     5                                                                                                   ", false],
+      ["CARE DIAN", "         45  3534354555  53 54535  4 3343 4                                                                                                     ", false],
+      ["ERIO RUSS", "   5    5335 5553555555555555555 355455455555 3 455        33         5                                                                         ", false],
+      ["CALL GIGA", "        55554  55545535555555555 3355 5554   5         5                                                                                        ", false],
+      ["DREP FLUI", "     3       5              3 53     4                                                                                                          ", false],
 
       // Group 6
-      ["ARCT FULV", "   3      43 555 55 553     5     5 5555        5   5 3        553      55                                                                  ", true],
-      ["CARE SALI", "          5 55                    553                                                                                                       ", false],
-      ["ERIO ANGU", "          3                 5     343                                                                                                       ", false],
-      ["RANU GMEL", "                                     3                                                                                                      ", false],
-      ["UTRI INTE", "                               3   4 33                                                                                                     ", false],
-      ["PEDI SP  ", "              3  5 53 553        55554                                                                                                      ", false],
+      ["ARCT FULV", "   3      43 555 55 553     5     5 5555        5   5 3        553      55                                                                      ", true],
+      ["CARE SALI", "          5 55                    553                                                                                                           ", false],
+      ["ERIO ANGU", "          3                 5     343                                                                                                           ", false],
+      ["RANU GMEL", "                                     3                                                                                                          ", false],
+      ["UTRI INTE", "                               3   4 33                                                                                                         ", false],
+      ["PEDI SP  ", "              3  5 53 553        55554                                                                                                          ", false],
 
       // Group 7
-      ["DREP UNCI", "                           45        5     3 3                                                                                              ", true],
-      ["CARD PRAT", "          555555 5555555555555 555555555555 555555455555535555      4 35                                                                    ", false],
-      ["CALA NEGL", " 3     33 555555 5555555555555 555555555555 555555555555555454  45 5355 3  3 55                                                             ", false],
-      ["EPIL PALU", " 3        443433335555445555 3   43 354 33 555545554 355 53555555 5  3 5 43 55                                                              ", false],
-      ["DREP REVO", "                                        5     3                  5    4    4                                                                ", false],
-      ["DREP ADUN", "                            5      3 3 44 3                                                                                                 ", false],
+      ["DREP UNCI", "                           45        5     3 3                                                                                                  ", true],
+      ["CARD PRAT", "          555555 5555555555555 555555555555 555555455555535555      4 35                                                                        ", false],
+      ["CALA NEGL", " 3     33 555555 5555555555555 555555555555 555555555555555454  45 5355 3  3 55                                                                 ", false],
+      ["EPIL PALU", " 3        443433335555445555 3   43 354 33 555545554 355 53555555 5  3 5 43 55                                                                  ", false],
+      ["DREP REVO", "                                        5     3                  5    4    4                                                                    ", false],
+      ["DREP ADUN", "                            5      3 3 44 3                                                                                                     ", false],
 
       // Group 8 (Lower half of figure)
-      ["STEL CRAS", "      33  3455 5455555544 33 53553553355 555355555555 555555555555 5 353555555 3 5                                                          ", true],
-      ["CAMP STEL", "                                      5  54 3 4  345    5535                                                                                ", false],
-      ["CICU VIRO", "                              3     3433                                                                                                    ", false],
-      ["GALI SR  ", "                         3         355 5    5533                                                                                            ", false],
-      ["CARE GLAR", "                          4 3 3553555 3  3 5554 55 55     5555555555555                                                                   55", false],
-      ["ATRI GLAB", "                          55 3      555 555555553     53 54                     4  3 3                                                      ", false],
-      ["DUPO FISH", "                                     3   5555533  555555555555  3  55 55554355   5                                                   434    55", false],
-      ["MNIU CINC", "                                         4  3  3      3                          5                                                          ", false],
-      ["BRYU PSEU", "  3 33  4335     5     3     5            55 4   333 3 55 5  3            353                                                               ", false],
-      ["DREP EXAM", "                             5        5555 55 44555555353 555 55555555555554 555                                                            ", false],
-      ["CARE SUBS", "           55 5 53 5353533 5555455 355 555555555555 555555555555 545554 55555   5555 555555555555             55555 55555555533 53        ", false],
-      ["FEST RUBR", "                                             5    55555555      5 3     5555 454                                                            ", false],
-      ["HIPP VULG", "                                                             3 5 5 3553355                                                       3 535555555", false],
-      ["PUCC PHRY", "                                                                        5555 555555555555 55333344555555555555555 5555555555 554            ", false],
-      ["MNIU PUNC", "           5                                              3             5544                                                                ", false],
-      ["STEL HUMI", "                                                    553                 555  555455535355 3                                                  ", false],
-      ["POTE EGED", "                                                     5                  455  5                                                              ", false],
-      ["TRIG PALU", "                               4 3        33  33               34           534555                                              55535 355355 545", false],
-      ["RANU HYPE", "                                                                                                                                       3    ", false],
-      ["SENE CONG", "                                     5                         3533                                                             553553 33455 555", false]
+      ["STEL CRAS", "      33  3455 5455555544 33 53553553355 555355555555 555555555555 5 353555555 3 5                                                              ", true],
+      ["CAMP STEL", "                                      5  54 3 4  345    5535                                                                                    ", false],
+      ["CICU VIRO", "                              3     3433                                                                                                        ", false],
+      ["GALI SR  ", "                         3         355 5    5533                                                                                                ", false],
+      ["CARE GLAR", "                          4 3 3553555 3  3 5554 55 55     5555555555555                                                                       55", false],
+      ["ATRI GLAB", "                          55 3      555 555555553     53 54                     4  3 3                                                          ", false],
+      ["DUPO FISH", "                                     3   5555533  555555555555  3  55 55554355   5                                                       434    55", false],
+      ["MNIU CINC", "                                         4  3  3      3                          5                                                              ", false],
+      ["BRYU PSEU", "  3 33  4335     5     3     5            55 4   333 3 55 5  3            353                                                                   ", false],
+      ["DREP EXAM", "                             5        5555 55 44555555353 555 55555555555554 555                                                                ", false],
+      ["CARE SUBS", "           55 5 53 5353533 5555455 355 555555555555 555555555555 545554 55555   5555 555555555555             55555 55555555533 53            ", false],
+      ["FEST RUBR", "                                             5    55555555      5 3     5555 454                                                                ", false],
+      ["HIPP VULG", "                                                             3 5 5 3553355                                                           3 535555555", false],
+      ["PUCC PHRY", "                                                                        5555 555555555555 55333344555555555555555 5555555555 554                ", false],
+      ["MNIU PUNC", "           5                                              3             5544                                                                    ", false],
+      ["STEL HUMI", "                                                    553                 555  555455535355 3                                                      ", false],
+      ["POTE EGED", "                                                     5                  455  5                                                                  ", false],
+      ["TRIG PALU", "                               4 3        33  33               34           534555                                                  55535 355355 545", false],
+      ["RANU HYPE", "                                                                                                                                           3    ", false],
+      ["SENE CONG", "                                     5                         3533                                                                 553553 33455 555", false]
     ];
 
     // 4. Bottom TWINSPAN binary dichotomy rows
@@ -513,6 +509,14 @@
 
     const totalCols = binaryRows[0].length;
     const pad = str => str.padEnd(totalCols, " ");
+
+    // Automatically place a vertical divider at every cluster break in the binary rows
+    const groupEnds = new Set();
+    for (let c = 0; c < totalCols - 1; c++) {
+      if (binaryRows[0][c] !== " " && binaryRows[0][c + 1] === " ") {
+        groupEnds.add(c);
+      }
+    }
 
     function appendCells(tr, str, tagName) {
       const padded = pad(str);
@@ -545,7 +549,7 @@
 
     const tbody = table.createTBody();
 
-    // Render all 46 species rows with horizontal group gaps
+    // Render all 46 species rows (horizontal row hover handled cleanly by CSS)
     speciesRows.forEach(([abbr, values, isNewBlock]) => {
       const tr = tbody.insertRow();
       if (isNewBlock) tr.className = "block-gap";
@@ -562,24 +566,8 @@
       tr.appendChild(document.createElement("td")).className = "sp-code";
       appendCells(tr, binStr, "td");
     });
-
-    // Interactive vertical column hover guide
-    table.addEventListener("mouseover", e => {
-      const cell = e.target.closest("td, th");
-      if (!cell || cell.cellIndex === 0) return;
-      const col = cell.cellIndex;
-      table.querySelectorAll("tr").forEach(r => r.cells[col]?.classList.add("col-hover"));
-    });
-    table.addEventListener("mouseout", e => {
-      const cell = e.target.closest("td, th");
-      if (!cell || cell.cellIndex === 0) return;
-      const col = cell.cellIndex;
-      table.querySelectorAll("tr").forEach(r => r.cells[col]?.classList.remove("col-hover"));
-    });
   })();
 </script>
-
-
 
 
 
