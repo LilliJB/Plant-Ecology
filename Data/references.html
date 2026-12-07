@@ -1,1 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>References - Quantitative and Dynamic Plant Ecology</title>
+<link rel="stylesheet" href="../css/styles.css">
+<style>
+/* References Section & Bibliography Styling */
+.references-section {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 30px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.references-section h2 {
+    color: #2f5d3a;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 24px;
+    border-bottom: 1px solid #dce5de;
+    padding-bottom: 10px;
+}
+.reference-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+.reference-list li {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #222;
+    padding-left: 2em;
+    text-indent: -2em;
+    margin-bottom: 14px;
+}
+.reference-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Alphabetical Jump Bar */
+.alpha-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background-color: #f3f7f4;
+    border-left: 4px solid #2f5d3a;
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin-top: 20px;
+}
+.alpha-nav a {
+    color: #2f5d3a;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+.alpha-nav a:hover {
+    background-color: #dce5de;
+    color: #1e3f26;
+}
+/* Live Search & Filter Bar */
+.search-controls {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px 25px;
+    margin-top: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.search-input-wrap {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+#ref-search {
+    flex: 1;
+    padding: 10px 14px;
+    font-size: 15px;
+    border: 1px solid #b5c9ba;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+#ref-search:focus {
+    border-color: #2f5d3a;
+    box-shadow: 0 0 0 3px rgba(47, 93, 58, 0.15);
+}
+#clear-search {
+    background-color: #eef5f0;
+    color: #2f5d3a;
+    border: 1px solid #b5c9ba;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+}
+#clear-search:hover {
+    background-color: #dce5de;
+}
+.search-status {
+    margin: 10px 0 0 0;
+    font-size: 13.5px;
+    color: #555;
+}
+.no-results-msg {
+    display: none;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 20px;
+    text-align: center;
+    color: #555;
+    font-size: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+/* Dim jump-bar letters that have no visible matches */
+.alpha-nav a.disabled {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../Chapters.html">Chapters</a>
+    <a href="../Data.html">Data</a>
+    <a href="../Index-page.html">Index</a>
+</nav>
+
+<header>
+    <h1>References</h1>
+</header>
+
+<main>
+    <!-- Live Search Bar -->
+    <div class="search-controls">
+        <div class="search-input-wrap">
+            <input 
+                type="search" 
+                id="ref-search" 
+                placeholder="Filter references by author, year, title, or species (e.g. Greig-Smith, 1979, Calluna)..." 
+                aria-label="Filter references"
+            >
+            <button type="button" id="clear-search">Clear</button>
+        </div>
+        <p id="search-status" class="search-status">Showing all references</p>
+    </div>
+
+    <!-- Quick Navigation Bar (Updated with A–Z) -->
+    <div class="alpha-nav" aria-label="Alphabetical reference navigation">
+        <a href="#ref-a">A</a>
+        <a href="#ref-b">B</a>
+        <a href="#ref-c">C</a>
+        <a href="#ref-d">D</a>
+        <a href="#ref-e">E</a>
+        <a href="#ref-f">F</a>
+        <a href="#ref-g">G</a>
+        <a href="#ref-h">H</a>
+        <a href="#ref-i">I</a>
+        <a href="#ref-j">J</a>
+        <a href="#ref-k">K</a>
+        <a href="#ref-l">L</a>
+        <a href="#ref-m">M</a>
+        <a href="#ref-n">N</a>
+        <a href="#ref-o">O</a>
+        <a href="#ref-p">P</a>
+        <a href="#ref-r">R</a>
+        <a href="#ref-s">S</a>
+        <a href="#ref-t">T</a>
+        <a href="#ref-u">U</a>
+        <a href="#ref-v">V</a>
+        <a href="#ref-w">W</a>
+        <a href="#ref-y">Y</a>
+        <a href="#ref-z">Z</a>
+    </div>
+
+    <div id="no-results" class="no-results-msg">
+        No references matched your search.
+    </div>
+
+
+    <!-- Quick Navigation Bar -->
+    <div class="alpha-nav" aria-label="Alphabetical reference navigation">
+        <a href="#ref-a">A</a>
+        <a href="#ref-b">B</a>
+    </div>
+
+    <!-- Section A -->
+    <section id="ref-a" class="references-section">
+        <h2>A</h2>
+        <ul class="reference-list">
+            <li>Agnew, A. D. Q. (1961). The ecology of <em>Juncus effusus</em> L. in North Wales. <em>J. Ecol.</em>, <strong>49</strong>, 83–102.</li>
+            <li>Agnew, A. D. Q. and Haines, R. W. (1960). Studies on the plant ecology of the Jazira of Central Iraq. <em>I. Bull. Col. Sci. Baghdad</em>, <strong>5</strong>, 41–60.</li>
+            <li>Alvin, K. L. (1960). Observations on the lichen ecology of South Haven peninsula, Studland Heath, Dorset. <em>J. Ecol.</em>, <strong>48</strong>, 331–9.</li>
+            <li>Anaya, A. L. and Del Amo, S. (1978). Allelopathic potential of <em>Ambrosia cumanensis</em>. H. B. K. (Compositae) in a tropical zone of Mexico. <em>J. Chem. Ecol.</em>, <strong>4</strong>, 289–304.</li>
+            <li>Anderson, D. J. (1961<em>a</em>). The structure of some upland plant communities in Caernarvonshire. II – The pattern shown by <em>Vaccinium myrtillus</em> and <em>Calluna vulgaris</em>. <em>J. Ecol.</em>, <strong>49</strong>, 731–8.</li>
+            <li>Anderson, D. J. (1961<em>b</em>). The structure of some upland plant communities in Caernarvonshire. I – The pattern shown by <em>Pteridium aquilinum</em>. <em>J. Ecol.</em>, <strong>49</strong>, 369–77.</li>
+            <li>Angevine, M. W. (1983). Variations in the demography of natural populations of the wild strawberries <em>Fragaria vesca</em> and <em>F. virginiana</em>. <em>J. Ecol.</em>, <strong>71</strong>, 959–74.</li>
+            <li>Archibald, E. E. A. (1948). Plant populations – I. A new application of Neyman’s contagious distribution. <em>Ann. Bot., Lond., N.S.</em>, <strong>12</strong>, 221–35.</li>
+            <li>Archibald, E. E. A. (1950). Plant populations – II. The estimation of the number of individuals per unit area of species in heterogenous plant populations. <em>Ann. Bot., Lond., N.S.</em>, <strong>14</strong>, 7–21.</li>
+            <li>Ashby, E. (1935). The quantitative analysis of vegetation. <em>Ann. Bot., Lond.</em>, <strong>49</strong>, 779–802.</li>
+            <li>Ashby, E. (1948). Statistical ecology, a re-assessment. <em>Bot. Rev.</em>, <strong>14</strong>, 222–34.</li>
+            <li>Ashby, E. and Pidgeon, I. M. (1942). A new quantitative method of analysis of plant communities. <em>Aust. J. Sci.</em>, <strong>5</strong>, 19.</li>
+            <li>Aspinall, D. and Milthorpe, F. L. (1959). An analysis of competition between barley and white persicaria. I. The effects on growth. <em>Ann. appl. Biol.</em>, <strong>47</strong>, 156–72.</li>
+            <li>Austin, M. P. (1968). Pattern in a <em>Zerna erecta</em> dominated community. <em>J. Ecol.</em>, <strong>56</strong>, 197–218.</li>
+            <li>Austin, M. P. (1980). Searching for a model for use in vegetation analysis. <em>Vegetatio</em>, <strong>42</strong>, 11–21.</li>
+            <li>Austin, M. P. (1981). Permanent quadrats: An interface for theory and practice. <em>Vegetatio</em>, <strong>46</strong>, 1–10.</li>
+            <li>Austin, M. P. and Greig-Smith, P. (1968). The application of quantitative methods to vegetation survey. II. Some methodological problems of data from rain forest. <em>J. Ecol.</em>, <strong>56</strong>, 827–44.</li>
+            <li>Austin, M. P. and Noy-Meir, I. (1971). The problem of non-linearity in ordination: Experiments with two-gradient models. <em>J. Ecol.</em>, <strong>59</strong>, 763–74.</li>
+            <li>Austin, M. P. and Orloci, L. (1966). Geometric models in ecology. II. An evaluation of some ordination techniques. <em>J. Ecol.</em>, <strong>54</strong>, 217–27.</li>
+        </ul>
+    </section>
+
+    <!-- Section B -->
+    <section id="ref-b" class="references-section">
+        <h2>B</h2>
+        <ul class="reference-list">
+            <li>Barclay-Estrup, P. and Gimingham, C. H. (1969). The description and interpretation of cyclical processes in a heath community. I. Vegetational change in relation to the <em>Calluna</em> cycle. <em>J. Ecol.</em>, <strong>57</strong>, 737–58.</li>
+            <li>Barclay-Estrup, P. (1971). The description and interpretation of cyclical processes in a heath community. III. Micro-climate in relation to the <em>Calluna</em> cycle. <em>J. Ecol.</em>, <strong>59</strong>, 143–66.</li>
+            <li>Barkman, J. J. (1949). Le Fabronietum pusillae et quelques autres associations épiphytiques du Tessin. (Suisse Meridionale.) <em>Vegetatio</em>, <strong>2</strong>, 309.</li>
+            <li>Barnes, H. and Stanbury, F. A. (1951). A statistical study of plant distribution during the colonization and early development of vegetation on china clay residues. <em>J. Ecol.</em>, <strong>39</strong>, 171–81.</li>
+            <li>Beard, J. S. (1949). The natural vegetation of the Windward and Leeward Islands. <em>Oxf. For. Mem.</em>, No. 21.</li>
+<li>Bedford, Duke of, and Pickering, S. U. (1919). <em>Science and Fruit growing</em>. Macmillan, London.</li>
+            <li>Beschel, R. E. (1961). Dating rock surfaces by lichen growth and its application to glaciology and physiography (Lichenometry). <em>Geology of the Arctic</em>. 1044–62. Univ. Toronto Press.</li>
+            <li>Billings, W. D. and Mooney, H. A. (1959). An apparent frost hummock-sorted polygon cycle in the alpine tundra of Wyoming. <em>Ecology</em>, <strong>40</strong>, 16–20.</li>
+            <li>Bjorkman, O. and Holmgren, P. (1963). Adaptability of the photosynthetic apparatus to light intensity in ecotypes from exposed and shaded habitats. <em>Physiol. Plant.</em>, <strong>16</strong>, 889–914.</li>
+            <li>Black, J. N. (1955). The influence of depth of sowing and temperature on pre-emergence weight changes in subterranean clover (<em>Trifolium subterraneum</em> L.) <em>Aust. J. Agric. Res.</em>, <strong>6</strong>, 203.</li>
+            <li>Black, J. N. (1956). The influence of seed size and depth of sowing on pre-emergence and early vegetative growth of subterranean clover (<em>Trifolium subterraneum</em> L.) <em>Aust. J. Agric. Res.</em>, <strong>7</strong>, 98–109.</li>
+            <li>Black, J. N. (1958). Competition between plants of different initial seed sizes in swards of subterranean clover (<em>Trifolium subterraneum</em> L.) with particular reference to leaf area and the light microclimate. <em>Aust. J. Agric. Res.</em>, <strong>9</strong>, 299–318.</li>
+            <li>Black, J. N. (1960). The significance of petiole length, leaf area, and light interception in competition between strains of subterranean clover (<em>Trifolium subterraneum</em> L.) grown in swards. <em>Aust. J. Agric. Res.</em>, <strong>11</strong>, 277–91.</li>
+            <li>Blackman, G. E. (1935). A study by statistical methods of the distribution of species in grassland associations. <em>Ann. Bot., Lond.</em>, <strong>49</strong>, 749–78.</li>
+            <li>Blackman, G. E. (1942). Statistical and ecological studies in the distribution of species in plant communities. I. Dispersion as a factor in the study of changes in plant populations. <em>Ann. Bot., Lond.</em>, <strong>6</strong>, 351–70.</li>
+            <li>Braun-Blanquet, J. (1927). <em>Pflanzensoziologie</em>. Springer, Wien.</li>
+            <li>Braun–Blanquet, J. (1932). <em>Plant Sociology</em>.</li>
+            <li>Braun-Blanquet, J. (1951). <em>Pflanzensoziologie</em>, 2nd edn. Springer, Wien.</li>
+            <li>Bray, R. J. and Curtis, J. T. (1957). An ordination of the upland forest communities of southern Wisconsin. <em>Ecol. Monogr.</em>, <strong>27</strong>, 325–49.</li>
+            <li>Brereton, A. J. (1971). The structure of the species populations in the initial stages of salt-marsh succession. <em>J. Ecol.</em>, <strong>59</strong>, 321–38.</li>
+            <li>Brown, R. T. and Curtis, T. T. (1952). The upland conifer-hardwood forests of northern Wisconsin, <em>Ecol. Monogr.</em>, <strong>22</strong>, 217–34.</li>
+            <li>Burden, J. J. (1980<em>a</em>). Intra-specific diversity in a natural population of <em>Trifolium repens</em>. <em>J. Ecol.</em>, <strong>68</strong>, 717–35.</li>
+            <li>Burden, J. J. (1980<em>b</em>). Variation in disease-resistance within a population of <em>Trifolium repens</em>. <em>J. Ecol.</em>, <strong>68</strong>, 737–44.</li>
+        </ul>
+    </section>
+    <!-- Section C -->
+    <section id="ref-c" class="references-section">
+        <h2>C</h2>
+        <ul class="reference-list">
+            <li>Cain, S. A. (1932). Concerning certain phytosociological concepts. <em>Ecol. Mongor.</em>, <strong>2</strong>, 475.</li>
+            <li>Cain, S. A. (1934). Studies on virgin hardwood forest. II. – A comparison of quadrat sizes in a quantitative phytosociological study of Nash’s Woods, Posey County, Indiana. <em>Amer. Midl. Nat.</em>, <strong>15</strong> 529.</li>
+            <li>Cain, S. A. (1938). The species-area curve. <em>Amer. Midl. Nat.</em>, <strong>19</strong>, 573.</li>
+            <li>Caldwell, P. A. (1957). The spatial development of <em>Spartina</em> colonies growing without competition. <em>Ann. Bot., Lond.</em>, <strong>21</strong>, 203–16.</li>
+            <li>Cavers, P. B. and Harper, J. L. (1966). Germination polymorphism in <em>Rumex crispus</em> and <em>Rumex obtusifolius</em>. <em>J. Ecol.</em>, <strong>54</strong>, 367–82.</li>
+            <li>Chadwick, M. J. (1960). <em>Nardus stricta</em>, a weed of hill grazings. <em>The Biology of Weeds</em>. Blackwell Sci. Pub., Oxford.</li>
+            <li>Chou, C-H. and Muller, C. H. (1972). Allelopathic mechanisms of <em>Artostaphylos glandulosa</em> var. <em>zacaensis</em>. <em>Amer. Mid. Nat.</em>, <strong>88</strong>, 324–47.</li>
+            <li>Christian, C. S. and Perry, R. A. (1953). The systematic description of plant communities by the use of symbols. <em>J. Ecol.</em>, <strong>41</strong>, 100–5.</li>
+            <li>Clapham, A. R. (1936). Overdispersion in grassland communities and the use of statistical methods in plant ecology. <em>J. Ecol.</em>, <strong>24</strong>, 332–51.</li>
+            <li>Clarke, G. M. (1980). <em>Statistics and Experimental Design</em>. Edward Arnold, London.</li>
+            <li>Clements, F. E. (1904). Development and structure of vegetation. <em>Rep. Bot. Surv. Nebra.</em>, <strong>7</strong>.</li>
+           <li>Clements, F. E. (1916). Plant succession. An analysis of the development of vegetation. <em>Carnegie Inst. Washington</em>. No. 242.</li>
+            <li>Colinvaux, P. A. (1973). <em>Introduction to Ecology</em>. Wiley, New York.</li>
+            <li>Connell, J. H. and Slatyer, R. O. (1977). Mechanisms of succession in natural communities and their role in community stability and organization. <em>Amer. Natur.</em>, <strong>111</strong>, 1119–44.</li>
+            <li>Cooper, C. F. (1960). Changes in vegetation. Structure and growth of south-western pine forests since white settlement. <em>Ecol. Monogr.</em>, <strong>30</strong>, 129–64.</li>
+            <li>Cooper, C. F. (1961). Pattern in ponderosa pine forests. <em>Ecology</em>, <strong>42</strong>, 493–9.</li>
+            <li>Cooper, W. S. (1923). The recent ecological history of Glacier Bay, Alaska. <em>Ecology</em>, <strong>6</strong>, 197.</li>
+            <li>Cooper, W. S. (1926). The fundamentals of vegetational change. <em>Ecology</em>, <strong>7</strong>, 391–413.</li>
+            <li>Cooper, W. S. (1931). A third expedition to Glacier Bay, Alaska. <em>Ecology</em>, <strong>12</strong>, 61–95.</li>
+            <li>Cooper, W. S. (1937). The problem of Glacier Bay, Alaska. A study of glacier variations. <em>Geogr. Rev.</em>, <strong>27</strong>, 37–62.</li>
+            <li>Cooper, W. S. (1939). A fourth expedition to Glacier Bay, Alaska. <em>Ecology</em>, <strong>20</strong>, 130–59.</li>
+            <li>Cottam, G. (1949). The phytosociology of an oak wood in south-western Wisconsin. <em>Ecology</em>, <strong>30</strong>, 271–87.</li>
+            <li>Cottam, G. and Curtis, J. T. (1956). The use of distance measures in phytosociological sampling. <em>Ecology</em>, <strong>37</strong>, 451–60.</li>
+            <li>Cowles, H. C. (1899). The ecological relations of the vegetation on the sand dunes of Lake Michigan. <em>Bot. Gaz.</em>, <strong>27</strong>, 95–117, 167–202, 281–308, 361–91.</li>
+            <li>Cowles, H. C. (1901). The physiographic ecology of Chicago and vicinity. A study of the origin, development and classification of plant societies. <em>Bot. Gaz.</em>, <strong>31</strong>, 73.</li>
+            <li>Cowles, S. (1982). Preliminary results investigating the effect of lichen ground cover on the growth of black spruce. <em>Nat. Can.</em>, <strong>109</strong>, 573–81.</li>
+            <li>Crocker, R. L. and Major, J. (1955). Soil development in relation to vegetation and surface age at Glacier Bay, Alaska. <em>J. Ecol.</em>, <strong>43</strong>, 427–48.</li>
+            <li>Curtis, J. T. (1947). The paloverde forest type near Gonivaves, Haiti, and its relation to the surrounding vegetation. <em>Caribb. Forester</em>, <strong>8</strong>, 1–26.</li>
+            <li>Curtis, J. T. and McIntosh, R. P. (1950). The inter-relations of certain analytic and synthetic phytosociological characters. <em>Ecology</em>, <strong>31</strong>, 434–55.</li>
+            <li>Curtis, J. T. and McIntosh, R. P. (1951). An upland forest continuum in the prairies-forest border region of Wisconsin. <em>Ecology</em>, <strong>32</strong>, 476–96.</li>
+        </ul>
+    </section>
+    <!-- Section D -->
+    <section id="ref-d" class="references-section">
+        <h2>D</h2>
+        <ul class="reference-list">
+            <li>Dagnelie, P. (1960). Contribution à l’étude des communautés végétales par l’analyse factorielle. <em>Bull. Serv. Carte. Phytogeogr. Sér. B.</em>, <strong>5</strong>, 7–71, 93–195.</li>
+            <li>Dahl, E. and Hadač, E. (1949). Homogeneity of plant communities. <em>Studia bot. Cechosl.</em>, <strong>10</strong>, 159–76.</li>
+            <li>Dale, M. B. (1975). On objectives of methods of ordination. <em>Vegetatio</em>, <strong>30</strong>, 15–32.</li>
+            <li>David, F. N. and Moore, P. G. (1954). Notes on contagious distributions in plant populations. <em>Ann. Bot., Lond.</em>, N.S. <strong>18</strong>, 47–53.</li>
+            <li>Davis, T. A. W. and Richards. P. W. (1933–4). The vegetation of Moraballi Creek, British Guiana, an ecological study of a limited area of Tropical Rain Forest. Parts I and II. <em>J. Ecol.</em>, <strong>21</strong>, 350–84; <strong>22</strong>, 106–55.</li>
+            <li>De Candolle, A. P. (1832). <em>Physiologie végétale</em>, T. 3, 1474–5. Paris.</li>
+            <li>De Vries, D. M. (1953). Objective combinations of species <em>Acta bot. neerl.</em>, <strong>1</strong>, 497–9.</li>
+            <li>Dice, L. R. (1952). Measure of the spacing between individuals within a population. <em>Contr. Lab. vertebr. Biol. Univ. Mich.</em>, <strong>55</strong>, 1–23.</li>
+            <li>Dietvorst, P. Maarel, E. van der, and Pulten, H. van der. (1982). A new approach to the minimal area of a plant community. <em>Vegetatio</em>, <strong>50</strong>, 77–91.</li>
+            <li>Donald, C.M. (1951). <em>Aust. J. Agric. Res.</em>, <strong>2</strong>, 355.</li>
+            <li>Donald, C.M. (1961). <em>Symp. Soc. Exp. Biol.</em>, <strong>51</strong>, 282–313.</li>
+            <li>Draper, N. and Smith, H. (1981). <em>Applied Regression Analysis</em>. John Wiley, New York.</li>
+            <li>Drury, W. H. and Nisbet, I. C. T. (1973). Succession. <em>J. Arnold, Arboretum</em>, <strong>54</strong>, 331–68.</li>
+            <li>Du Rietz, G. E. (1921). <em>Zur methodlogischen Grundlage der Modernen Pflanzensoziologie. Akad. Abh. Uppsala</em>.</li>
+        </ul>
+    </section>
+
+    <!-- Section E -->
+    <section id="ref-e" class="references-section">
+        <h2>E</h2>
+        <ul class="reference-list">
+            <li>Egler, F.E. (1954). Vegetation science concepts. I. Initial floristic composition – a factor in old-field vegetation development. <em>Vegetatio</em>, <strong>4</strong>, 412–17.</li>
+            <li>Ellenberg, H. (1979). <em>Zeigerwerte der Gefässpflanzen Mitteleuropas</em> 2nd edn. <em>Scripta Geobotanica, 9</em>. Goltze, Göttingen.</li>
+              <li>Emmett, H. E. G. and Ashby, E. (1934). Some observations between H-ion concentration of the soil and plant succession. <em>Ann. Bot., Lond.</em>, <strong>68</strong>, 869.</li>
+
+        </ul>
+    </section>
+
+    <!-- Section F -->
+    <section id="ref-f" class="references-section">
+        <h2>F</h2>
+        <ul class="reference-list">
+            <li>Evans, F. C. (1952). The influence of size of quadrat on the distributional patterns of plant populations. <em>Contr. Lab. vertebr. Biol. Univ. Mich.</em>, <strong>54</strong>, 1–15.</li>
+            <li>Field, W. O. (1947). Glacier recession in Muir Inlet, Glacier Bay, Alaska. <em>Geogr. Rev.</em>, <strong>37</strong>, 369–99.</li>
+            <li>Fisher, R. A. (1940). The precision of discriminant functions. <em>Ann. Eugenics</em>, <strong>10</strong>, 422–9.</li>
+            <li>Fisher, R. A. and Yates, F. (1948). <em>Statistical tables for biological, agricultural and medical research</em>. Oliver and Boyd, London.</li>
+            <li>Fisher, R. A. and Yates, F. (1957). <em>Statistical Tables</em>, 5th edition. Oliver and Boyd, London.</li>
+            <li>Flenley, J. R. (1969). The vegetation of the Wabag region, New Guinea highlands: A numerical study. <em>J. Ecol.</em>, <strong>57</strong>, 465–90.</li>
+            <li>Friedman, J., Orshan, G. and Ziger-Cfir, Y. (1977). Suppression of annuals by <em>Artemisia herba-alba</em> in the Negev desert of Israel. <em>J. Ecol.</em>, <strong>65</strong>, 413–26.</li>
+        </ul>
+    </section>
+
+    <!-- Section G -->
+    <section id="ref-g" class="references-section">
+        <h2>G</h2>
+        <ul class="reference-list">
+            <li>Gates, M. A. and Hansell, R. I. C. (1983). On the distinctness of clusters. <em>J. Theor. Biol.</em>, <strong>101</strong>, 263–73.</li>
+            <li>Gauch, H.G. Jr. (1982). <em>Multivariate Analysis in Community Ecology</em>. Cambridge University Press, Cambridge.</li>
+            <li>Gauch, H.G. Jr. and Whittaker, R.H. (1972<em>a</em>). Coenocline simulation. <em>Ecology</em>, <strong>53</strong>, 446–51.</li>
+            <li>Gauch, H.G. Jr. and Whittaker, R.H. (1972<em>b</em>). Comparison of ordination techniques. <em>Ecology</em>, <strong>53</strong>, 868–75.</li>
+            <li>Gauch, H.G. Jr. and Whittaker, R.H. (1976). Simulation of community patterns. <em>Vegetatio</em>, <strong>33</strong>, 13–6.</li>
+            <li>Gauch, H.G. Jr. and Whittaker, R.H. (1981). Hierarchical classification of community data. <em>J. Ecol.</em>, <strong>69</strong>, 537–58.</li>
+            <li>Gauch, H.G. Jr., Whittaker, R.H., and Singer, S.B. (1981). A comparative study of nonmetric ordinations. <em>J. Ecol.</em>, <strong>69</strong>, 135–52.</li>
+            <li>Gauch, H. G. Jr., Whittaker, R. H. and Wentworth, R. T. (1977). A comparative study of reciprocal averaging and other ordination techniques. <em>J. Ecol.</em>, <strong>65</strong>, 157–74.</li>
+            <li>Gimingham, C. H., Pritchard, N. M. and Cormack, R. M. (1966). Interpretation of a vegetational mosaic on limestone in the island of Gotland. <em>J. Ecol.</em>, <strong>54</strong>, 481–502.</li>
+            <li>Gittins, R. (1965). Multivariate approaches to a limestone grassland community. III. A comparative study of ordination and association – analysis. <em>J. Ecol.</em>, <strong>53</strong>, 411–25.</li>
+            <li>Gleason, H. A. (1917). The structure and development of the plant association. <em>Bull. Torrey Bot. Club</em>, <strong>43</strong>, 463–81.</li>
+            <li>Gleason, H.A. (1920). Some applications of the quadrat method. <em>Bull. Torrey Bot. Club</em>, <strong>47</strong>, 21–33.</li>
+            <li>Gleason, H. A. (1922). The vegetational history of the Middle West. <em>Ann. Ass. Amer. Geogr.</em>, <strong>12</strong>, 39–85.</li>
+            <li>Gleason, H.A. (1926). The individualistic concept of the plant association. <em>Bull. Torrey Bot. Club</em>, <strong>53</strong>, 7–26.</li>
+            <li>Godwin, H. and Conway, V. M. (1939). The ecology of a raised bog near Tregaron, Cardiganshire. <em>J. Ecol.</em>, <strong>27</strong>, 313–59.</li>
+            <li>Goodall, D. W. (1952<em>a</em>). Some considerations in the use of point quadrats for the analysis of vegetation. <em>Aust. J. sci. Res.</em>, <strong>5</strong>, 1–41.</li>
+            <li>Goodall, D. W. (1952<em>b</em>). Quantitative aspects of plant distribution. <em>Biol. Rev.</em>, <strong>27</strong>, 194–245.</li>
+            <li>Goodall, D. W. (1953). Objective methods for the classification of vegetation. I. – The use of positive interspecific correlation. <em>Aust. J. Bot.</em>, <strong>1</strong>, 39–63.</li>
+            <li>Goodall, D. W. (1954<em>a</em>). Vegetational classification and vegetational continua. <em>Angew. Pflanzensoziologie</em>, <strong>1</strong>, 168–82.</li>
+            <li>Goodall, D. W. (1954<em>b</em>). Objective methods for the classification of vegetation. 3 – An essay in the use of factor analysis. <em>Aust. J. Bot.</em>, <strong>2</strong>, 304–24.</li>
+            <li>Gorham, E. (1953). Chemical studies on the soils and vegetation of water-logged habitats in the English Lake District. <em>J. Ecol.</em>, <strong>41</strong>, 345–60.</li>
+            <li>Grant, R. E. and Clebsch, E. E. C. (1975). The allelopathic influences of <em>Sassafras albidum</em> in old-field succession in Tennessee. <em>Ecology</em>, <strong>56</strong>, 604–15.</li>
+            <li>Gray, R. and Bonner, J. (1948). Structure, determination and synthesis of a plant growth inhibitor, 3-acetyl-6-methoxybenzaldehyde found in the leaves of <em>Encelia farinosa</em>. <em>J. Amer. chem. Soc.</em>, <strong>70</strong>, 1249–53.</li>
+            <li>Greig-Smith, P. (1952<em>a</em>). The use of random and contiguous quadrats in the study of the structure of plant communities. <em>Ann. Bot., Lond.</em>, N.S. <strong>16</strong>, 293–316.</li>
+            <li>Greig-Smith, P. (1952<em>b</em>). Ecological observations on degraded and secondary forest in Trinidad, British West Indies. <em>J. Ecol.</em>, <strong>40</strong>, 316–30.</li>
+            <li>Greig-Smith, P. (1957). <em>Quantitative Plant Ecology</em>. Butterworths, London.</li>
+            <li>Greig-Smith, P. (1961<em>a</em>). Data on pattern within plant communities. I. – The analysis of pattern. <em>J. Ecol.</em>, <strong>49</strong>, 695–702.</li>
+            <li>Greig-Smith, P. (1961<em>b</em>). Data on pattern within plant communities. II. <em>Ammophila arenaria</em> (L.) Link. <em>J. Ecol.</em>, <strong>49</strong>, 703–8.</li>
+            <li>Greig-Smith, P. (1979). Pattern in vegetation. <em>J. Ecol.</em>, <strong>67</strong>, 755–79.</li>
+            <li>Greig-Smith, P. (1980). The development of numerical classification and ordination. <em>Vegetatio</em>, <strong>42</strong>, 1–9.</li>
+            <li>Greig-Smith, P. (1983). <em>Quantitative Plant Ecology</em>, third edition. Blackwell Scientific Publications. Oxford, London, Edinburgh.</li>
+            <li>Greig-Smith, P., Austin, M. P. and Whitmore, T. C. (1967). The application of quantitative methods to vegetation survey. I. Association – analysis and principal component ordination of rain-forest. <em>J. Ecol.</em>, <strong>55</strong>, 483–503.</li>
+            <li>Grime, J. P. (1974). Vegetation classification by reference to strategies. <em>Nature</em>, <strong>250</strong>, 26–31.</li>
+            <li>Grime, J. P. (1979). <em>Plant Strategies and Vegetation Processes</em>. John Wiley, Chichester.</li>
+            <li>Grime, J. P. (1984). Towards a functional description of vegetation. In: <em>Population structure of Vegetation</em>. Ed. J. White and J. Beeftink. Junk, The Hague.</li>
+        </ul>
+    </section>
+
+    <!-- Section H -->
+    <section id="ref-h" class="references-section">
+        <h2>H</h2>
+        <ul class="reference-list">
+            <li>Hall, J. B. (1967). Some aspects of the ecology of <em>Brachypodium pinnatum</em>. Ph.D. thesis, Imperial College, London.</li>
+            <li>Hall, J.B. (1971). Pattern in a chalk grassland community. <em>J. Ecol.</em>, <strong>59</strong>, 749–62.</li>
+            <li>Handley, W. R. C. (1963). Mycorrhizal associations and <em>Calluna</em> heathland afforestation. <em>Bull. Forest Commun</em>, London, <strong>36</strong>.</li>
+            <li>Harper, J. L. (1960). Factors controlling plant numbers. <em>The Biology of Weeds</em>. (Br. Ecol. Soc. Symp.) Blackwell Sci. Pub., Oxford. pp. 119–32.</li>
+            <li>Harper, J. L. (1961). Approaches to the study of plant competition. <em>Symp. Soc. exp. Biol.</em>, <strong>15</strong>, 1–39.</li>
+            <li>Harper, J. L. (1977). <em>Population Biology of Plants</em>. Academic Press London, New York, San Francisco.</li>
+            <li>Harper, J. L. (1982). After description. In: <em>The Plant Community as a Working Mechanisms</em>. Ed. E. I. Newman, Blackwell Scientific Publications.</li>
+            <li>Harper, J. L. and Chancellor, A. P. (1959). The comparative biology of closely related species living in the same area. IV. <em>Rumex</em>: Interference between individuals in populations of one and two species. <em>J. Ecol.</em>, <strong>47</strong>, 679–95.</li>
+            <li>Harper, J. L. and Clatworthy, J. N. (1963). The comparative biology of closely related species. VI. Analysis of the growth of <em>Trifolium repens</em> and <em>T. fragiferum</em> in pure and mixed populations. <em>J. exp. Bot.</em>, <strong>14</strong>, 172–90.</li>
+            <li>Harper, J. L., Landragin, P. A. and Ludwig, J. W. (1955). The influence of environment on seed and seedling mortality. I. The influence of time of planting on the germination of maize. <em>New Phytol.</em>, <strong>54</strong>, 107–18.</li>
+            <li>Harper, J. L. and McNaughton, J. H. (1962). The comparative biology of closely related species living in the same area. VII. Interference between individuals in pure and mixed populations of <em>Papaver</em> species. <em>New Phytol.</em>, <strong>61</strong>, 175–88.</li>
+            <li>Harper, J.L. and Sagar, G.R. (1953). Some aspects of the ecology of buttercups in permanent grassland. <em>Proc. Br. Weed Control Conf. 1953</em>, pp. 256–65.</li>
+            <li>Harper, J. L., Williams, J. T. and Sagar, G. R. (1965). The behaviour of seeds in soil. I. The heterogeneity of soil surfaces and its role in determining the establishment of plants from seed. <em>J. Ecol.</em>, <strong>53</strong>, 273–86.</li>
+            <li>Harrison, C. M. (1970). The phytosociology of certain English heathland communities. <em>J. Ecol.</em>, <strong>58</strong>, 573–89.</li>
+            <li>Heslop-Harrison, J. (1964). Forty years of Genecology. In <em>Adv. Ecol. Res.</em>, <strong>2</strong>. Academic Press, London.</li>
+            <li>Hill, M. O. (1973). Reciprocal averaging: An eigenvector method of ordination. <em>J. Ecol.</em>, <strong>61</strong>, 237–49.</li>
+            <li>Hill, M. O. (1974). Correspondence analysis. A neglected multivariate method. <em>J. Roy. Stat. Soc. Series C.</em>, <strong>23</strong>, 340–54.</li>
+ <li>Hill, M. O. (1979<em>a</em>). <em>DECORANA – A FORTRAN program for detrended correspondence analysis and reciprocal averaging</em>. Ithaca, N.Y., Cornell University.</li>
+            <li>Hill, M.O. (1979<em>b</em>) <em>TWINSPAN – A FORTRAN program for arranging multi-variate data in an ordered two-way table by classification of the individuals and attributes</em>. Ithaca, N.Y., Cornell University.</li>
+            <li>Hill, M. O., and Gauch, H. G. (1980). Detrended correspondence analysis, an improved ordination technique. <em>Vegetatio</em>, <strong>42</strong>, 47–58.</li>
+            <li>Hirschfeld. H. O. (1935). A connection between correlation and contingency. <em>Proc. Camb. Phil. Soc.</em>, <strong>31</strong>, 520–4.</li>
+            <li>Hope-Simpson, J. F. (1940). On the errors in the ordinary use of subjective frequency estimations in grassland. <em>J. Ecol.</em>, <strong>28</strong>, 193–209.</li>
+            <li>Hopkins, B. (1955). The species-area relations of plant communities. <em>J. Ecol.</em>, <strong>43</strong>, 409–26.</li>
+            <li>Hopkins, B. (1957). The concept of the minimal area. <em>J. Ecol.</em>, <strong>45</strong>, 441–9.</li>
+            <li>Hopkins, B. (1968). Vegetation of the Olokemeji forest reserve, Nigeria. V. The vegetation on the savanna site with special reference to its seasonal changes. <em>J. Ecol.</em>, <strong>56</strong>, 97–115.</li>
+            <li>Horn, H. S. (1974). The ecology of secondary succession. <em>Ann. Rev. Ecol. Syst.</em>, <strong>5</strong>, 25–37.</li>
+            <li>Horn, H. S. (1975). Markovian properties of forest succession. In: <em>Ecology and Evolution of Communities</em>. Ed. M. Cody and J. Diamond. Harvard University Press. Cambridge, Mass.</li>
+            <li>Horn. H. S. (1981). Some causes of variety in patterns of secondary succession. In: <em>Forest Succession. Concepts and application</em>. Ed. D. C. West, H. H. Shugart, and D. B. Botkin. Springer-Verlag. New York, Heidelberg, Berlin.</li>
+            <li>Horsley, S.B. (1977). Allelopathic interference among plants II. Physiological modes of action. In <em>Proceedings of the fourth North American forest biology workshop</em>. H.E.Wilcox and A. F. Hamer, Eds. School of Continuing Education, College of Environmental Science and Forestry, Syracuse, New York.</li>
+            <li>Hulst, R. V. (1978). On the dynamics of vegetation: patterns of environmental and vegetational change. <em>Vegetatio</em>, <strong>38</strong>, 65–75.</li>
+            <li>Hunt, R. (1978). <em>Plant Growth Analysis</em>. Edward Arnold, London.</li>
+            <li>Hunt, R. (1982). <em>Plant Growth Curves</em>. Edward Arnold, London.</li>
+        </ul>
+    </section>
+
+
+    <!-- Section I -->
+    <section id="ref-i" class="references-section">
+        <h2>I</h2>
+        <ul class="reference-list">
+            <li>Ivimey-Cook, R. B., Proctor, M. C. F. and Wigston, D. L. (1969). On the problem of the ‘R/Q’ terminology in multivariate analyses of biological data. <em>J. Ecol.</em>, <strong>57</strong>, 673–5.</li>
+        </ul>
+    </section>
+
+    <!-- Section J -->
+    <section id="ref-j" class="references-section">
+        <h2>J</h2>
+        <ul class="reference-list">
+            <li>Jackson, J. R. and Willemson, R. W. (1976). Allelopathy in the first stages of secondary succession on the piedmont of New Jersey. <em>Amer. J. Bot.</em>, <strong>63</strong>, 1015–23.</li>
+            <li>Jobidon, R. and Thibault, J. R. (1982). Allelopathic growth inhibition of nodulated and unnodulated <em>Alnus crispa</em> seedlings by <em>Populus balsamifera</em>. <em>Amer. J. Bot.</em>, <strong>69</strong>, 1213–23.</li>
+            <li>Johnson, E. A. and Rowe, J. S. (1975). Fire in the wintering ground of the Beverley Caribou herd. <em>Amer. Midl. Nat.</em>, <strong>94</strong>, 1–14.</li>
+            <li>Jones, E. W. (1955–6). Ecological studies on the rain forest of southern Nigeria. IV. – The plateau forest of the Okomu Forest Reserve. <em>J. Ecol.</em>, <strong>43</strong>, 564–94; <strong>44</strong>, 83–117.</li>
+        </ul>
+    </section>
+
+    <!-- Section K -->
+    <section id="ref-k" class="references-section">
+        <h2>K</h2>
+        <ul class="reference-list">
+            <li>Kaminsky, R. (1981). The microbial origin of the allelopathic potential of <em>Adenostoma fasciculatum</em> H &amp; A. <em>Ecol. Monogr.</em>, <strong>51</strong>, 365–82.</li>
+            <li>Kapustka, L. A. and Rice, E. L. (1976). Acetylene reduction (N<sub>2</sub>-fixation) in soil and old field succession in central Oklahoma. <em>Soil Biol. Biochem</em>, <strong>8</strong>, 497–503.</li>
+            <li>Kays, S. and Harper, J.L. (1974). The regulation of plant and tiller density in a grass sward. <em>J. Ecol.</em>, <strong>62</strong>, 97–105.</li>
+            <li>Kendall, M. G. (1957). <em>A course in multivariate analysis</em>. London.</li>
+            <li>Kershaw, K. A. (1957). The use of cover and frequency in the detection of pattern in plant communities. <em>Ecology</em>, <strong>38</strong>, 291–9.</li>
+            <li>Kershaw, K. A. (1958, 1959). An investigation of the structure of a grassland community. I. The pattern of <em>Agrostis tenuis</em>. <em>J. Ecol.</em>, <strong>46</strong>, 571–92; II. The pattern of <em>Dactylis glomerata</em>, <em>Lolium perenne</em> and <em>Trifolium repens</em>; III. Discussion and conclusions. <em>J. Ecol.</em>, <strong>47</strong>, 31–53.</li>
+            <li>Kershaw, K. A. (1960<em>a</em>). The detection of pattern and association. <em>J. Ecol.</em>, <strong>48</strong>, 233–42.</li>
+            <li>Kershaw, K. A. (1960<em>b</em>). Cyclic and pattern phenomena as exhibited by <em>Alchemilla alpina</em>. <em>J. Ecol.</em>, <strong>48</strong>, 443–53.</li>
+            <li>Kershaw, K. A. (1961). Association and co-variance analysis of plant communities. <em>J. Ecol.</em>, <strong>49</strong>, 643–54.</li>
+            <li>Kershaw, K. A. (1962<em>a</em>). Quantitative ecological studies from Landmannahellir, Iceland. I. <em>Eriophorum angustifolium</em>. <em>J. Ecol.</em>, <strong>50</strong>, 163–9.</li>
+            <li>Kershaw, K. A. (1962<em>b</em>). Quantitative ecological studies from Landmannahellir, Iceland. II. The rhizome behaviour of <em>Carex bigelowii</em> and <em>Calamagrostis neglecta</em>. <em>J. Ecol.</em>, <strong>50</strong>, 171–9.</li>
+            <li>Kershaw, K. A. (1962<em>c</em>). Quantitative ecological studies from Landmannahellir, Iceland. III. The variation of performance of <em>Carex bigelowii</em>. <em>J. Ecol.</em>, <strong>50</strong>, 393–9.</li>
+            <li>Kershaw, K. A. (1963). Pattern in vegetation and its causality. <em>Ecology</em>, <strong>44</strong>, 377–88.</li>
+            <li>Kershaw, K. A. (1968). Classification and ordination of Nigerian savanna vegetation. <em>J. Ecol.</em>, <strong>56</strong>, 467–82.</li>
+            <li>Kershaw, K. A. (1976). The vegetational zonation of the East Pen Island salt marshes, Hudson Bay. <em>Can. J. Bot.</em>, <strong>54</strong>, 5–13.</li>
+            <li>Kershaw, K. A. (1977). Studies on lichen-dominated systems. XX. An examination of some aspects of lichen woodlands in Canada. <em>Can. J. Bot.</em>, <strong>55</strong>, 393–410.</li>
+            <li>Kershaw, K. A. (1978). The role of lichens in boreal tundra transition areas. <em>Bryologist</em>, <strong>81</strong>, 294–306.</li>
+            <li>Kershaw, K.A. and Rouse, W.R. (1971). Studies on lichen-dominated systems. II. The growth pattern of <em>Cladonia alpestris</em> and <em>Cladonia rangiferina</em>. <em>Can. J. Bot.</em>, <strong>49</strong>, 1401–10.</li>
+            <li>Kershaw, K. A. and Rouse, W. R. (1973). Studies on a lichen-dominated system. V. A primary survey of a raised beach system in N.W. Ontario. <em>Can. J. Bot.</em>, <strong>51</strong>, 1285–307.</li>
+            <li>Kershaw, K. A. and Rouse, W. R. (1976). The impact of fire on forest and tundra ecosystems. <em>INA Pub. No. QS-8117-000-EE-A1</em>.</li>
+            <li>Kershaw, K. A., Rouse, W. R. and Bunting, B. T. (1975). The impact of fire on forest and tundra ecosystems. <em>INA Pub. No. QS-8038-000-EE-A1</em>.</li>
+            <li>Kershaw, K. A. and Shepherd, R. (1972). Computer display graphics for principal component analysis and vegetation ordination studies. <em>Can. J. Bot.</em>, <strong>50</strong>, 2239–50.</li>
+            <li>Kershaw, K. A. and Smith, M. M. (1978). Studies on lichen-dominated systems. XXI. The control of seasonal rates of net photosynthesis by moisture, light and temperature in <em>Stereocaulon paschale</em> (L.) Hoffm. <em>Can. J. Bot.</em>, <strong>56</strong>, 2825–30.</li>
+            <li>Kershaw, K. A. and Tallis, J. H. (1958). Pattern in the high level <em>Juncus squarrosus</em> community. <em>J. Ecol.</em>, <strong>46</strong>, 739–48.</li>
+        </ul>
+    </section>
+
+    <!-- Section L -->
+    <section id="ref-l" class="references-section">
+        <h2>L</h2>
+        <ul class="reference-list">
+            <li>Larson, D. W. and Kershaw, K. A. (1974). Studies on lichen-dominated systems. VII. Interactions of the general lichen heath with edaphic factors. <em>Can. J. Bot.</em>, <strong>52</strong>, 1163–76.</li>
+            <li>Lawrence, D. B. (1953). Development of vegetation and soil in south-eastern Alaska, with special reference to the accumulation of nitrogen. <em>Final Report ONR, Project NR</em>, pp. 160–83.</li>
+            <li>Lawrence, D. B. (1958). Glaciers and vegetation in south-eastern Alaska. <em>Amer. Scient.</em>, <strong>46</strong>, 89–122.</li>
+            <li>Lazenby, A. (1955). Germination and establishment of <em>Juncus effusus</em> L. The effect of different companion species and of variation in soil and fertility conditions. <em>J. Ecol.</em>, <strong>43</strong>, 103–19.</li>
+            <li>Lodhi, M. A. K. (1979). Inhibition of nitrifying bacteria, nitrification and mineralization in spoil soils as related to their successional stages. <em>Bull. Torrey Bot. Club.</em>, <strong>106</strong>, 284–9.</li>
+            <li>Lodhi, M. A. K. and Killingbeck, K. T. (1980). Allelopathic inhibition of nitrification and nitrifying bacteria in a ponderosa pine. (<em>Pinus ponderosa</em> Dougl.) community. <em>Amer. J. Bot.</em>, <strong>67</strong>, 1423–9.</li>
+            <li>Looney, J. H. H. and Kershaw, K. A. (1985<em>a</em>). Ordination distortion and principal component analysis – some available alternatives. Analysis of a simple linear salt marsh gradient. <em>Vegetatio</em> (in submission).</li>
+            <li>Looney, J. H. H. and Kershaw, K. A. (1985<em>b</em>). Ordination distortion and principal component analysis – some available alternatives. Analysis of a beach ridge data set. <em>Ecology</em> (in submission).</li>
+        </ul>
+    </section>
+
+    <!-- Section M -->
+    <section id="ref-m" class="references-section">
+        <h2>M</h2>
+        <ul class="reference-list">
+            <li>Maarel, E. van der (1982). On the manipulation and editing of phytosociological and ecological data, <em>Vegetatio</em>, <strong>50</strong>, 71–6.</li>
+            <li>Maarel, E. van der, Janssen, J. G. M. and Louppen, J. M. W. (1978). TABORD, a program for structuring phytosociological tables. <em>Vegetatio</em>, <strong>38</strong>, 143–56.</li>
+            <li>MacArthur, R. H. and Wilson, E. O. (1967). <em>The Theory of Island Biography</em>. Princeton University Press, Princeton, N.J.</li>
+        </ul>
+    </section>
+           <li>Maikawa, E. and Kershaw, K. A. (1976). Studies on lichen – dominated systems. XIX. The postfire recovery sequence of Black Spruce-lichen woodland in the Abitau Lake region, N.W.T. <em>Can. J. Bot.</em>, <strong>54</strong>, 2679–87.</li>
+            <li>Marks, P. L. (1974). The role of pin cherry, (<em>Prunus pensylvanica</em> L) in the maintenance of stability in northern hardwood ecosystems. <em>Ecol. Monogr.</em>, <strong>44</strong>, 73–88.</li>
+            <li>McKell, C. M., Perrier, E. R. and Stebbins, G. L. (1960). Responses of two sub-species of orchard grass (<em>Dactylis glomerata</em> subspecies <em>lusitanica</em> and <em>judaica</em>) to increasing soil moisture stress. <em>Ecology</em>, <strong>41</strong>, 772–8.</li>
+            <li>McVean, D. N. and Ratcliffe, D. A. (1962). <em>Plant communities of the Scottish highlands</em>. H.M.S.O., London.</li>
+            <li>Mead, R. (1974). A test for spatial pattern at several scales using data from a grid of contiguous quadrats. <em>Biometrics</em>, <strong>30</strong>, 295–307.</li>
+            <li>Michelmore, A. P. G. (1934). Vegetational succession and regional surveys with special reference to tropical Africa. <em>J. Ecol.</em>, <strong>22</strong>, 313–17.</li>
+            <li>Mooney, H. A. and Billing, W. D. (1961). Comparative physiological ecology of arctic and alpine populations of <em>Oxyria digyna</em>. <em>Ecol. Monogr.</em>, <strong>31</strong>, 1–29.</li>
+            <li>Moore, J. J. (1962). The Braun-Blanquet system. A reassessment. <em>J. Ecol.</em>, <strong>50</strong>, 761–9.</li>
+            <li>Moore. P. G. (1953). A test for non-randomness in plant populations. <em>Ann. Bot., Lond., N.S.</em> <strong>17</strong>, 57–62.</li>
+            <li>Muller, C. H. (1969). Allelopathy as a factor in ecological process. <em>Vegetatio</em>, <strong>18</strong>, 348–57.</li>
+        </ul>
+    </section>
+
+    <!-- Section N -->
+    <section id="ref-n" class="references-section">
+        <h2>N</h2>
+        <ul class="reference-list">
+            <li>Neal, M. W. and Kershaw, K. A. (1973<em>a</em>). Studies on lichen-dominated systems III. Phytosociology of a raised-beach system near Cape Henrietta Maria, N. Ontario. <em>Can. J. Bot.</em>, <strong>51</strong>, 1115–25.</li>
+            <li>Neal, M. W. and Kershaw, K. A. (1973<em>b</em>). Studies on lichen-dominated systems. IV. The objective analysis of Cape Henrietta Maria raised beach systems. <em>Can. J. Bot.</em>, <strong>51</strong>, 1177–90.</li>
+            <li>Newnham, R. M. (1968). A classification of climate by principal component analysis and its relationship to tree species distribution. <em>Forest Sci.</em> <strong>14</strong>, 254–64.</li>
+            <li>Nicholson, L. A. and Robertson, R. A. (1958). Some observations on the ecology on an upland grazing in north-east Scotland with particular reference to Callunetum. <em>J. Ecol.</em>, <strong>46</strong>, 239–70.</li>
+            <li>Noble, I. R. and Slatyer, R. O. (1980). The use of vital attributes to predict successional changes in plant communities subject to recurrent disturbances. <em>Vegetatio</em>, <strong>43</strong>, 5–21.</li>
+            <li>Noy-Meir, I., and Austin, M. P. (1970). Principal component ordination and simulated vegetational data. <em>Ecology</em>, <strong>51</strong>, 551–2.</li>
+            <li>Noy-Meir, I., Walker D. and Williams, W. T. (1975). Data transformations in ecological ordination. II. On the meaning of data standardization. <em>J. Ecol.</em>, <strong>63</strong>, 779–800.</li>
+        </ul>
+    </section>
+
+    <!-- Section O -->
+    <section id="ref-o" class="references-section">
+        <h2>O</h2>
+        <ul class="reference-list">
+            <li>Odum, E. P. (1953). <em>Fundamentals of ecology</em>. W. B. Saunders, Philadelphia.</li>
+            <li>Olson, J. S. (1958). Rates of succession and soil changes on Southern Lake, Michigan, sand dunes. <em>Bot. Gaz.</em>, <strong>119</strong>, 125–70.</li>
+            <li>Orloci, L. (1966). Geometric models in ecology. I. The theory and application of some ordination methods. <em>J. Ecol.</em>, <strong>54</strong>, 193–215.</li>
+            <li>Oswald, H. (1923). <em>Die vegetation des Hochmoores Komosse. Akad. Abh. Uppsala</em>.</li>
+            <li>Ovington, J. D. (1953). A study of invasion by <em>Holcus mollis</em> L. <em>J. Ecol.</em>, <strong>41</strong>, 35–52.</li>
+        </ul>
+    </section>
+
+    <!-- Section P -->
+    <section id="ref-p" class="references-section">
+        <h2>P</h2>
+        <ul class="reference-list">
+            <li>Parker, R. E. (1979). <em>Introductory Statistics for Biology</em>. Edward Arnold, London.</li>
+            <li>Pearson, G. A. (1942). Herbaceous vegetation a factor in natural regeneration of Ponderosa Pine in the south-west. <em>Ecol. Monogr.</em>, <strong>12</strong>, 315–38.</li>
+            <li>Peet, R. K. and Christensen, N. L. (1980). Succession: A population process. <em>Vegetatio</em>, <strong>43</strong>, 131–49.</li>
+            <li>Pénzes, A. (1958). A survival of stoloniferous plant colonies (polycormons) of a relict character. <em>Biologia, Sav.</em>, <strong>13</strong>, 253–64.</li>
+            <li>Pénzes, A. (1960). Über die Morphologie Dynamik und Zönologisch Volle der Sprosskolonien – bildenden Pflanzen (Polycormone). <em>Geobotanika</em>, <strong>6</strong>, 501–515</li>
+            <li>Persson, S. (1981); Ecological indicator values as an aid in the interpretation of ordination diagrams. <em>J. Ecol.</em>, <strong>69</strong>, 71–84.</li>
+            <li>Phillips, J. (1934–5). Succession, development, the climax and the complex organism. An analysis of concepts. Parts I and II. <em>J. Ecol.</em>, <strong>22</strong>, 559–71; <strong>23</strong>, 210–46; <strong>23</strong>, 488–508.</li>
+            <li>Phillips, M. E. (1954<em>a</em>). Studies in the quantitative morphology and ecology of <em>Eriophorum angustifolium</em> Roth. II. Competition and dispersion. <em>J. Ecol.</em>, <strong>42</strong>, 187–210.</li>
+            <li>Phillips, M. E. (1954<em>b</em>). Studies in the quantitative morphology and ecology of <em>Eriophorum angustifolium</em> Roth. III. The leafy shoot. <em>New Phytol.</em>, <strong>53</strong>, 312–43.</li>
+            <li>Pianka, E. R. (1983). <em>Evolutionary Ecology</em>, third edition. Harper and Row, New York.</li>
+            <li>Pickett, S. T. A. (1976). Succession: An evolutionary interpretation. <em>Amer. Natur.</em>, <strong>110</strong>, 107–19.</li>
+            <li>Pickett, S. T. A. (1982). Population patterns through twenty years of oldfield succession. <em>Vegetatio</em>, <strong>49</strong>, 45–59.</li>
+            <li>Pierce, W. G. and Kershaw, K. A. (1976). Studies on lichen-dominated systems. XVII. The colonization of young raised beaches in N.W. Ontario. <em>Can. J. Bot.</em>, <strong>54</strong>, 1672–83</li>
+            <li>Pigott, C. D. (1956). The vegetation of upper Teesdale in the north Pennines. <em>J. Ecol.</em>, <strong>44</strong>, 545–86.</li>
+            <li>Poore, M. E. D. (1955–6). The use of phytosociological methods in ecological investigations. I. The Braun-Blanquet System. <em>J. Ecol.</em>, <strong>43</strong>, 226–44; II. Practical issues involved in an attempt to apply the Braun-Blanquet system. <em>J. Ecol.</em>, <strong>43</strong>, 245–69; III. Practical applications. <em>J. Ecol.</em>, <strong>43</strong>, 606–51; IV. General discussion of phytosiological problems. <em>J. Ecol.</em>, <strong>44</strong>, 28–50.</li>
+            <li>Poore, M. E. D. (1968). Studies in Malaysian rain forest. I. The forests on triassic sediments in Jengka forest reserve. <em>J. Ecol.</em>, <strong>56</strong>, 143–96.</li>
+            <li>Popay, A. I. and Roberts, E. H. (1970<em>a</em>). Factors involved in the dormancy and germination of <em>Capsella bursa-pastoris</em> (L.) Medik. and <em>Senecio vulgaris</em> L. <em>J. Ecol.</em>, <strong>58</strong>, 103–22.</li>
+            <li>Popay, A. I. and Roberts, E. H. (1970<em>b</em>). Ecology of <em>Capsella bursa-pastoris</em> (L.) Medik. and <em>Senecio vulgaris</em> L. in relation to germination behaviour. <em>J. Ecol.</em>, <strong>58</strong>, 123–39.</li>
+            <li>Popma, J., Muncina, L., Tongeren, O., van; and Maarel, E. van der (1983); On the determination of optimal levels in phytosociological classification. <em>Vegetatio</em>, <strong>52</strong>, 66–75.</li>
+            <li>Proctor, J., Anderson, J. M., Chai, P. and Vallack, H. W. (1983). Ecological studies in four contrasting lowland rain forests in Gunung Mulu National Park, Sarawak. <em>J. Ecol.</em>, <strong>71</strong>, 237–60.</li>
+        </ul>
+    </section>
+
+    <!-- Section R -->
+    <section id="ref-r" class="references-section">
+        <h2>R</h2>
+        <ul class="reference-list">
+            <li>Raunkiaer, C. (1909). Formationsundersogelse og Formationsstatisk. <em>Bot. Tidsskr.</em>, <strong>30</strong>, 20–132.</li>
+            <li>Raunkiaer, C. (1928). Dominansareal, Artstacthed og Formationsdominanter. <em>Kgl. Danske Videnskabernes Selskab. Biol. Medd. Kbh.</em>, <strong>7</strong>, 1.</li>
+            <li>Raunkiaer, C. (1934). <em>The Life Forms of Plants and Statistical Plant Geography</em>. Translated by Carter, Fausboll and Tansley; Oxford Univ. Press.</li>
+            <li>Rice, E. L. (1974). <em>Allelopathy</em>. Academic Press, New York.</li>
+            <li>Rice, E. L. (1979). Allelopathy – an update. <em>Bot. Rev.</em>, <strong>45</strong>, 15–109.</li>
+            <li>Richards, P. W. (1936). Ecological observations on the rain forest of Mount Dulit, Sarawak. Parts I and II. <em>J. Ecol.</em>, <strong>24</strong>, 1–37; <strong>24</strong>, 340–60.</li>
+            <li>Richards, P. W. (1952). <em>The Tropical Rain Forest</em>. Univ. Press. Cambridge.</li>
+            <li>Richards, P. W., Tansley, A. G. and Watt, A. S. (1940). The recording of structure, life form and flora of tropical forest communities as a basis for their classification. <em>J. Ecol.</em>, <strong>28</strong>, 224–39.</li>
+            <li>Robinson, R. K. (1972). The production by roots of <em>Calluna vulgaris</em> of a factor inhibitory to growth of some mycorrhizal fungi. <em>J. Ecol.</em>, <strong>60</strong>, 219–24.</li>
+            <li>Rouse, W. R. (1976). Microclimate changes accompanying burning in subarctic lichen woodland. <em>Arctic and Alpine Res.</em>, <strong>8</strong>, 351–76.</li>
+            <li>Russell, E. W. (1961). <em>Soil Conditions and Plant Growth</em>, ninth edition. London.</li>
+        </ul>
+    </section>
+
+    <!-- Section S -->
+    <section id="ref-s" class="references-section">
+        <h2>S</h2>
+        <ul class="reference-list">
+            <li>Sarma, K. K. V. (1974). Allelopathic potential of <em>Echinops echinatus</em> and <em>Solanum swattense</em> on seed germination of <em>Argemone mexicana</em>. <em>Trop. Ecol.</em>, <strong>15</strong>, 156–7.</li>
+            <li>Sarukhán, J. and Harper, J.L. (1973). Studies on plant demography: <em>Ranunculus repens</em> L., <em>R. bulbosus</em> L., and <em>R. acris</em> L. Population flux and survivorship. <em>J. Ecol.</em>, <strong>61</strong>, 675–716.</li>
+            <li>Selleck, G. W. (1960). The climax concept. <em>Bot. Rev.</em>, <strong>26</strong>, 534–45.</li>
+            <li>Silvertown, J.W. (1982). <em>Introduction to Plant Population Ecology</em>. Longman, London and New York.</li>
+            <li>Skellam, J. G. (1952). Studies in statistical ecology. I. Spatial pattern. <em>Biometrica</em>, <strong>39</strong>, 346–62.</li>
+            <li>Snaydon, R. W. (1962). Micro-distribution of <em>Trifolium repens</em> and its relation to soil factors. <em>J. Ecol.</em>, <strong>50</strong>, 133–43.</li>
+            <li>Snedecor, G. W. and Cochran, W. G. (1980). <em>Statistical Methods</em>. (7th Ed.) Iowa State University press, Ames, Iowa.</li>
+            <li>Stokes, P. (1965). Temperature and seed dormancy. <em>Handb. Pfl. Phusoil.</em>, <strong>15</strong>(2), 746–803.</li>
+            <li>Svedburg, T. (1922). Ettbidrag till de statiska metodernas anvandning inom voxtbiologien. <em>Svensk bot. Tidskr.</em>, <strong>16</strong>, 1–8.</li>
+            <li>Swan, J. M. A. (1970). An examination of some ordination problems by use of simulated vegetational data. <em>Ecology</em>, <strong>51</strong>, 89–102.</li>
+
+        </ul>
+    </section>
+
+
+    <!-- Section T -->
+    <section id="ref-t" class="references-section">
+        <h2>T</h2>
+        <ul class="reference-list">
+            <li>Tansley, A. G. (1916). The development of vegetation. <em>J. Ecol.</em>, <strong>4</strong>, 198–204.</li>
+            <li>Tansley, A. G. (1920). The classification of vegetation and the concept of development. <em>J. Ecol.</em>, <strong>8</strong>, 118–49.</li>
+            <li>Thibault, J-R., Fortin J-A. and Smirnoff, W.A. (1982). In vitro allelopathic inhibition of nitrification by balsam poplar and balsam fir. <em>Amer. J. Bot.</em>, <strong>69</strong>, 676–9.</li>
+            <li>Thompson, H. R. (1958). The statistical study of plant distribution patterns using a grid of quadrats. <em>Aust. J. Bot.</em>, <strong>6</strong>, 322–42.</li>
+            <li>Thompson, G. W. (1952). Measures of plant aggregation based on contagious distributions. <em>Contr. Lab. Vertebr. Biol. Univ. Mich.</em>, <strong>53</strong>, 1–16.</li>
+            <li>Thurston, J. M. (1959). <em>The Biology of Weeds</em>. Blackwell. Oxford. pp. 69–82.</li>
+            <li>Toole, E. H., Hendricks, S. B. and Borthwick, H. A. and Toole, V. K. (1956). Physiology of seed germination. <em>A. Rev. Physiol.</em>, <strong>7</strong>, 299–324.</li>
+            <li>Turkington, R. A. (1975). Relationships between neighbours among species of permanent grassland. Ph.D. thesis, University of Wales.</li>
+        </ul>
+    </section>
+
+    <!-- Section U -->
+    <section id="ref-u" class="references-section">
+        <h2>U</h2>
+        <ul class="reference-list">
+            <li>Usher, M. B. (1969). The relation between mean square and block size in the analysis of similar patterns. <em>J. Ecol.</em>, <strong>57</strong>, 505–14.</li>
+            <li>Usher, M. B. (1975). Analysis of pattern in real and artificial plant populations. <em>J. Ecol.</em>, <strong>63</strong>, 569–85.</li>
+        </ul>
+    </section>
+
+    <!-- Section V -->
+    <section id="ref-v" class="references-section">
+        <h2>V</h2>
+        <ul class="reference-list">
+            <li>Vasilevich, V. I. (1961). Association between species and the structures of a phytocoenosis. <em>Dokl. obsch. Sobr. Ak. Nauk, S.S.S.R.</em>, <strong>189</strong>, 1001–4.</li>
+            <li>Vegis, A. (1963). Climatic control of germination, bud break, and dormancy. <em>Environmental Control of Plant Growth</em>, pp. 265–87. N.Y.</li>
+        </ul>
+    </section>
+
+    <!-- Section W -->
+    <section id="ref-w" class="references-section">
+        <h2>W</h2>
+        <ul class="reference-list">
+            <li>Walker, D. (1970). Direction and rate in some British postglacial hydroseres. In: <em>The vegetational history of the British Isles</em>. Ed. D. Walker and R. West. Cambridge University Press, Cambridge.</li>
+            <li>Ward, S. D. (1970). The phytosociology of <em>Calluna-Arctostaphylos</em> heaths in Scotland and Scandinavia. <em>J. Ecol.</em>, <strong>58</strong>, 847–63.</li>
+            <li>Warming, E. (1896). <em>Lehrbuch der Oekologischen. Pflanzengeographie</em>.</li>
+            <li>Warren Wilson, J. (1952). Vegetational patterns associated with soil movement on Jan Mayen Island. <em>J. Ecol.</em>, <strong>40</strong>, 249–64.</li>
+            <li>Watt, A. S. (1919). On the cause of failure of natural regeneration in British oak wood. <em>J. Ecol.</em>, <strong>17</strong>, 173–203.</li>
+            <li>Watt, A. S. (1925). On the ecology of British beechwoods with special reference to their regeneration. II. The development and structure of beech communities on the South Downs. <em>J. Ecol.</em>, <strong>13</strong>, 27–73.</li>
+            <li>Watt, A. S. (1940). Studies in the Ecology of Breckland. IV. The Grass Heath. <em>J. Ecol.</em>, <strong>28</strong>, 42–70.</li>
+            <li>Watt, A. S. (1947<em>a</em>). Pattern and process in the plant community. <em>J. Ecol.</em>, <strong>35</strong>, 1–22.</li>
+            <li>Watt, A. S. (1947<em>b</em>). Contributions to the ecology of bracken. IV. The structure of the community. <em>New Phytol.</em>, <strong>46</strong>, 97–121.</li>
+            <li>Watt, A. S. (1955). Bracken versus heather, a study in plant sociology. <em>J. Ecol.</em>, <strong>43</strong>, 490–506.</li>
+            <li>Watt, A. S. (1962). The effect of excluding rabbits from grassland. A (Xerobrometum) in Brackland, 1936–60. <em>J. Ecol.</em>, <strong>50</strong>, 181–98.</li>
+            <li>Watt, A. S. (1981). Further observations on the effects of excluding rabbits from grassland A in East Breckland: The pattern of change and factors affecting it (1936–73). <em>J. Ecol.</em>, <strong>69</strong>, 509–36.</li>
+            <li>Watt, A. S. and Fraser, G. K. (1933). Tree roots in the field layer. <em>J. Ecol.</em>, <strong>21</strong>, 404–14.</li>
+            <li>Weatherell, J. (1957). The use of nurse species in the afforestation of upland heaths. <em>Quat. J. For.</em>, <strong>LI</strong>, 1–7.</li>
+            <li>Webb, D. A. (1954). Is the classification of plant communities either possible or desirable? <em>Saer. bot. Tidssk.</em>, <strong>51</strong>, 362–70.</li>
+            <li>Welch, J. R. (1960). Observations on deciduous woodland in the eastern province of Tanganyika. <em>J. Ecol.</em>, <strong>48</strong>, 557–73.</li>
+            <li>Went, F. W. (1942). The dependence of certain annual plants on shrubs in South California deserts. <em>Bull. Torrey bot. Cl.</em>, <strong>69</strong>, 100–14.</li>
+            <li>Went, F. W. (1957). <em>The Experimental Control of Plant Growth</em>. Chronica Botanica Co., Waltham.</li>
+            <li>Wernham, C. C. (1951). Cold testing of corn. A chronological and critical review. <em>Pa. St. Coll. Agric. Exp. Sta. Progr. Report No. 47</em>.</li>
+            <li>Whitaker, R. A. (1953). A consideration of climax theory: The climax as a population and pattern. <em>Ecol. Monogr.</em>, <strong>23</strong>, 41–78.</li>
+            <li>White, J. and Harper, J. L. (1970). Correlated changes in plant size and number in plant populations. <em>J. Ecol.</em>, <strong>58</strong>, 467–85.</li>
+            <li>Whitford, P. B. (1949). Distribution of woodland plants in relation to succession and clonal growth. <em>Ecology</em>, <strong>30</strong>, 199–208.</li>
+            <li>Whittaker, R. H. (1967). Gradient analysis of vegetation. <em>Biol. Rev.</em>, <strong>42</strong>, 207–64.</li>
+            <li>Williams, W. T. and Dale, M. B. (1965). Fundamental problems in numerical taxonomy. <em>Adv. Bot. Res.</em>, <strong>2</strong>, 35–68.</li>
+            <li>Williams, W. T. and Lambert, J. M. (1959). Multivariate methods in plant ecology. I. Association analysis in plant communities. <em>J. Ecol.</em>, <strong>47</strong>, 83–101.</li>
+            <li>Williams, W. T. and Lambert, J. M. (1960). Multivariate methods in plant ecology. II. The use of an electronic digital computer for association-analysis. <em>J. Ecol.</em>, <strong>48</strong>, 689–710.</li>
+            <li>Williams, W. T. and Lambert, J. M. (1961). Multivariate methods in plant ecology. III. Inverse association-analysis. <em>J. Ecol.</em>, <strong>49</strong>, 717–29.</li>
+            <li>Woolhouse, H. W. (1981). Aspects of the carbon and energy requirements of photosynthesis considered in relation to environmental constraints. In <em>Physiological ecology: an Evolutionary Approach to Resource Use</em>. Ed. C. R. Townsend and P. Calow. Blackwell, London.</li>
+        </ul>
+    </section>
+
+    <!-- Section Y -->
+    <section id="ref-y" class="references-section">
+        <h2>Y</h2>
+        <ul class="reference-list">
+            <li>Yarranton, G. A. and Green, W. G. E. (1966). The distributional pattern of crustose lichens on limestone cliffs at Rattlesnake Point, Ontario. <em>Bryologist</em>, <strong>69</strong>, 450–61.</li>
+            <li>Yoda, K., Kira, T., Ogawa, H. and Hozumi, H. (1963). Self-thinning in over-crowded pure stands under cultivated and natural conditions. <em>J. Biol. Osaka Cy. Univ.</em>, <strong>14</strong>, 107–29.</li>
+        </ul>
+    </section>
+
+    <!-- Section Z -->
+    <section id="ref-z" class="references-section">
+        <h2>Z</h2>
+        <ul class="reference-list">
+            <li>Zinke, P. J. (1962). The pattern of individual forest trees on soil properties. <em>Ecology</em>, <strong>43</strong>, 130–3.</li>
+        </ul>
+    </section>
+
+
+
+</div>
+
+       </details>
+
+        <a class="back-to-top" href="#top">Back to top</a>
+    </div>
+</main>
+
+
+<footer>
+    <p>&copy; 2026 Quantitative and Dynamic Plant Ecology</p>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('ref-search');
+    const clearBtn = document.getElementById('clear-search');
+    const statusText = document.getElementById('search-status');
+    const noResults = document.getElementById('no-results');
+    const sections = document.querySelectorAll('.references-section');
+    const allItems = document.querySelectorAll('.reference-list li');
+    const navLinks = document.querySelectorAll('.alpha-nav a');
+
+    const totalCount = allItems.length;
+    statusText.textContent = `Showing all ${totalCount} references`;
+
+    function filterReferences() {
+        const query = searchInput.value.trim().toLowerCase();
+        // Support multi-word queries in any order (e.g., "Harper 1977" or "Calluna cycle")
+        const terms = query.split(/\s+/).filter(Boolean);
+        let visibleTotal = 0;
+
+        clearBtn.style.display = query.length > 0 ? 'inline-block' : 'none';
+
+        sections.forEach(section => {
+            const items = section.querySelectorAll('.reference-list li');
+            let sectionVisible = 0;
+
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                const isMatch = terms.every(term => text.includes(term));
+                item.style.display = isMatch ? '' : 'none';
+                if (isMatch) {
+                    sectionVisible++;
+                    visibleTotal++;
+                }
+            });
+
+            // Hide section card if none of its references match
+            section.style.display = sectionVisible > 0 ? '' : 'none';
+
+            // Sync alphabetical jump link state
+            const navLink = document.querySelector(`.alpha-nav a[href="#${section.id}"]`);
+            if (navLink) {
+                navLink.classList.toggle('disabled', sectionVisible === 0);
+            }
+        });
+
+        // Update status counter and empty state
+        if (query.length === 0) {
+            statusText.textContent = `Showing all ${totalCount} references`;
+        } else {
+            statusText.textContent = `Showing ${visibleTotal} of ${totalCount} references`;
+        }
+
+        noResults.style.display = visibleTotal === 0 ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', filterReferences);
+
+    clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterReferences();
+        searchInput.focus();
+    });
+});
+</script>
+
+</body>
+</html>
 
