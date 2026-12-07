@@ -123,6 +123,14 @@
     opacity: 0.35;
     pointer-events: none;
 }
+/* Search Match Highlight */
+.reference-list mark {
+    background-color: #d4e8d8;
+    color: #16331d;
+    padding: 1px 3px;
+    border-radius: 3px;
+    font-weight: inherit;
+}
 
 
 </style>
@@ -691,14 +699,65 @@ document.addEventListener('DOMContentLoaded', () => {
     const noResults = document.getElementById('no-results');
     const sections = document.querySelectorAll('.references-section');
     const allItems = document.querySelectorAll('.reference-list li');
-    const navLinks = document.querySelectorAll('.alpha-nav a');
+
+    // Cache original HTML so <em> and <strong> tags are always restored cleanly
+    allItems.forEach(item => {
+        item.dataset.originalHtml = item.innerHTML;
+    });
 
     const totalCount = allItems.length;
     statusText.textContent = `Showing all ${totalCount} references`;
 
+    function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightTerms(element, terms) {
+        // Restore clean HTML first
+        element.innerHTML = element.dataset.originalHtml;
+        if (!terms.length) return;
+
+        // Sort longest terms first so partial matches don't split longer ones
+        const sortedTerms = [...terms].sort((a, b) => b.length - a.length);
+        const regex = new RegExp(`(${sortedTerms.map(escapeRegExp).join('|')})`, 'gi');
+
+        // Walk only text nodes so HTML tags (<em>, <strong>) are never corrupted
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+            textNodes.push(node);
+        }
+
+        textNodes.forEach(textNode => {
+            const value = textNode.nodeValue;
+            if (!regex.test(value)) return;
+            regex.lastIndex = 0;
+
+            const frag = document.createDocumentFragment();
+            let lastIndex = 0;
+            let match;
+
+            while ((match = regex.exec(value)) !== null) {
+                if (match.index > lastIndex) {
+                    frag.appendChild(document.createTextNode(value.slice(lastIndex, match.index)));
+                }
+                const mark = document.createElement('mark');
+                mark.textContent = match[0];
+                frag.appendChild(mark);
+                lastIndex = regex.lastIndex;
+            }
+
+            if (lastIndex < value.length) {
+                frag.appendChild(document.createTextNode(value.slice(lastIndex)));
+            }
+
+            textNode.parentNode.replaceChild(frag, textNode);
+        });
+    }
+
     function filterReferences() {
         const query = searchInput.value.trim().toLowerCase();
-        // Support multi-word queries in any order (e.g., "Harper 1977" or "Calluna cycle")
         const terms = query.split(/\s+/).filter(Boolean);
         let visibleTotal = 0;
 
@@ -712,23 +771,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 const text = item.textContent.toLowerCase();
                 const isMatch = terms.every(term => text.includes(term));
                 item.style.display = isMatch ? '' : 'none';
+
                 if (isMatch) {
+                    highlightTerms(item, terms);
                     sectionVisible++;
                     visibleTotal++;
+                } else {
+                    item.innerHTML = item.dataset.originalHtml;
                 }
             });
 
-            // Hide section card if none of its references match
             section.style.display = sectionVisible > 0 ? '' : 'none';
 
-            // Sync alphabetical jump link state
             const navLink = document.querySelector(`.alpha-nav a[href="#${section.id}"]`);
             if (navLink) {
                 navLink.classList.toggle('disabled', sectionVisible === 0);
             }
         });
 
-        // Update status counter and empty state
         if (query.length === 0) {
             statusText.textContent = `Showing all ${totalCount} references`;
         } else {
@@ -747,6 +807,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 </script>
+
 
 </body>
 </html>
