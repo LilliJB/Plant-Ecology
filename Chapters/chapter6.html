@@ -292,110 +292,111 @@ marker-end:url(#arrow);
     <text x="740" y="275" class="species-label">B</text>
 
     <!-- ==================== EDGES (ARROWS) ==================== -->
+ <!-- ==================== EDGES (ARROWS) ==================== -->
     <g id="fig-6-1-edges">
         <!-- START OUTER LOOPS -->
-        <path class="edge outer-flow" data-from="start" data-to="a_pre" d="M 466,52 L 15,52 L 15,212 L 32,212"/>
-        <path class="edge outer-flow" data-from="start" data-to="b_pre" d="M 534,52 L 985,52 L 985,212 L 968,212"/>
+        <path class="edge outer-flow" data-from="start" data-to="a_pre" d="M 466,52 L 15,52 L 15,205 L 32,205"/>
+        <path class="edge outer-flow" data-from="start" data-to="b_pre" d="M 534,52 L 985,52 L 985,205 L 968,205"/>
 
-        <!-- SPECIES A MAIN VERTICAL FLOW -->
+        <!-- SPECIES A MAIN CYCLE FLOW -->
         <path class="edge outer-flow" data-from="a_pre" data-to="a_germ" d="M 85,235 L 85,268"/>
         <path class="edge outer-flow" data-from="a_germ" data-to="a_est" d="M 105,326 L 105,365"/>
-        <path class="edge outer-flow" data-from="a_est" data-to="a_grow" d="M 115,421 L 115,465 L 188,465"/>
-        <path class="edge outer-flow" data-from="a_grow" data-to="a_seed" d="M 288,465 L 355,465 L 355,423"/>
+        <path class="edge outer-flow" data-from="a_est" data-to="a_grow" d="M 118,421 L 118,465 L 188,465"/>
+        <path class="edge outer-flow" data-from="a_grow" data-to="a_seed" d="M 288,465 L 340,465 L 340,421"/>
 
-        <!-- SPECIES A FEEDBACK LOOPS -->
-        <!-- Seed production -> Seed pre-history -->
-        <path class="edge outer-flow" data-from="a_seed" data-to="a_pre" d="M 355,421 L 355,512 L 15,512 L 15,222 L 32,222"/>
-        <!-- Growth and interaction -> Population structure at time N -->
+        <!-- SPECIES A FEEDBACK & CROSS-SPECIES LOOPS -->
+        <!-- Seed production (A) -> Seed pre-history (A) -->
+        <path class="edge outer-flow" data-from="a_seed" data-to="a_pre" d="M 368,421 L 368,512 L 15,512 L 15,220 L 32,220"/>
+        <!-- Growth and interaction (A) -> Population structure at time N -->
         <path class="edge outer-flow" data-from="a_grow" data-to="pop_n" d="M 238,493 L 238,578 L 392,578"/>
-        <!-- Growth and interaction -> Biotic factors (A) -->
-        <path class="edge outer-flow" data-from="a_grow" data-to="a_biotic" d="M 265,493 L 265,542 L 490,542 L 490,145 L 448,145"/>
+        <!-- Growth and interaction (A) -> Biotic factors (B) [Cross-species interference] -->
+        <path class="edge outer-flow" data-from="a_grow" data-to="b_biotic" d="M 262,493 L 262,535 L 508,535 L 508,132 L 552,132"/>
 
         <!-- SPECIES A INTERNAL INFLUENCE ARROWS -->
         <!-- Pathogens (A) -> Germ, Est, Grow, Seed -->
-        <path class="edge" data-from="a_path" data-to="a_germ" d="M 162,155 L 138,278"/>
-        <path class="edge" data-from="a_path" data-to="a_est" d="M 172,155 L 158,365"/>
-        <path class="edge" data-from="a_path" data-to="a_grow" d="M 182,155 L 222,437"/>
-        <path class="edge" data-from="a_path" data-to="a_seed" d="M 192,155 L 315,365"/>
+        <path class="edge" data-from="a_path" data-to="a_germ" d="M 155,155 L 138,278"/>
+        <path class="edge" data-from="a_path" data-to="a_est" d="M 168,155 L 156,365"/>
+        <path class="edge" data-from="a_path" data-to="a_grow" d="M 180,155 L 220,437"/>
+        <path class="edge" data-from="a_path" data-to="a_seed" d="M 192,155 L 312,365"/>
 
         <!-- Time of year (A) -> Germ, Est, Grow, Seed -->
-        <path class="edge" data-from="a_time" data-to="a_germ" d="M 238,113 L 138,288"/>
-        <path class="edge" data-from="a_time" data-to="a_est" d="M 250,113 L 165,365"/>
-        <path class="edge" data-from="a_time" data-to="a_grow" d="M 262,113 L 238,437"/>
-        <path class="edge" data-from="a_time" data-to="a_seed" d="M 274,113 L 325,365"/>
+        <path class="edge" data-from="a_time" data-to="a_germ" d="M 236,113 L 138,288"/>
+        <path class="edge" data-from="a_time" data-to="a_est" d="M 248,113 L 164,365"/>
+        <path class="edge" data-from="a_time" data-to="a_grow" d="M 260,113 L 236,437"/>
+        <path class="edge" data-from="a_time" data-to="a_seed" d="M 272,113 L 324,365"/>
 
         <!-- Biotic factors (A) -> Germ, Est, Grow, Seed -->
-        <path class="edge" data-from="a_biotic" data-to="a_germ" d="M 342,155 L 138,295"/>
+        <path class="edge" data-from="a_biotic" data-to="a_germ" d="M 342,148 L 138,296"/>
         <path class="edge" data-from="a_biotic" data-to="a_est" d="M 352,155 L 172,365"/>
-        <path class="edge" data-from="a_biotic" data-to="a_grow" d="M 362,155 L 252,437"/>
-        <path class="edge" data-from="a_biotic" data-to="a_seed" d="M 372,155 L 338,365"/>
+        <path class="edge" data-from="a_biotic" data-to="a_grow" d="M 365,155 L 252,437"/>
+        <path class="edge" data-from="a_biotic" data-to="a_seed" d="M 378,155 L 336,365"/>
 
         <!-- Genetical effects (A) -> Germ, Est, Grow, Seed -->
-        <path class="edge" data-from="a_gen" data-to="a_germ" d="M 352,235 L 138,302"/>
-        <path class="edge" data-from="a_gen" data-to="a_est" d="M 352,245 L 172,374"/>
-        <path class="edge" data-from="a_gen" data-to="a_grow" d="M 362,255 L 265,437"/>
-        <path class="edge" data-from="a_gen" data-to="a_seed" d="M 382,255 L 350,365"/>
+        <path class="edge" data-from="a_gen" data-to="a_germ" d="M 352,232 L 138,304"/>
+        <path class="edge" data-from="a_gen" data-to="a_est" d="M 352,242 L 172,374"/>
+        <path class="edge" data-from="a_gen" data-to="a_grow" d="M 365,255 L 266,437"/>
+        <path class="edge" data-from="a_gen" data-to="a_seed" d="M 385,255 L 348,365"/>
 
         <!-- Microclimate (A) -> Germ, Est, Grow, Seed -->
-        <path class="edge" data-from="a_micro" data-to="a_germ" d="M 352,322 L 138,312"/>
-        <path class="edge" data-from="a_micro" data-to="a_est" d="M 352,332 L 172,384"/>
-        <path class="edge" data-from="a_micro" data-to="a_grow" d="M 362,342 L 278,437"/>
-        <path class="edge" data-from="a_micro" data-to="a_seed" d="M 382,342 L 362,365"/>
+        <path class="edge" data-from="a_micro" data-to="a_germ" d="M 352,318 L 138,314"/>
+        <path class="edge" data-from="a_micro" data-to="a_est" d="M 352,328 L 172,384"/>
+        <path class="edge" data-from="a_micro" data-to="a_grow" d="M 365,342 L 280,437"/>
+        <path class="edge" data-from="a_micro" data-to="a_seed" d="M 385,342 L 360,365"/>
 
         <!-- Seed pre-history (A) -> Est, Grow, Seed -->
         <path class="edge" data-from="a_pre" data-to="a_est" d="M 138,225 L 148,365"/>
-        <path class="edge" data-from="a_pre" data-to="a_grow" d="M 138,218 L 210,437"/>
-        <path class="edge" data-from="a_pre" data-to="a_seed" d="M 138,210 L 305,365"/>
+        <path class="edge" data-from="a_pre" data-to="a_grow" d="M 138,218 L 208,437"/>
+        <path class="edge" data-from="a_pre" data-to="a_seed" d="M 138,210 L 302,365"/>
 
-        <!-- SPECIES B MAIN VERTICAL FLOW -->
+        <!-- SPECIES B MAIN CYCLE FLOW -->
         <path class="edge outer-flow" data-from="b_pre" data-to="b_germ" d="M 915,235 L 915,268"/>
         <path class="edge outer-flow" data-from="b_germ" data-to="b_est" d="M 895,326 L 895,365"/>
-        <path class="edge outer-flow" data-from="b_est" data-to="b_grow" d="M 885,421 L 885,465 L 812,465"/>
-        <path class="edge outer-flow" data-from="b_grow" data-to="b_seed" d="M 712,465 L 645,465 L 645,423"/>
+        <path class="edge outer-flow" data-from="b_est" data-to="b_grow" d="M 882,421 L 882,465 L 812,465"/>
+        <path class="edge outer-flow" data-from="b_grow" data-to="b_seed" d="M 712,465 L 660,465 L 660,421"/>
 
-        <!-- SPECIES B FEEDBACK LOOPS -->
-        <!-- Seed production -> Seed pre-history -->
-        <path class="edge outer-flow" data-from="b_seed" data-to="b_pre" d="M 645,421 L 645,512 L 985,512 L 985,222 L 968,222"/>
-        <!-- Growth and interaction -> Population structure at time N -->
+        <!-- SPECIES B FEEDBACK & CROSS-SPECIES LOOPS -->
+        <!-- Seed production (B) -> Seed pre-history (B) -->
+        <path class="edge outer-flow" data-from="b_seed" data-to="b_pre" d="M 632,421 L 632,512 L 985,512 L 985,220 L 968,220"/>
+        <!-- Growth and interaction (B) -> Population structure at time N -->
         <path class="edge outer-flow" data-from="b_grow" data-to="pop_n" d="M 762,493 L 762,578 L 608,578"/>
-        <!-- Growth and interaction -> Biotic factors (B) -->
-        <path class="edge outer-flow" data-from="b_grow" data-to="b_biotic" d="M 735,493 L 735,542 L 510,542 L 510,145 L 552,145"/>
+        <!-- Growth and interaction (B) -> Biotic factors (A) [Cross-species interference] -->
+        <path class="edge outer-flow" data-from="b_grow" data-to="a_biotic" d="M 738,493 L 738,545 L 492,545 L 492,132 L 448,132"/>
 
         <!-- SPECIES B INTERNAL INFLUENCE ARROWS -->
         <!-- Pathogens (B) -> Germ, Est, Grow, Seed -->
-        <path class="edge" data-from="b_path" data-to="b_germ" d="M 838,155 L 862,278"/>
-        <path class="edge" data-from="b_path" data-to="b_est" d="M 828,155 L 842,365"/>
-        <path class="edge" data-from="b_path" data-to="b_grow" d="M 818,155 L 778,437"/>
-        <path class="edge" data-from="b_path" data-to="b_seed" d="M 808,155 L 685,365"/>
+        <path class="edge" data-from="b_path" data-to="b_germ" d="M 845,155 L 862,278"/>
+        <path class="edge" data-from="b_path" data-to="b_est" d="M 832,155 L 844,365"/>
+        <path class="edge" data-from="b_path" data-to="b_grow" d="M 820,155 L 780,437"/>
+        <path class="edge" data-from="b_path" data-to="b_seed" d="M 808,155 L 688,365"/>
 
         <!-- Time of year (B) -> Germ, Est, Grow, Seed -->
-        <path class="edge" data-from="b_time" data-to="b_germ" d="M 762,113 L 862,288"/>
-        <path class="edge" data-from="b_time" data-to="b_est" d="M 750,113 L 835,365"/>
-        <path class="edge" data-from="b_time" data-to="b_grow" d="M 738,113 L 762,437"/>
-        <path class="edge" data-from="b_time" data-to="b_seed" d="M 726,113 L 675,365"/>
+        <path class="edge" data-from="b_time" data-to="b_germ" d="M 764,113 L 862,288"/>
+        <path class="edge" data-from="b_time" data-to="b_est" d="M 752,113 L 836,365"/>
+        <path class="edge" data-from="b_time" data-to="b_grow" d="M 740,113 L 764,437"/>
+        <path class="edge" data-from="b_time" data-to="b_seed" d="M 728,113 L 676,365"/>
 
         <!-- Biotic factors (B) -> Germ, Est, Grow, Seed -->
-        <path class="edge" data-from="b_biotic" data-to="b_germ" d="M 658,155 L 862,295"/>
+        <path class="edge" data-from="b_biotic" data-to="b_germ" d="M 658,148 L 862,296"/>
         <path class="edge" data-from="b_biotic" data-to="b_est" d="M 648,155 L 828,365"/>
-        <path class="edge" data-from="b_biotic" data-to="b_grow" d="M 638,155 L 748,437"/>
-        <path class="edge" data-from="b_biotic" data-to="b_seed" d="M 628,155 L 662,365"/>
+        <path class="edge" data-from="b_biotic" data-to="b_grow" d="M 635,155 L 748,437"/>
+        <path class="edge" data-from="b_biotic" data-to="b_seed" d="M 622,155 L 664,365"/>
 
         <!-- Genetical effects (B) -> Germ, Est, Grow, Seed -->
-        <path class="edge" data-from="b_gen" data-to="b_germ" d="M 648,235 L 862,302"/>
-        <path class="edge" data-from="b_gen" data-to="b_est" d="M 648,245 L 828,374"/>
-        <path class="edge" data-from="b_gen" data-to="b_grow" d="M 638,255 L 735,437"/>
-        <path class="edge" data-from="b_gen" data-to="b_seed" d="M 618,255 L 650,365"/>
+        <path class="edge" data-from="b_gen" data-to="b_germ" d="M 648,232 L 862,304"/>
+        <path class="edge" data-from="b_gen" data-to="b_est" d="M 648,242 L 828,374"/>
+        <path class="edge" data-from="b_gen" data-to="b_grow" d="M 635,255 L 734,437"/>
+        <path class="edge" data-from="b_gen" data-to="b_seed" d="M 615,255 L 652,365"/>
 
         <!-- Microclimate (B) -> Germ, Est, Grow, Seed -->
-        <path class="edge" data-from="b_micro" data-to="b_germ" d="M 648,322 L 862,312"/>
-        <path class="edge" data-from="b_micro" data-to="b_est" d="M 648,332 L 828,384"/>
-        <path class="edge" data-from="b_micro" data-to="b_grow" d="M 638,342 L 722,437"/>
-        <path class="edge" data-from="b_micro" data-to="b_seed" d="M 618,342 L 638,365"/>
+        <path class="edge" data-from="b_micro" data-to="b_germ" d="M 648,318 L 862,314"/>
+        <path class="edge" data-from="b_micro" data-to="b_est" d="M 648,328 L 828,384"/>
+        <path class="edge" data-from="b_micro" data-to="b_grow" d="M 635,342 L 720,437"/>
+        <path class="edge" data-from="b_micro" data-to="b_seed" d="M 615,342 L 640,365"/>
 
         <!-- Seed pre-history (B) -> Est, Grow, Seed -->
         <path class="edge" data-from="b_pre" data-to="b_est" d="M 862,225 L 852,365"/>
-        <path class="edge" data-from="b_pre" data-to="b_grow" d="M 862,218 L 790,437"/>
-        <path class="edge" data-from="b_pre" data-to="b_seed" d="M 862,210 L 695,365"/>
+        <path class="edge" data-from="b_pre" data-to="b_grow" d="M 862,218 L 792,437"/>
+        <path class="edge" data-from="b_pre" data-to="b_seed" d="M 862,210 L 698,365"/>
     </g>
 
     <!-- ==================== NODES (BOXES) ==================== -->
