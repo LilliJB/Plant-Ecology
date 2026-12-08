@@ -491,12 +491,353 @@ The full significance of this 3/2 power law was recognized by White and Harper
     </figcaption>
 </figure>
 
-<figure class="figure-break" id="fig-6-23" style="margin-bottom: 15px;">
-    <img src="../images/Fig.6.23.jpg" alt="Leaf development in three strains of subterranean clover grown under reduced light intensity">
-    <figcaption>
-        <strong>Fig. 6.23</strong> Leaf development in three strains of subterranean clover grown under reduced light intensity. 
-        (From Black, 1960; courtesy of <em>Aust. J. Agric. Res.</em>)
-    </figcaption>
+<figure class="fig-6-23-container">
+<style>
+.fig-6-23-container {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 25px 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    font-family: inherit;
+}
+.fig-6-23-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dce5de;
+    font-size: 13.5px;
+    color: #444;
+}
+#fig-6-23-readout {
+    font-weight: 600;
+    color: #2f5d3a;
+}
+.fig-6-23-scroll {
+    overflow-x: auto;
+}
+#fig-6-23-svg {
+    width: 100%;
+    min-width: 640px;
+    max-width: 820px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    user-select: none;
+}
+
+/* Axis & Scale Styling */
+#fig-6-23-svg .axis-line {
+    stroke: #222;
+    stroke-width: 1.5;
+    fill: none;
+}
+#fig-6-23-svg .tick-line {
+    stroke: #222;
+    stroke-width: 1.2;
+}
+#fig-6-23-svg .axis-text {
+    fill: #222;
+    font-size: 13px;
+}
+#fig-6-23-svg .scale-text {
+    fill: #222;
+    font-size: 12px;
+    text-anchor: middle;
+}
+#fig-6-23-svg .strain-title {
+    fill: #2f5d3a;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+/* Interactive Leaf Bars */
+#fig-6-23-svg .leaf-item {
+    cursor: pointer;
+}
+#fig-6-23-svg .leaf-hit {
+    fill: transparent;
+}
+#fig-6-23-svg .leaf-bar {
+    stroke: #2f5d3a;
+    stroke-width: 2.2;
+    transition: stroke 0.15s ease, stroke-width 0.15s ease;
+}
+#fig-6-23-svg .leaf-label {
+    fill: #222;
+    font-size: 12.5px;
+    text-anchor: end;
+    dominant-baseline: middle;
+    transition: fill 0.15s ease, font-weight 0.15s ease;
+}
+#fig-6-23-svg .leaf-item:hover .leaf-bar,
+#fig-6-23-svg .leaf-item.is-active .leaf-bar {
+    stroke: #c96a1b;
+    stroke-width: 3.4;
+}
+#fig-6-23-svg .leaf-item:hover .leaf-label,
+#fig-6-23-svg .leaf-item.is-active .leaf-label {
+    fill: #c96a1b;
+    font-weight: 700;
+}
+
+/* Alignment Guide Line */
+#fig-6-23-guide {
+    stroke: #c96a1b;
+    stroke-width: 1.2;
+    stroke-dasharray: 4 4;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+#fig-6-23-guide.visible {
+    opacity: 0.85;
+}
+
+.fig-6-23-container figcaption {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #333;
+}
+</style>
+
+<div class="fig-6-23-toolbar">
+    <span>Hover or click any leaf bar (<em>U</em>, <em>T</em><sub>1</sub>–<em>T</em><sub>5</sub>) to inspect measurements.</span>
+    <span id="fig-6-23-readout">All strains shown</span>
+</div>
+
+<div class="fig-6-23-scroll">
+<svg id="fig-6-23-svg" viewBox="0 0 820 530" role="img" aria-labelledby="fig623-title">
+    <title id="fig623-title">Fig. 6.23 Leaf development in three strains of subterranean clover grown under reduced light intensity.</title>
+
+    <!-- Background click reset -->
+    <rect id="fig-6-23-bg" x="0" y="0" width="820" height="530" fill="transparent"/>
+
+    <!-- Interactive Horizontal Height Guide -->
+    <line id="fig-6-23-guide" x1="110" y1="0" x2="770" y2="0"/>
+
+    <!-- ==================== Y-AXIS: HEIGHT ABOVE GROUND (mm) ==================== -->
+    <g id="y-axis">
+        <!-- Main vertical axis (0 mm = y 470, 100 mm = y 90; 3.8 px per mm) -->
+        <line class="axis-line" x1="110" y1="62" x2="110" y2="470"/>
+        <text class="axis-text" x="48" y="275" transform="rotate(-90 48 275)" text-anchor="middle">Height above ground (mm)</text>
+
+        <!-- Ticks at 0, 20, 40, 60, 80, 100 mm -->
+        <line class="tick-line" x1="110" y1="470" x2="119" y2="470"/>
+        <text class="axis-text" x="103" y="474" text-anchor="end">0</text>
+
+        <line class="tick-line" x1="110" y1="394" x2="119" y2="394"/>
+        <text class="axis-text" x="103" y="398" text-anchor="end">20</text>
+
+        <line class="tick-line" x1="110" y1="318" x2="119" y2="318"/>
+        <text class="axis-text" x="103" y="322" text-anchor="end">40</text>
+
+        <line class="tick-line" x1="110" y1="242" x2="119" y2="242"/>
+        <text class="axis-text" x="103" y="246" text-anchor="end">60</text>
+
+        <line class="tick-line" x1="110" y1="166" x2="119" y2="166"/>
+        <text class="axis-text" x="103" y="170" text-anchor="end">80</text>
+
+        <line class="tick-line" x1="110" y1="90" x2="119" y2="90"/>
+        <text class="axis-text" x="103" y="94" text-anchor="end">100</text>
+    </g>
+
+    <!-- ==================== STRAIN 1: BACCHUS MARSH ==================== -->
+    <g id="strain-bacchus">
+        <!-- Leaf area scale (0 to 4 cm²; 32 px per cm²) -->
+        <text class="scale-text" x="284" y="124">Leaf area (cm<tspan dy="-4" font-size="9.5">2</tspan><tspan dy="4">)</tspan></text>
+        <line class="axis-line" x1="220" y1="146" x2="348" y2="146"/>
+        <line class="tick-line" x1="220" y1="146" x2="220" y2="153"/><text class="scale-text" x="220" y="140">0</text>
+        <line class="tick-line" x1="252" y1="146" x2="252" y2="153"/><text class="scale-text" x="252" y="140">1</text>
+        <line class="tick-line" x1="284" y1="146" x2="284" y2="153"/><text class="scale-text" x="284" y="140">2</text>
+        <line class="tick-line" x1="316" y1="146" x2="316" y2="153"/><text class="scale-text" x="316" y="140">3</text>
+        <line class="tick-line" x1="348" y1="146" x2="348" y2="153"/><text class="scale-text" x="348" y="140">4</text>
+
+        <!-- Vertical stem -->
+        <line class="axis-line" x1="220" y1="164.1" x2="220" y2="470"/>
+        <text class="strain-title" x="220" y="498">Bacchus marsh</text>
+
+        <!-- Leaves -->
+        <g class="leaf-item" data-strain="Bacchus marsh" data-leaf="T₂" data-height="80.5" data-area="3.1" data-y="164.1">
+            <rect class="leaf-hit" x="190" y="156" width="140" height="16"/>
+            <line class="leaf-bar" x1="220" y1="164.1" x2="319.2" y2="164.1"/>
+            <text class="leaf-label" x="213" y="164.1">T<tspan dy="3" font-size="9.5">2</tspan></text>
+        </g>
+        <g class="leaf-item" data-strain="Bacchus marsh" data-leaf="T₃" data-height="68.5" data-area="3.3" data-y="209.7">
+            <rect class="leaf-hit" x="190" y="202" width="145" height="16"/>
+            <line class="leaf-bar" x1="220" y1="209.7" x2="325.6" y2="209.7"/>
+            <text class="leaf-label" x="213" y="209.7">T<tspan dy="3" font-size="9.5">3</tspan></text>
+        </g>
+        <g class="leaf-item" data-strain="Bacchus marsh" data-leaf="T₁" data-height="60.5" data-area="2.0" data-y="240.1">
+            <rect class="leaf-hit" x="190" y="232" width="105" height="16"/>
+            <line class="leaf-bar" x1="220" y1="240.1" x2="284.0" y2="240.1"/>
+            <text class="leaf-label" x="213" y="240.1">T<tspan dy="3" font-size="9.5">1</tspan></text>
+        </g>
+        <g class="leaf-item" data-strain="Bacchus marsh" data-leaf="T₄" data-height="35.5" data-area="2.7" data-y="335.1">
+            <rect class="leaf-hit" x="190" y="327" width="125" height="16"/>
+            <line class="leaf-bar" x1="220" y1="335.1" x2="306.4" y2="335.1"/>
+            <text class="leaf-label" x="213" y="335.1">T<tspan dy="3" font-size="9.5">4</tspan></text>
+        </g>
+        <g class="leaf-item" data-strain="Bacchus marsh" data-leaf="U" data-height="28.5" data-area="0.75" data-y="361.7">
+            <rect class="leaf-hit" x="190" y="354" width="65" height="16"/>
+            <line class="leaf-bar" x1="220" y1="361.7" x2="244.0" y2="361.7"/>
+            <text class="leaf-label" x="213" y="361.7">U</text>
+        </g>
+    </g>
+
+    <!-- ==================== STRAIN 2: YARLOOP ==================== -->
+    <g id="strain-yarloop">
+        <!-- Leaf area scale -->
+        <text class="scale-text" x="489" y="50">Leaf area (cm<tspan dy="-4" font-size="9.5">2</tspan><tspan dy="4">)</tspan></text>
+        <line class="axis-line" x1="425" y1="72" x2="553" y2="72"/>
+        <line class="tick-line" x1="425" y1="72" x2="425" y2="79"/><text class="scale-text" x="425" y="66">0</text>
+        <line class="tick-line" x1="457" y1="72" x2="457" y2="79"/><text class="scale-text" x="457" y="66">1</text>
+        <line class="tick-line" x1="489" y1="72" x2="489" y2="79"/><text class="scale-text" x="489" y="66">2</text>
+        <line class="tick-line" x1="521" y1="72" x2="521" y2="79"/><text class="scale-text" x="521" y="66">3</text>
+        <line class="tick-line" x1="553" y1="72" x2="553" y2="79"/><text class="scale-text" x="553" y="66">4</text>
+
+        <!-- Vertical stem -->
+        <line class="axis-line" x1="425" y1="90" x2="425" y2="470"/>
+        <text class="strain-title" x="425" y="498">Yarloop</text>
+
+        <!-- Leaves -->
+        <g class="leaf-item" data-strain="Yarloop" data-leaf="T₂" data-height="100.0" data-area="3.2" data-y="90.0">
+            <rect class="leaf-hit" x="395" y="82" width="142" height="16"/>
+            <line class="leaf-bar" x1="425" y1="90.0" x2="527.4" y2="90.0"/>
+            <text class="leaf-label" x="418" y="90.0">T<tspan dy="3" font-size="9.5">2</tspan></text>
+        </g>
+        <g class="leaf-item" data-strain="Yarloop" data-leaf="T₃" data-height="71.5" data-area="2.45" data-y="198.3">
+            <rect class="leaf-hit" x="395" y="191" width="118" height="10"/>
+            <line class="leaf-bar" x1="425" y1="198.3" x2="503.4" y2="198.3"/>
+            <text class="leaf-label" x="418" y="196.0">T<tspan dy="3" font-size="9.5">3</tspan></text>
+        </g>
+        <g class="leaf-item" data-strain="Yarloop" data-leaf="U" data-height="30.5" data-area="0.5" data-y="354.1">
+            <rect class="leaf-hit" x="395" y="346" width="55" height="16"/>
+            <line class="leaf-bar" x1="425" y1="354.1" x2="441.0" y2="354.1"/>
+            <text class="leaf-label" x="418" y="354.1">U</text>
+        </g>
+        <g class="leaf-item" data-strain="Yarloop" data-leaf="T₄" data-height="18.5" data-area="1.9" data-y="399.7">
+            <rect class="leaf-hit" x="395" y="392" width="100" height="16"/>
+            <line class="leaf-bar" x1="425" y1="399.7" x2="485.8" y2="399.7"/>
+            <text class="leaf-label" x="418" y="399.7">T<tspan dy="3" font-size="9.5">4</tspan></text>
+        </g>
+    </g>
+
+    <!-- ==================== STRAIN 3: TALLAROOK ==================== -->
+    <g id="strain-tallarook">
+        <!-- Leaf area scale -->
+        <text class="scale-text" x="694" y="222">Leaf area (cm<tspan dy="-4" font-size="9.5">2</tspan><tspan dy="4">)</tspan></text>
+        <line class="axis-line" x1="630" y1="244" x2="758" y2="244"/>
+        <line class="tick-line" x1="630" y1="244" x2="630" y2="251"/><text class="scale-text" x="630" y="238">0</text>
+        <line class="tick-line" x1="662" y1="244" x2="662" y2="251"/><text class="scale-text" x="662" y="238">1</text>
+        <line class="tick-line" x1="694" y1="244" x2="694" y2="251"/><text class="scale-text" x="694" y="238">2</text>
+        <line class="tick-line" x1="726" y1="244" x2="726" y2="251"/><text class="scale-text" x="726" y="238">3</text>
+        <line class="tick-line" x1="758" y1="244" x2="758" y2="251"/><text class="scale-text" x="758" y="238">4</text>
+
+        <!-- Vertical stem -->
+        <line class="axis-line" x1="630" y1="278.1" x2="630" y2="470"/>
+        <text class="strain-title" x="630" y="498">Tallarook</text>
+
+        <!-- Leaves -->
+        <g class="leaf-item" data-strain="Tallarook" data-leaf="T₂" data-height="50.5" data-area="2.2" data-y="278.1">
+            <rect class="leaf-hit" x="600" y="270" width="110" height="16"/>
+            <line class="leaf-bar" x1="630" y1="278.1" x2="700.4" y2="278.1"/>
+            <text class="leaf-label" x="623" y="278.1">T<tspan dy="3" font-size="9.5">2</tspan></text>
+        </g>
+        <g class="leaf-item" data-strain="Tallarook" data-leaf="T₃" data-height="45.5" data-area="2.3" data-y="297.1">
+            <rect class="leaf-hit" x="600" y="290" width="112" height="10"/>
+            <line class="leaf-bar" x1="630" y1="297.1" x2="703.6" y2="297.1"/>
+            <text class="leaf-label" x="623" y="294.5">T<tspan dy="3" font-size="9.5">3</tspan></text>
+        </g>
+        <g class="leaf-item" data-strain="Tallarook" data-leaf="T₁" data-height="44.0" data-area="1.5" data-y="302.8">
+            <rect class="leaf-hit" x="600" y="300" width="88" height="11"/>
+            <line class="leaf-bar" x1="630" y1="302.8" x2="678.0" y2="302.8"/>
+            <text class="leaf-label" x="623" y="306.5">T<tspan dy="3" font-size="9.5">1</tspan></text>
+        </g>
+        <g class="leaf-item" data-strain="Tallarook" data-leaf="T₄" data-height="26.0" data-area="2.0" data-y="371.2">
+            <rect class="leaf-hit" x="600" y="363" width="104" height="16"/>
+            <line class="leaf-bar" x1="630" y1="371.2" x2="694.0" y2="371.2"/>
+            <text class="leaf-label" x="623" y="371.2">T<tspan dy="3" font-size="9.5">4</tspan></text>
+        </g>
+        <g class="leaf-item" data-strain="Tallarook" data-leaf="U" data-height="20.0" data-area="0.5" data-y="394.0">
+            <rect class="leaf-hit" x="600" y="386" width="55" height="16"/>
+            <line class="leaf-bar" x1="630" y1="394.0" x2="646.0" y2="394.0"/>
+            <text class="leaf-label" x="623" y="394.0">U</text>
+        </g>
+        <g class="leaf-item" data-strain="Tallarook" data-leaf="T₅" data-height="8.0" data-area="1.25" data-y="439.6">
+            <rect class="leaf-hit" x="600" y="432" width="80" height="16"/>
+            <line class="leaf-bar" x1="630" y1="439.6" x2="670.0" y2="439.6"/>
+            <text class="leaf-label" x="623" y="439.6">T<tspan dy="3" font-size="9.5">5</tspan></text>
+        </g>
+    </g>
+</svg>
+</div>
+
+<figcaption>
+    <strong>Fig. 6.23</strong> Leaf development in three strains of subterranean clover grown under reduced light intensity. (From Black, 1960; courtesy of <em>Aust. J. Agric. Res.</em>)
+</figcaption>
+
+<script>
+(() => {
+    const svg = document.getElementById('fig-6-23-svg');
+    const bg = document.getElementById('fig-6-23-bg');
+    const guide = document.getElementById('fig-6-23-guide');
+    const readout = document.getElementById('fig-6-23-readout');
+    const items = svg.querySelectorAll('.leaf-item');
+    let lockedItem = null;
+
+    function resetView() {
+        items.forEach(el => el.classList.remove('is-active'));
+        guide.classList.remove('visible');
+        readout.textContent = 'All strains shown';
+    }
+
+    function showLeaf(el, isPinned) {
+        items.forEach(item => item.classList.remove('is-active'));
+        el.classList.add('is-active');
+
+        const y = el.dataset.y;
+        guide.setAttribute('y1', y);
+        guide.setAttribute('y2', y);
+        guide.classList.add('visible');
+
+        const suffix = isPinned ? ' (pinned)' : '';
+        readout.textContent = `${el.dataset.strain} — Leaf ${el.dataset.leaf}: Height ≈ ${el.dataset.height} mm, Area ≈ ${el.dataset.area} cm²${suffix}`;
+    }
+
+    items.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            if (!lockedItem) showLeaf(el, false);
+        });
+
+        el.addEventListener('mouseleave', () => {
+            if (!lockedItem) resetView();
+        });
+
+        el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (lockedItem === el) {
+                lockedItem = null;
+                resetView();
+            } else {
+                lockedItem = el;
+                showLeaf(el, true);
+            }
+        });
+    });
+
+    bg.addEventListener('click', () => {
+        lockedItem = null;
+        resetView();
+    });
+})();
+</script>
 </figure>
 
 </div>
