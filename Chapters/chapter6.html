@@ -916,46 +916,144 @@ The interactions outlined above relate only to documented examples and are not a
   Despite the apparent ready and embracing acceptance of <em>r</em>- and <em>K</em>- selection it is quite incomplete in terms of the full range of plant ecology (see Grime, 1979 particularly), and the alternative triangular-model approach proposed by Grime (1974; 1979; 1984) offers a more satisfactory alternative. The model involves three primary strategies characteristic of competitors (\(\mathcal{C}\)), ruderal species (\(\mathcal{R}\)) and those species that tolerate stress (\(\mathcal{S}\)) respectively (<a href="#fig-6-29">Fig. 6.29</a>). This approach provides a framework in which information from a range of ecological studies can be related together. The central assertion is that intensity of competition declines progressively under increased levels of stress or disturbance and as a result the equilibrium between \(\mathcal{C}\), \(\mathcal{S}\) and \(\mathcal{D}\) is a major determinant of vegetational structure and composition. Only at the three apexes will vegetation be exclusively composed of species with identical strategies and conversely an understanding of the diversity of the strategies within vegetation will also provide an appreciation of the mechanisms that control dominance, co-existence and the relative abundances of the constituent species.
 </p>
 
-<figure class="figure-break" id="fig-6-29" style="margin-bottom: 15px;">
-  <img src="../images/Fig.6.29.jpg" alt="A triangular ordination of the strategies developed by plants in relation to competition, stress and disturbance">
-  <figcaption>
-    <strong>Fig. 6.29</strong> A triangular ordination of the strategies developed by plants in relation to competition, stress and disturbance. I<sub>c</sub>, relative importance of competition (———); I<sub>s</sub>, relative importance of stress (- - -); I<sub>d</sub>, relative importance of disturbance (— · —). (From Grime, 1979; courtesy of John Wiley and Sons.)
-  </figcaption>
-</figure>
+<figure class="fig-6-29-container">
+<style>
+.fig-6-29-container {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 25px 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+#fig-6-29-svg {
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+#fig-6-29-svg .outer-triangle {
+    fill: none;
+    stroke: #222;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+#fig-6-29-svg .grid-ic {
+    stroke: #222;
+    stroke-width: 1.25;
+}
+#fig-6-29-svg .grid-is {
+    stroke: #222;
+    stroke-width: 1.25;
+    stroke-dasharray: 7 5;
+}
+#fig-6-29-svg .grid-id {
+    stroke: #222;
+    stroke-width: 1.25;
+    stroke-dasharray: 10 4 2 4;
+}
+#fig-6-29-svg .zone-label-bg {
+    fill: #ffffff;
+}
+#fig-6-29-svg .zone-label {
+    fill: #2f5d3a;
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+#fig-6-29-svg .tick-num {
+    fill: #222;
+    font-size: 13.5px;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+#fig-6-29-svg .axis-title {
+    fill: #222;
+    font-size: 15px;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+.fig-6-29-container figcaption {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #333;
+}
+</style>
 
+<svg id="fig-6-29-svg" viewBox="0 0 600 490" role="img" aria-labelledby="fig629-title">
+    <title id="fig629-title">Fig. 6.29 A triangular ordination of the strategies developed by plants in relation to competition, stress and disturbance.</title>
 
-svg.addEventListener('mousemove', (e) => {
-        const p = getSvgCoords(e);
-        const wA = ((B.y - C.y) * (p.x - C.x) + (C.x - B.x) * (p.y - C.y)) / denom;
-        const wB = ((C.y - A.y) * (p.x - C.x) + (A.x - C.x) * (p.y - C.y)) / denom;
-        const wC = 1 - wA - wB;
+    <!-- Internal Grid Lines -->
+    <!-- Ic (Competition) — Solid lines (———) -->
+    <line class="grid-ic" x1="248.04" y1="150" x2="351.96" y2="150"/>
+    <line class="grid-ic" x1="196.08" y1="240" x2="403.92" y2="240"/>
+    <line class="grid-ic" x1="144.12" y1="330" x2="455.88" y2="330"/>
 
-        if (wA >= -0.005 && wB >= -0.005 && wC >= -0.005) {
-            const ic = Math.max(0, Math.min(100, Math.round(wA * 100)));
-            const is = Math.max(0, Math.min(100, Math.round(wB * 100)));
-            const id = Math.max(0, 100 - ic - is);
+    <!-- Is (Stress) — Dashed lines (- - -) -->
+    <line class="grid-is" x1="144.12" y1="330" x2="196.08" y2="420"/>
+    <line class="grid-is" x1="196.08" y1="240" x2="300.00" y2="420"/>
+    <line class="grid-is" x1="248.04" y1="150" x2="403.92" y2="420"/>
 
-            dot.setAttribute('cx', p.x.toFixed(1));
-            dot.setAttribute('cy', p.y.toFixed(1));
-            dot.classList.add('visible');
+    <!-- Id (Disturbance) — Dash-dot lines (— · —) -->
+    <line class="grid-id" x1="351.96" y1="150" x2="196.08" y2="420"/>
+    <line class="grid-id" x1="403.92" y1="240" x2="300.00" y2="420"/>
+    <line class="grid-id" x1="455.88" y1="330" x2="403.92" y2="420"/>
 
-            const hoveredZone = e.target.classList.contains('zone-poly')
-                ? `${e.target.dataset.zone} — `
-                : '';
-            readout.textContent = `${hoveredZone}Ic: ${ic}%, Is: ${is}%, Id: ${id}%`;
-        } else {
-            dot.classList.remove('visible');
-            readout.textContent = 'Hover over triangle';
-        }
-    });
+    <!-- Outer Triangle Border -->
+    <polygon class="outer-triangle" points="300,60 92.15,420 507.85,420"/>
 
-    svg.addEventListener('mouseleave', () => {
-        dot.classList.remove('visible');
-        zones.forEach(z => z.classList.remove('is-active'));
-        readout.textContent = 'Hover over triangle';
-    });
-})();
-</script>
+    <!-- Strategy Region Labels -->
+    <rect class="zone-label-bg" x="290" y="141" width="20" height="18"/>
+    <text class="zone-label" x="300" y="150">C</text>
+
+    <text class="zone-label" x="248" y="210">C–S</text>
+    <text class="zone-label" x="352" y="210">C–R</text>
+    <text class="zone-label" x="300" y="285">C–S–R</text>
+
+    <circle class="zone-label-bg" cx="170.1" cy="375" r="10"/>
+    <text class="zone-label" x="170.1" y="375">S</text>
+
+    <text class="zone-label" x="300" y="388">S–R</text>
+
+    <circle class="zone-label-bg" cx="429.9" cy="375" r="10"/>
+    <text class="zone-label" x="429.9" y="375">R</text>
+
+    <!-- Left Edge: Ic (%) (100 at top -> 0 at bottom-left) -->
+    <text class="tick-num" x="282" y="54">100</text>
+    <text class="tick-num" x="234" y="150">75</text>
+    <text class="tick-num" x="182" y="240">50</text>
+    <text class="tick-num" x="130" y="330">25</text>
+    <text class="tick-num" x="78" y="420">0</text>
+    <text class="axis-title" x="152" y="218" transform="rotate(-60 152 218)">
+        I<tspan dy="4" font-size="11">c</tspan><tspan dy="-4"> (%)</tspan>
+    </text>
+
+    <!-- Right Edge: Id (%) (0 at top -> 100 at bottom-right) -->
+    <text class="tick-num" x="309" y="47" transform="rotate(60 309 47)">0</text>
+    <text class="tick-num" x="366" y="144" transform="rotate(60 366 144)">25</text>
+    <text class="tick-num" x="418" y="234" transform="rotate(60 418 234)">50</text>
+    <text class="tick-num" x="470" y="324" transform="rotate(60 470 324)">75</text>
+    <text class="tick-num" x="525" y="414" transform="rotate(60 525 414)">100</text>
+    <text class="axis-title" x="448" y="218" transform="rotate(60 448 218)">
+        I<tspan dy="4" font-size="11">d</tspan><tspan dy="-4"> (%)</tspan>
+    </text>
+
+    <!-- Bottom Edge: Is (%) (100 at bottom-left -> 0 at bottom-right) -->
+    <text class="tick-num" x="96" y="440" transform="rotate(-60 96 440)">100</text>
+    <text class="tick-num" x="196" y="438" transform="rotate(-60 196 438)">75</text>
+    <text class="tick-num" x="300" y="438" transform="rotate(-60 300 438)">50</text>
+    <text class="tick-num" x="404" y="438" transform="rotate(-60 404 438)">25</text>
+    <text class="tick-num" x="508" y="436" transform="rotate(-60 508 436)">0</text>
+    <text class="axis-title" x="300" y="466">
+        I<tspan dy="4" font-size="11">s</tspan><tspan dy="-4"> (%)</tspan>
+    </text>
+</svg>
+
+<figcaption>
+    <strong>Fig. 6.29</strong> <em>A triangular ordination of the strategies developed by plants in relation to competition, stress and disturbance. I<sub>c</sub>, relative importance of competition (———); I<sub>s</sub>, relative importance of stress (- - -); I<sub>d</sub>, relative importance of disturbance (— · —). (From Grime, 1979; courtesy of John Wiley and Sons.)</em>
+</figcaption>
 </figure>
 
 
