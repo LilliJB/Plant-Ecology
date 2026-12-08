@@ -924,6 +924,298 @@ The interactions outlined above relate only to documented examples and are not a
 </figure>
 
 
+                <figure class="fig-6-29-container">
+<style>
+.fig-6-29-container {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 25px 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    font-family: inherit;
+}
+.fig-6-29-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dce5de;
+    font-size: 13.5px;
+    color: #444;
+}
+#fig-6-29-readout {
+    font-weight: 600;
+    color: #2f5d3a;
+}
+#fig-6-29-svg {
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    user-select: none;
+}
+
+/* Triangle & Grid Line Styles */
+#fig-6-29-svg .outer-triangle {
+    fill: none;
+    stroke: #222;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+#fig-6-29-svg .grid-ic {
+    stroke: #222;
+    stroke-width: 1.25;
+}
+#fig-6-29-svg .grid-is {
+    stroke: #222;
+    stroke-width: 1.25;
+    stroke-dasharray: 7 5;
+}
+#fig-6-29-svg .grid-id {
+    stroke: #222;
+    stroke-width: 1.25;
+    stroke-dasharray: 10 4 2 4;
+}
+
+/* Interactive Strategy Zones */
+#fig-6-29-svg .zone-poly {
+    fill: transparent;
+    cursor: pointer;
+    transition: fill 0.15s ease;
+}
+#fig-6-29-svg .zone-poly:hover,
+#fig-6-29-svg .zone-poly.is-active {
+    fill: rgba(47, 93, 58, 0.16);
+}
+#fig-6-29-svg .zone-label-bg {
+    fill: #ffffff;
+    pointer-events: none;
+}
+#fig-6-29-svg .zone-label {
+    fill: #2f5d3a;
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+}
+#fig-6-29-svg .tick-num {
+    fill: #222;
+    font-size: 13.5px;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+#fig-6-29-svg .axis-title {
+    fill: #222;
+    font-size: 15px;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+#fig-6-29-cursor-dot {
+    fill: #c96a1b;
+    stroke: #ffffff;
+    stroke-width: 1.5;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+#fig-6-29-cursor-dot.visible {
+    opacity: 1;
+}
+
+.fig-6-29-container figcaption {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #333;
+}
+</style>
+
+<div class="fig-6-29-toolbar">
+    <span>Move cursor inside the triangle to inspect strategy zones and percentages.</span>
+    <span id="fig-6-29-readout">Hover over triangle</span>
+</div>
+
+<svg id="fig-6-29-svg" viewBox="0 0 600 490" role="img" aria-labelledby="fig629-title">
+    <title id="fig629-title">Fig. 6.29 A triangular ordination of the strategies developed by plants in relation to competition, stress and disturbance.</title>
+
+    <!--
+      Equilateral Triangle Geometry (Height = 360, Side = 415.69):
+      Top Apex (Ic=100): (300, 60)
+      Bottom-Left (Is=100): (92.15, 420)
+      Bottom-Right (Id=100): (507.85, 420)
+    -->
+
+    <!-- ==================== INTERACTIVE STRATEGY ZONES ==================== -->
+    <g id="fig-6-29-zones">
+        <!-- C (Top triangle: Ic >= 75%) -->
+        <polygon class="zone-poly" data-zone="C (Competitor)"
+                 points="300,60 248.04,150 351.96,150"/>
+        <!-- C-S (Upper-left diamond: 50% <= Ic <= 75%, 25% <= Is <= 50%, Id <= 25%) -->
+        <polygon class="zone-poly" data-zone="C–S (Competitive stress-tolerator)"
+                 points="248.04,150 196.08,240 248.04,240 300,150"/>
+        <!-- C-R (Upper-right diamond: 50% <= Ic <= 75%, 25% <= Id <= 50%, Is <= 25%) -->
+        <polygon class="zone-poly" data-zone="C–R (Competitive ruderal)"
+                 points="351.96,150 300,150 351.96,240 403.92,240"/>
+        <!-- C-S-R (Central hexagon: 25% <= Ic, Is, Id <= 50%) -->
+        <polygon class="zone-poly" data-zone="C–S–R (Balanced secondary strategy)"
+                 points="248.04,240 351.96,240 403.92,330 351.96,420 248.04,420 196.08,330"/>
+        <!-- S (Bottom-left triangle: Is >= 75%) -->
+        <polygon class="zone-poly" data-zone="S (Stress-tolerator)"
+                 points="92.15,420 144.12,330 196.08,420"/>
+        <!-- S-R (Bottom-center diamond: 25% <= Is <= 50%, 25% <= Id <= 50%, Ic <= 25%) -->
+        <polygon class="zone-poly" data-zone="S–R (Stress-tolerant ruderal)"
+                 points="248.04,330 196.08,420 300,420 351.96,420 300,330"/>
+        <!-- R (Bottom-right triangle: Id >= 75%) -->
+        <polygon class="zone-poly" data-zone="R (Ruderal)"
+                 points="507.85,420 455.88,330 403.92,420"/>
+    </g>
+
+    <!-- ==================== INTERNAL GRID LINES ==================== -->
+    <g id="fig-6-29-grid" pointer-events="none">
+        <!-- Ic (Competition) — Solid lines (———) -->
+        <line class="grid-ic" x1="248.04" y1="150" x2="351.96" y2="150"/>
+        <line class="grid-ic" x1="196.08" y1="240" x2="403.92" y2="240"/>
+        <line class="grid-ic" x1="144.12" y1="330" x2="455.88" y2="330"/>
+
+        <!-- Is (Stress) — Dashed lines (- - -) -->
+        <line class="grid-is" x1="144.12" y1="330" x2="196.08" y2="420"/>
+        <line class="grid-is" x1="196.08" y1="240" x2="300.00" y2="420"/>
+        <line class="grid-is" x1="248.04" y1="150" x2="403.92" y2="420"/>
+
+        <!-- Id (Disturbance) — Dash-dot lines (— · —) -->
+        <line class="grid-id" x1="351.96" y1="150" x2="196.08" y2="420"/>
+        <line class="grid-id" x1="403.92" y1="240" x2="300.00" y2="420"/>
+        <line class="grid-id" x1="455.88" y1="330" x2="403.92" y2="420"/>
+    </g>
+
+    <!-- Outer Triangle Border -->
+    <polygon class="outer-triangle" points="300,60 92.15,420 507.85,420"/>
+
+    <!-- ==================== STRATEGY REGION LABELS ==================== -->
+    <g id="fig-6-29-labels">
+        <!-- C (centered on the 75% solid line with clean white knockout) -->
+        <rect class="zone-label-bg" x="290" y="141" width="20" height="18"/>
+        <text class="zone-label" x="300" y="150">C</text>
+
+        <!-- C-S and C-R -->
+        <text class="zone-label" x="248" y="210">C–S</text>
+        <text class="zone-label" x="352" y="210">C–R</text>
+
+        <!-- C-S-R -->
+        <text class="zone-label" x="300" y="285">C–S–R</text>
+
+        <!-- S (centered on the 75% dashed line with white knockout) -->
+        <circle class="zone-label-bg" cx="170.1" cy="375" r="10"/>
+        <text class="zone-label" x="170.1" y="375">S</text>
+
+        <!-- S-R -->
+        <text class="zone-label" x="300" y="388">S–R</text>
+
+        <!-- R (centered on the 75% dash-dot line with white knockout) -->
+        <circle class="zone-label-bg" cx="429.9" cy="375" r="10"/>
+        <text class="zone-label" x="429.9" y="375">R</text>
+    </g>
+
+    <!-- ==================== AXIS TICKS & TITLES ==================== -->
+    <g id="fig-6-29-axes" pointer-events="none">
+        <!-- Left Edge: Ic (%) (100 at top -> 0 at bottom-left) -->
+        <text class="tick-num" x="282" y="54">100</text>
+        <text class="tick-num" x="234" y="150">75</text>
+        <text class="tick-num" x="182" y="240">50</text>
+        <text class="tick-num" x="130" y="330">25</text>
+        <text class="tick-num" x="78" y="420">0</text>
+        <text class="axis-title" x="152" y="218" transform="rotate(-60 152 218)">
+            I<tspan dy="4" font-size="11">c</tspan><tspan dy="-4"> (%)</tspan>
+        </text>
+
+        <!-- Right Edge: Id (%) (0 at top -> 100 at bottom-right) -->
+        <text class="tick-num" x="309" y="47" transform="rotate(60 309 47)">0</text>
+        <text class="tick-num" x="366" y="144" transform="rotate(60 366 144)">25</text>
+        <text class="tick-num" x="418" y="234" transform="rotate(60 418 234)">50</text>
+        <text class="tick-num" x="470" y="324" transform="rotate(60 470 324)">75</text>
+        <text class="tick-num" x="525" y="414" transform="rotate(60 525 414)">100</text>
+        <text class="axis-title" x="448" y="218" transform="rotate(60 448 218)">
+            I<tspan dy="4" font-size="11">d</tspan><tspan dy="-4"> (%)</tspan>
+        </text>
+
+        <!-- Bottom Edge: Is (%) (100 at bottom-left -> 0 at bottom-right) -->
+        <text class="tick-num" x="96" y="440" transform="rotate(-60 96 440)">100</text>
+        <text class="tick-num" x="196" y="438" transform="rotate(-60 196 438)">75</text>
+        <text class="tick-num" x="300" y="438" transform="rotate(-60 300 438)">50</text>
+        <text class="tick-num" x="404" y="438" transform="rotate(-60 404 438)">25</text>
+        <text class="tick-num" x="508" y="436" transform="rotate(-60 508 436)">0</text>
+        <text class="axis-title" x="300" y="466">
+            I<tspan dy="4" font-size="11">s</tspan><tspan dy="-4"> (%)</tspan>
+        </text>
+    </g>
+
+    <!-- Live Cursor Marker -->
+    <circle id="fig-6-29-cursor-dot" cx="300" cy="285" r="4.5"/>
+</svg>
+
+<figcaption>
+    <strong>Fig. 6.29</strong> <em>A triangular ordination of the strategies developed by plants in relation to competition, stress and disturbance. I<sub>c</sub>, relative importance of competition (———); I<sub>s</sub>, relative importance of stress (- - -); I<sub>d</sub>, relative importance of disturbance (— · —). (From Grime, 1979; courtesy of John Wiley and Sons.)</em>
+</figcaption>
+
+<script>
+(() => {
+    const svg = document.getElementById('fig-6-29-svg');
+    const readout = document.getElementById('fig-6-29-readout');
+    const dot = document.getElementById('fig-6-29-cursor-dot');
+    const zones = svg.querySelectorAll('.zone-poly');
+
+    // Triangle vertices: A (Top: Ic=100), B (Bottom-Left: Is=100), C (Bottom-Right: Id=100)
+    const A = { x: 300, y: 60 };
+    const B = { x: 92.15, y: 420 };
+    const C = { x: 507.85, y: 420 };
+    const denom = (B.y - C.y) * (A.x - C.x) + (C.x - B.x) * (A.y - C.y);
+
+    function getSvgCoords(evt) {
+        const pt = svg.createSVGPoint();
+        pt.x = evt.clientX;
+        pt.y = evt.clientY;
+        return pt.matrixTransform(svg.getScreenCTM().inverse());
+    }
+
+    svg.addEventListener('mousemove', (e) => {
+        const p = getSvgCoords(e);
+        const wA = ((B.y - C.y) * (p.x - C.x) + (C.x - B.x) * (p.y - C.y)) / denom;
+        const wB = ((C.y - A.y) * (p.x - C.x) + (A.x - C.x) * (p.y - C.y)) / denom;
+        const wC = 1 - wA - wB;
+
+        if (wA >= -0.005 && wB >= -0.005 && wC >= -0.005) {
+            const ic = Math.max(0, Math.min(100, Math.round(wA * 100)));
+            const is = Math.max(0, Math.min(100, Math.round(wB * 100)));
+            const id = Math.max(0, 100 - ic - is);
+
+            dot.setAttribute('cx', p.x.toFixed(1));
+            dot.setAttribute('cy', p.y.toFixed(1));
+            dot.classList.add('visible');
+
+            const hoveredZone = e.target.classList.contains('zone-poly')
+                ? `${e.target.dataset.zone} — `
+                : '';
+            readout.textContent = `${hoveredZone}Ic: ${ic}%, Is: ${is}%, Id: ${id}%`;
+        } else {
+            dot.classList.remove('visible');
+            readout.textContent = 'Hover over triangle';
+        }
+    });
+
+    svg.addEventListener('mouseleave', () => {
+        dot.classList.remove('visible');
+        zones.forEach(z => z.classList.remove('is-active'));
+        readout.textContent = 'Hover over triangle';
+    });
+})();
+</script>
+</figure>
+
 
 </div>
 
